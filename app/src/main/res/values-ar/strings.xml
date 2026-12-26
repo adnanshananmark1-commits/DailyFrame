@@ -6,22 +6,42 @@
     <string name="nav_camera">الكاميرا</string>
     <string name="nav_timelapse">تايم لابس</string>
     <string name="nav_timeline">الصور</string>
+    <string name="nav_compare">مقارنة</string>
     <string name="nav_settings">الإعدادات</string>
+
+    <!-- Profiles -->
+    <string name="profile_default_name">شخصي</string>
+    <string name="section_profiles">الملفات والألبومات المنفصلة</string>
+    <string name="profile_active_label">الألبوم الحالي</string>
+    <string name="profile_create_btn">ملف جديد</string>
+    <string name="profile_create_title">إنشاء ملف منفصل جديد</string>
+    <string name="profile_name_hint">اسم الملف (مثلاً: لياقة، نمو طفل، لحية)</string>
+    <string name="profile_templates_label">قوالب سريعة:</string>
+    <string name="profile_template_personal">شخصي</string>
+    <string name="profile_template_baby">نمو طفل</string>
+    <string name="profile_template_skin">عناية بالبشرة</string>
+    <string name="profile_template_fitness">لياقة</string>
+    <string name="profile_template_beard">نمو لحية</string>
+    <string name="profile_switch_title">تبديل الملف</string>
+    <string name="profile_delete_confirm">حذف الملف \"%1$s\" مع جميع صوره؟</string>
+    <string name="profile_cannot_delete_last">يجب الإبقاء على ملف واحد على الأقل.</string>
+    <string name="profile_created">تم إنشاء الملف بنجاح!</string>
+    <string name="profile_deleted">تم حذف الملف</string>
+    <string name="create">إنشاء</string>
 
     <!-- Camera -->
     <string name="camera_permission_title">نحتاج صلاحية الكاميرا</string>
     <string name="camera_permission_desc">اسمح بالوصول إلى الكاميرا لتلتقط صورتك اليومية وتطابق وجهك مع الصورة الشفافة.</string>
     <string name="btn_grant_permission">السماح بالكاميرا</string>
-    <string name="today_done_badge">تم حفظ صورة اليوم • اضغط لإعادة التصوير</string>
+    <string name="today_done_badge">تم حفظ صورة اليوم • اضغط للتحديث</string>
     <string name="day_badge_format">اليوم %1$d</string>
-    <string name="streak_badge_format">سلسلة %1$d ي</string>
+    <string name="streak_badge_format">🔥 %1$d يوم</string>
     <string name="ghost_label">طبقة شفافة</string>
     <string name="ghost_opacity_format">الشفافية %1$d%%</string>
-    <string name="ghost_no_ref">لا توجد صورة مرجعية بعد</string>
-    <string name="photo_saved">تم حفظ صورة اليوم بنجاح!</string>
+    <string name="photo_saved">تم حفظ الصورة في مجلد الألبوم!</string>
     <string name="photo_retaken">تم تحديث صورة اليوم!</string>
     <string name="photo_save_failed">تعذر حفظ الصورة. حاول مرة أخرى.</string>
-    <string name="photo_imported">تمت إضافة الصورة إلى السلسلة!</string>
+    <string name="photo_imported">تمت إضافة الصورة إلى الملف!</string>
     <string name="import_gallery">استيراد</string>
     <string name="switch_camera">تبديل الكاميرا</string>
     <string name="toggle_flash">الفلاش</string>
@@ -29,36 +49,62 @@
     <string name="toggle_ghost">الطبقة الشفافة</string>
     <string name="import_date_picker_title">اختر تاريخ هذه الصورة</string>
 
+    <!-- Photo Ratio & Quality -->
+    <string name="setting_aspect_ratio">أبعاد الصورة</string>
+    <string name="ratio_3_4">3:4 (افتراضي)</string>
+    <string name="ratio_9_16">9:16 (ستوري)</string>
+    <string name="ratio_1_1">1:1 (مربع)</string>
+    <string name="setting_resolution">حجم ودقة الصورة</string>
+    <string name="res_compact">خفيف (800px)</string>
+    <string name="res_hd">عالي (1280px)</string>
+    <string name="res_fhd">فائق (1920px)</string>
+
     <!-- Timelapse -->
     <string name="timelapse_title">تايم لابس</string>
     <string name="timelapse_empty_title">رحلتك تبدأ من اليوم الأول</string>
     <string name="timelapse_empty_desc">التقط صورة يومية واحدة على الأقل لتشاهد تغيّر شكلك فريم بفريم.</string>
     <string name="timelapse_go_camera">افتح الكاميرا</string>
     <string name="timelapse_day_counter">اليوم %1$d من %2$d</string>
-    <string name="timelapse_fps_label">السرعة: %1$d إطار/ث</string>
-    <string name="timelapse_speed_title">سرعة العرض (FPS)</string>
+    <string name="timelapse_speed_ms_format">%1$d مللي/ث (%2$d FPS)</string>
     <string name="timelapse_play">تشغيل</string>
     <string name="timelapse_pause">إيقاف</string>
     <string name="timelapse_loop">تكرار</string>
     <string name="timelapse_reverse">عكسي</string>
-    <string name="timelapse_loading">جاري تجهيز الفريمات…</string>
+    <string name="timelapse_crossfade">تلاشي ناعم</string>
+    <string name="timelapse_export_mp4">تصدير MP4</string>
+    <string name="timelapse_exporting">جاري التصدير… %1$d%%</string>
+    <string name="timelapse_export_success">تم حفظ الفيديو في Movies/DailyFrame!</string>
+    <string name="timelapse_export_failed">تعذر تصدير الفيديو. حاول مرة أخرى.</string>
+    <string name="timelapse_export_need_two">أضف صورتين على الأقل لتصدير فيديو.</string>
+    <string name="timelapse_share">مشاركة</string>
     <string name="timelapse_one_photo_hint">أضف صوراً أخرى لمشاهدة حركة التايم لابس.</string>
 
+    <!-- Compare -->
+    <string name="compare_title">قبل وبعد</string>
+    <string name="compare_before">قبل</string>
+    <string name="compare_after">بعد</string>
+    <string name="compare_pick_before">اختر قبل</string>
+    <string name="compare_pick_after">اختر بعد</string>
+    <string name="compare_swap">تبديل</string>
+    <string name="compare_empty_title">نحتاج صورتين للمقارنة</string>
+    <string name="compare_empty_desc">التقط صوراً في يومين مختلفين على الأقل لتحريك ستارة المقارنة بين قبل وبعد.</string>
+    <string name="compare_drag_hint">اسحب الشريط العمودي للمقارنة بين الصورتين</string>
+
     <!-- Timeline -->
-    <string name="timeline_title">سجل الصور</string>
+    <string name="timeline_title">الصور</string>
     <string name="timeline_empty_title">لا توجد صور بعد</string>
-    <string name="timeline_empty_desc">ابدأ بالتقاط صورة يومية لتبني ألبوم تغيّرك البصري.</string>
+    <string name="timeline_empty_desc">ابدأ بالتقاط صورة يومية لتبني هذا الألبوم.</string>
     <string name="stats_total_frames">الفريمات</string>
-    <string name="stats_streak">السلسلة</string>
+    <string name="stats_streak">السلسلة 🔥</string>
     <string name="stats_first_day">البداية</string>
     <string name="sort_newest">الأحدث أولاً</string>
     <string name="sort_oldest">الأقدم أولاً</string>
-    <string name="btn_set_ghost">استخدام كمرجع شفاف</string>
+    <string name="btn_set_ghost">استخدام كمرجع</string>
     <string name="btn_delete_photo">حذف</string>
     <string name="btn_close">إغلاق</string>
     <string name="ghost_ref_updated">تم تحديث الصورة المرجعية الشفافة</string>
     <string name="delete_confirm_title">حذف هذه الصورة؟</string>
-    <string name="delete_confirm_desc">سيتم حذف هذا الفريم نهائياً من السجل.</string>
+    <string name="delete_confirm_desc">سيتم حذف هذا الفريم نهائياً من هذا الملف.</string>
     <string name="cancel">إلغاء</string>
     <string name="delete">حذف</string>
     <string name="photo_deleted">تم حذف الصورة</string>
@@ -66,16 +112,16 @@
 
     <!-- Settings -->
     <string name="settings_title">الإعدادات</string>
-    <string name="section_reminder">التذكير اليومي</string>
+    <string name="section_reminder">التذكير اليومي والسلسلة</string>
     <string name="reminder_enable_title">تفعيل الإشعار اليومي</string>
-    <string name="reminder_enable_desc">ذكّرني كل يوم حتى لا أنسى صورتي اليومية</string>
+    <string name="reminder_enable_desc">تنبيه مع نغمة صوتية للألبوم الحالي</string>
     <string name="reminder_time_title">وقت التذكير</string>
-    <string name="reminder_test_btn">إرسال إشعار تجريبي</string>
+    <string name="reminder_test_btn">إشعار تجريبي</string>
     <string name="reminder_test_sent">تم إرسال الإشعار التجريبي</string>
     <string name="notification_channel_name">تذكيرات الصورة اليومية</string>
-    <string name="notification_channel_desc">تذكير يومي لالتقاط صورة فريم يومي</string>
-    <string name="notification_title">حان وقت صورتك اليومية!</string>
-    <string name="notification_body">التقط صورة اليوم لتحافظ على سلسلتك وتشاهد تغيّر شكلك.</string>
+    <string name="notification_channel_desc">تذكير يومي مع نغمة صوتية لملفات فريم يومي</string>
+    <string name="notification_title">حان وقت %1$s! 🔥</string>
+    <string name="notification_body">التقط صورة اليوم لتحافظ على سلسلتك (%1$d يوم متتالي).</string>
     <string name="notification_permission_needed">اسمح بالإشعارات لنتمكن من تذكيرك يومياً.</string>
 
     <string name="section_language">اللغة</string>
@@ -83,12 +129,24 @@
     <string name="language_en">English</string>
     <string name="language_ar">العربية</string>
 
-    <string name="section_camera">إعدادات الكاميرا</string>
+    <string name="section_camera">الكاميرا وحجم الصورة</string>
     <string name="setting_face_guide">إظهار إطار محاذاة الوجه</string>
     <string name="setting_ghost_opacity">الشفافية الافتراضية للصورة السابقة</string>
 
+    <string name="section_backup">النسخة الاحتياطية</string>
+    <string name="backup_export_btn">تصدير نسخة (ZIP)</string>
+    <string name="backup_import_btn">استيراد نسخة (ZIP)</string>
+    <string name="backup_desc">احفظ كل الملفات والصور بملف مضغوط واحد منفصل عن كاميرا الهاتف الأساسية.</string>
+    <string name="backup_export_success">تم تصدير النسخة الاحتياطية بنجاح!</string>
+    <string name="backup_import_success">تم الاستيراد بنجاح! تمت إضافة %1$d صورة.</string>
+    <string name="backup_failed">فشلت عملية النسخ الاحتياطي.</string>
+
     <string name="section_storage">الخصوصية والتخزين</string>
-    <string name="storage_summary">%1$d صورة • %2$s محفوظة محلياً</string>
-    <string name="privacy_note">جميع صورك محفوظة على جهازك فقط بخصوصية تامة ولا يتم رفع أي شيء لأي خادم.</string>
-    <string name="version_label">فريم يومي v1.0.0</string>
+    <string name="storage_summary">%1$d صورة • %2$s في مجلد خاص منفصل</string>
+    <string name="privacy_note">جميع صورك محفوظة في مجلد خاص داخل التطبيق منفصل تماماً عن صور كاميرا الهاتف الأساسية.</string>
+
+    <!-- Developer Credit -->
+    <string name="developer_credit">By : Adnan Shanan</string>
+    <string name="instagram_label">حساب إنستغرام</string>
+    <string name="version_label">فريم يومي v2.0.0</string>
 </resources>

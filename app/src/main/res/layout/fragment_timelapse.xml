@@ -9,14 +9,14 @@
     android:paddingEnd="16dp"
     android:paddingBottom="10dp">
 
-    <!-- Expressive Header -->
+    <!-- Header -->
     <LinearLayout
         android:id="@+id/timelapseHeader"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingBottom="12dp"
+        android:paddingBottom="10dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -27,20 +27,37 @@
             android:layout_weight="1"
             android:text="@string/timelapse_title"
             android:textColor="@color/text_primary"
-            android:textSize="28sp"
+            android:textSize="26sp"
             android:textStyle="bold" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnTimelapseProfile"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:layout_marginEnd="8dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:textColor="@color/on_primary_container"
+            android:textSize="12sp"
+            app:backgroundTint="@color/accent_violet_dim"
+            app:cornerRadius="999dp"
+            app:icon="@drawable/ic_folder"
+            app:iconPadding="8dp"
+            app:iconSize="15dp"
+            app:iconTint="@color/accent_violet_light" />
 
         <TextView
             android:id="@+id/tvFrameBadge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="@drawable/bg_pill_overlay"
-            android:paddingStart="14dp"
-            android:paddingTop="7dp"
-            android:paddingEnd="14dp"
-            android:paddingBottom="7dp"
+            android:paddingStart="12dp"
+            android:paddingTop="6dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="6dp"
             android:textColor="@color/accent_cyan"
-            android:textSize="13sp"
+            android:textSize="12sp"
             android:textStyle="bold" />
     </LinearLayout>
 
@@ -55,13 +72,13 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/timelapseHeader">
 
-        <!-- Hero Frame Card -->
+        <!-- Hero Frame Card with Dual Stacked ImageViews for Smooth Crossfade -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
             app:cardBackgroundColor="@color/surface_card"
-            app:cardCornerRadius="32dp"
+            app:cardCornerRadius="28dp"
             app:strokeColor="@color/surface_border_subtle"
             app:strokeWidth="1dp">
 
@@ -70,38 +87,44 @@
                 android:layout_height="match_parent">
 
                 <ImageView
+                    android:id="@+id/ivTimelapsePrev"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@string/timelapse_title"
+                    android:scaleType="centerCrop" />
+
+                <ImageView
                     android:id="@+id/ivTimelapseFrame"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:contentDescription="@string/timelapse_title"
                     android:scaleType="centerCrop" />
 
-                <!-- Soft bottom gradient scrim -->
                 <View
                     android:layout_width="match_parent"
-                    android:layout_height="120dp"
+                    android:layout_height="110dp"
                     android:layout_gravity="bottom"
                     android:background="@drawable/bg_photo_scrim" />
 
-                <!-- Glass Date & Day Pill -->
+                <!-- Day & Date Pill -->
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="bottom|start"
-                    android:layout_margin="16dp"
+                    android:layout_margin="14dp"
                     android:background="@drawable/bg_pill_overlay"
                     android:orientation="vertical"
-                    android:paddingStart="18dp"
-                    android:paddingTop="10dp"
-                    android:paddingEnd="18dp"
-                    android:paddingBottom="10dp">
+                    android:paddingStart="16dp"
+                    android:paddingTop="8dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="8dp">
 
                     <TextView
                         android:id="@+id/tvFrameDay"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_primary"
-                        android:textSize="16sp"
+                        android:textSize="15sp"
                         android:textStyle="bold" />
 
                     <TextView
@@ -110,6 +133,32 @@
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_secondary"
                         android:textSize="12sp" />
+                </LinearLayout>
+
+                <!-- Export MP4 Progress Overlay -->
+                <LinearLayout
+                    android:id="@+id/exportProgressOverlay"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@color/overlay_dark"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="24dp"
+                    android:visibility="gone">
+
+                    <ProgressBar
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:indeterminateTint="@color/accent_cyan" />
+
+                    <TextView
+                        android:id="@+id/tvExportProgress"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
                 </LinearLayout>
 
                 <ProgressBar
@@ -126,23 +175,23 @@
             android:id="@+id/tvSinglePhotoHint"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="8dp"
             android:gravity="center"
             android:text="@string/timelapse_one_photo_hint"
             android:textColor="@color/text_secondary"
             android:textSize="12sp"
             android:visibility="gone" />
 
-        <!-- Expressive Controls Card -->
+        <!-- Controls Card -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="10dp"
             android:background="@drawable/bg_card"
             android:orientation="vertical"
-            android:padding="18dp">
+            android:padding="14dp">
 
-            <!-- M3 Frame Scrubber Slider -->
+            <!-- Frame Scrubber Slider -->
             <com.google.android.material.slider.Slider
                 android:id="@+id/seekFrame"
                 style="@style/Widget.DailyFrame.Slider"
@@ -156,26 +205,26 @@
                 app:trackColorActive="@color/accent_violet"
                 app:trackColorInactive="@color/surface_highest" />
 
-            <!-- Expressive Play / Loop / Reverse Row -->
+            <!-- Playback buttons row -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="6dp"
                 android:gravity="center"
                 android:orientation="horizontal">
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnReverse"
                     style="@style/Widget.DailyFrame.IconButton.Tonal"
-                    android:layout_width="54dp"
-                    android:layout_height="54dp"
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
                     android:contentDescription="@string/timelapse_reverse"
                     app:icon="@drawable/ic_reverse"
-                    app:iconSize="22dp"
+                    app:iconSize="20dp"
                     app:iconTint="@color/text_secondary" />
 
                 <Space
-                    android:layout_width="22dp"
+                    android:layout_width="16dp"
                     android:layout_height="1dp" />
 
                 <com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -185,68 +234,68 @@
                     android:contentDescription="@string/timelapse_play"
                     android:src="@drawable/ic_play"
                     app:backgroundTint="@color/accent_violet"
-                    app:fabCustomSize="70dp"
-                    app:maxImageSize="30dp"
+                    app:fabCustomSize="62dp"
+                    app:maxImageSize="28dp"
                     app:shapeAppearanceOverlay="@style/ShapeAppearance.DailyFrame.Squircle"
                     app:tint="@color/on_primary" />
 
                 <Space
-                    android:layout_width="22dp"
+                    android:layout_width="16dp"
                     android:layout_height="1dp" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnLoop"
                     style="@style/Widget.DailyFrame.IconButton.Tonal"
-                    android:layout_width="54dp"
-                    android:layout_height="54dp"
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
                     android:contentDescription="@string/timelapse_loop"
                     app:backgroundTint="@color/accent_cyan_dim"
                     app:icon="@drawable/ic_loop"
-                    app:iconSize="22dp"
+                    app:iconSize="20dp"
                     app:iconTint="@color/accent_cyan" />
             </LinearLayout>
 
-            <!-- FPS Speed Slider -->
+            <!-- Speed label + slider (ms) -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
+                android:layout_marginTop="10dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
                 <TextView
-                    android:id="@+id/tvFpsLabel"
+                    android:id="@+id/tvSpeedLabel"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:minWidth="106dp"
+                    android:minWidth="112dp"
                     android:textColor="@color/text_primary"
-                    android:textSize="13sp"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
 
                 <com.google.android.material.slider.Slider
-                    android:id="@+id/seekFps"
+                    android:id="@+id/seekSpeedMs"
                     style="@style/Widget.DailyFrame.Slider"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:stepSize="1"
-                    android:value="6"
-                    android:valueFrom="1"
-                    android:valueTo="24"
+                    android:stepSize="10"
+                    android:value="200"
+                    android:valueFrom="50"
+                    android:valueTo="1000"
                     app:thumbColor="@color/accent_cyan"
                     app:trackColorActive="@color/accent_cyan"
                     app:trackColorInactive="@color/surface_highest" />
             </LinearLayout>
 
-            <!-- Expressive FPS Pill Chips -->
+            <!-- Speed presets in ms -->
             <HorizontalScrollView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
+                android:layout_marginTop="4dp"
                 android:scrollbars="none">
 
                 <com.google.android.material.chip.ChipGroup
-                    android:id="@+id/chipGroupFps"
+                    android:id="@+id/chipGroupSpeed"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     app:chipSpacingHorizontal="8dp"
@@ -254,41 +303,77 @@
                     app:singleSelection="true">
 
                     <com.google.android.material.chip.Chip
-                        android:id="@+id/chipFps2"
+                        android:id="@+id/chip50ms"
                         style="@style/Widget.DailyFrame.Chip.Fps"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="2 FPS" />
+                        android:text="50ms (20fps)" />
 
                     <com.google.android.material.chip.Chip
-                        android:id="@+id/chipFps4"
+                        android:id="@+id/chip100ms"
                         style="@style/Widget.DailyFrame.Chip.Fps"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="4 FPS" />
+                        android:text="100ms" />
 
                     <com.google.android.material.chip.Chip
-                        android:id="@+id/chipFps8"
+                        android:id="@+id/chip200ms"
                         style="@style/Widget.DailyFrame.Chip.Fps"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="8 FPS" />
+                        android:text="200ms" />
 
                     <com.google.android.material.chip.Chip
-                        android:id="@+id/chipFps12"
+                        android:id="@+id/chip500ms"
                         style="@style/Widget.DailyFrame.Chip.Fps"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="12 FPS" />
-
-                    <com.google.android.material.chip.Chip
-                        android:id="@+id/chipFps24"
-                        style="@style/Widget.DailyFrame.Chip.Fps"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="24 FPS" />
+                        android:text="500ms" />
                 </com.google.android.material.chip.ChipGroup>
             </HorizontalScrollView>
+
+            <!-- Crossfade toggle + Export MP4 action row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCrossfade"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="@string/timelapse_crossfade"
+                    android:textSize="12sp"
+                    app:cornerRadius="999dp"
+                    app:icon="@drawable/ic_layers"
+                    app:iconPadding="10dp"
+                    app:iconSize="18dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnExportMp4"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="@string/timelapse_export_mp4"
+                    android:textColor="@color/on_primary"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="@color/accent_violet"
+                    app:cornerRadius="999dp"
+                    app:icon="@drawable/ic_export"
+                    app:iconPadding="10dp"
+                    app:iconSize="18dp"
+                    app:iconTint="@color/on_primary" />
+            </LinearLayout>
         </LinearLayout>
     </LinearLayout>
 
@@ -307,13 +392,13 @@
         app:layout_constraintTop_toBottomOf="@id/timelapseHeader">
 
         <FrameLayout
-            android:layout_width="90dp"
-            android:layout_height="90dp"
+            android:layout_width="88dp"
+            android:layout_height="88dp"
             android:background="@drawable/bg_icon_badge_violet">
 
             <ImageView
-                android:layout_width="44dp"
-                android:layout_height="44dp"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
                 android:layout_gravity="center"
                 android:contentDescription="@string/timelapse_title"
                 android:src="@drawable/ic_timelapse"
@@ -323,11 +408,11 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="22dp"
+            android:layout_marginTop="20dp"
             android:gravity="center"
             android:text="@string/timelapse_empty_title"
             android:textColor="@color/text_primary"
-            android:textSize="22sp"
+            android:textSize="21sp"
             android:textStyle="bold" />
 
         <TextView
@@ -342,8 +427,8 @@
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnGoCamera"
             android:layout_width="wrap_content"
-            android:layout_height="54dp"
-            android:layout_marginTop="26dp"
+            android:layout_height="52dp"
+            android:layout_marginTop="24dp"
             android:paddingStart="28dp"
             android:paddingEnd="28dp"
             android:text="@string/timelapse_go_camera"
@@ -352,6 +437,7 @@
             app:backgroundTint="@color/accent_violet"
             app:cornerRadius="999dp"
             app:icon="@drawable/ic_camera"
+            app:iconPadding="12dp"
             app:iconTint="@color/on_primary" />
     </LinearLayout>
 

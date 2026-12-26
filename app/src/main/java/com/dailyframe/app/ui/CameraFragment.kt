@@ -16,6 +16,7 @@ import androidx.camera.core.ImageCapture
 import androidx.camera.core.ImageCaptureException
 import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
@@ -23,6 +24,7 @@ import androidx.lifecycle.lifecycleScope
 import com.dailyframe.app.R
 import com.dailyframe.app.data.AppPrefs
 import com.dailyframe.app.data.PhotoRepository
+import com.dailyframe.app.data.ProfileRepository
 import com.dailyframe.app.databinding.FragmentCameraBinding
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -39,6 +41,7 @@ class CameraFragment : Fragment() {
 
     private lateinit var prefs: AppPrefs
     private lateinit var repository: PhotoRepository
+    private lateinit var profileRepo: ProfileRepository
 
     private var imageCapture: ImageCapture? = null
     private var lensFacing = CameraSelector.LENS_FACING_FRONT
@@ -77,8 +80,10 @@ class CameraFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         prefs = AppPrefs(requireContext())
         repository = PhotoRepository(requireContext())
+        profileRepo = ProfileRepository(requireContext())
 
         setupControls()
+        applyAspectRatioUi()
         updateBadgesAndGhost()
         ensureCameraPermission()
     }
@@ -86,18 +91,36 @@ class CameraFragment : Fragment() {
     override fun onResume() {
         super.onResume()
         if (_binding != null) {
+            applyAspectRatioUi()
             updateBadgesAndGhost()
         }
     }
 
     private fun setupControls() {
-        // Tactile M3 Expressive spring bounce feedback
         binding.btnCapture.attachSpringPress(scaleDown = 0.88f)
         binding.btnFlipCamera.attachSpringPress(scaleDown = 0.90f)
         binding.btnImportGallery.attachSpringPress(scaleDown = 0.90f)
         binding.btnFlash.attachSpringPress(scaleDown = 0.90f)
         binding.btnFaceGuide.attachSpringPress(scaleDown = 0.90f)
         binding.btnGhostToggle.attachSpringPress(scaleDown = 0.90f)
+        binding.btnProfilePill.attachSpringPress(scaleDown = 0.94f)
+        binding.btnRatioPill.attachSpringPress(scaleDown = 0.94f)
+
+        binding.btnProfilePill.setOnClickListener {
+            ProfilePickerDialog.showSwitchDialog(requireContext()) {
+                updateBadgesAndGhost()
+            }
+        }
+
+        // Cycle aspect ratio quickly: 3:4 (default) -> 9:16 -> 1:1 -> 3:4
+        binding.btnRatioPill.setOnClickListener {
+            prefs.aspectRatio = when (prefs.aspectRatio) {
+                AppPrefs.RATIO_3_4 -> AppPrefs.RATIO_9_16
+                AppPrefs.RATIO_9_16 -> AppPrefs.RATIO_1_1
+                else -> AppPrefs.RATIO_3_4
+            }
+            applyAspectRatioUi()
+        }
 
         binding.btnGrantCamera.setOnClickListener {
             cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
@@ -149,6 +172,19 @@ class CameraFragment : Fragment() {
         }
     }
 
+    private fun applyAspectRatioUi() {
+        val ratio = prefs.aspectRatio
+        binding.btnRatioPill.text = ratio
+
+        val lp = binding.viewfinderCard.layoutParams as? ConstraintLayout.LayoutParams ?: return
+        lp.dimensionRatio = when (ratio) {
+            AppPrefs.RATIO_9_16 -> "H,9:16"
+            AppPrefs.RATIO_1_1 -> "H,1:1"
+            else -> "H,3:4"
+        }
+        binding.viewfinderCard.layoutParams = lp
+    }
+
     private fun updateFlashUi() {
         val ctx = requireContext()
         binding.btnFlash.setIconResource(
@@ -176,12 +212,15 @@ class CameraFragment : Fragment() {
     }
 
     private fun updateBadgesAndGhost() {
-        val photos = repository.getPhotosChronological()
-        val hasToday = repository.hasTodayPhoto()
+        val activeProfile = profileRepo.getActiveProfile()
+        binding.btnProfilePill.text = activeProfile.name
+
+        val photos = repository.getPhotosChronological(activeProfile.id)
+        val hasToday = repository.hasTodayPhoto(activeProfile.id)
         val dayNumber = if (hasToday) photos.size else photos.size + 1
         binding.tvDayBadge.text = getString(R.string.day_badge_format, dayNumber)
 
-        val streak = repository.calculateCurrentStreak()
+        val streak = repository.calculateCurrentStreak(activeProfile.id)
         if (streak > 0) {
             binding.tvStreakBadge.isVisible = true
             binding.tvStreakBadge.text = getString(R.string.streak_badge_format, streak)
@@ -190,11 +229,11 @@ class CameraFragment : Fragment() {
         }
 
         binding.tvTodayStatus.isVisible = hasToday
-        loadGhostReference()
+        loadGhostReference(activeProfile.id)
     }
 
-    private fun loadGhostReference() {
-        val refFile = repository.getGhostReferenceFile(prefs)
+    private fun loadGhostReference(profileId: String) {
+        val refFile = repository.getGhostReferenceFile(profileId)
         if (refFile == null) {
             binding.ghostOverlayImage.setImageDrawable(null)
             binding.ghostOverlayImage.isVisible = false
@@ -290,7 +329,8 @@ class CameraFragment : Fragment() {
         if (isCapturing) return
         isCapturing = true
 
-        val wasRetake = repository.hasTodayPhoto()
+        val profileId = profileRepo.getActiveProfile().id
+        val wasRetake = repository.hasTodayPhoto(profileId)
         val tempFile = File(requireContext().cacheDir, "capture_${System.currentTimeMillis()}.jpg")
         val outputOptions = ImageCapture.OutputFileOptions.Builder(tempFile).build()
         val isFront = lensFacing == CameraSelector.LENS_FACING_FRONT
@@ -309,7 +349,8 @@ class CameraFragment : Fragment() {
                                 repository.saveCapturedPhoto(
                                     tempFile = tempFile,
                                     dateKey = repository.todayKey(),
-                                    mirrorHorizontally = isFront
+                                    mirrorHorizontally = isFront,
+                                    profileId = profileId
                                 )
                             }
                         }
@@ -341,6 +382,7 @@ class CameraFragment : Fragment() {
     }
 
     private fun promptDateAndImport(uri: Uri) {
+        val profileId = profileRepo.getActiveProfile().id
         val cal = Calendar.getInstance()
         val dateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.US)
         val dialog = DatePickerDialog(
@@ -350,7 +392,7 @@ class CameraFragment : Fragment() {
                 val dateKey = dateFormat.format(cal.time)
                 viewLifecycleOwner.lifecycleScope.launch {
                     val result = withContext(Dispatchers.IO) {
-                        runCatching { repository.importPhotoFromUri(uri, dateKey) }
+                        runCatching { repository.importPhotoFromUri(uri, dateKey, profileId) }
                     }
                     if (_binding == null) return@launch
                     if (result.isSuccess) {

@@ -13,28 +13,50 @@ import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 import kotlin.math.max
+import kotlin.math.roundToInt
 
 class PhotoRepository(private val context: Context) {
 
-    private val photosDir: File by lazy {
-        File(context.filesDir, DIR_NAME).apply {
-            if (!exists()) mkdirs()
+    private val prefs = AppPrefs(context)
+    private val profileRepo = ProfileRepository(context)
+    private val dateKeyFormat = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+
+    init {
+        migrateLegacyPhotosIfNeeded()
+    }
+
+    private fun migrateLegacyPhotosIfNeeded() {
+        val legacyDir = File(context.filesDir, "daily_photos")
+        if (!legacyDir.exists() || !legacyDir.isDirectory) return
+        val targetDir = ProfileRepository.profilePhotosDir(context, AppPrefs.DEFAULT_PROFILE_ID)
+        legacyDir.listFiles { f -> f.isFile && f.extension.equals("jpg", ignoreCase = true) }
+            ?.forEach { oldFile ->
+                val dest = File(targetDir, oldFile.name)
+                if (!dest.exists()) {
+                    oldFile.copyTo(dest, overwrite = false)
+                }
+                oldFile.delete()
+            }
+        if (legacyDir.listFiles().isNullOrEmpty()) {
+            legacyDir.delete()
         }
     }
 
-    private val dateKeyFormat = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+    fun activeProfileId(): String = profileRepo.getActiveProfile().id
+
+    fun photosDir(profileId: String = activeProfileId()): File =
+        ProfileRepository.profilePhotosDir(context, profileId)
 
     fun todayKey(): String = dateKeyFormat.format(Date())
 
-    fun fileForDate(dateKey: String): File = File(photosDir, "$dateKey.jpg")
+    fun fileForDate(dateKey: String, profileId: String = activeProfileId()): File =
+        File(photosDir(profileId), "$dateKey.jpg")
 
-    fun hasTodayPhoto(): Boolean = fileForDate(todayKey()).exists()
+    fun hasTodayPhoto(profileId: String = activeProfileId()): Boolean =
+        fileForDate(todayKey(), profileId).exists()
 
-    /**
-     * Returns all saved daily photos sorted chronologically (oldest -> newest).
-     */
-    fun getPhotosChronological(): List<DailyPhoto> {
-        val files = photosDir.listFiles { file ->
+    fun getPhotosChronological(profileId: String = activeProfileId()): List<DailyPhoto> {
+        val files = photosDir(profileId).listFiles { file ->
             file.isFile && file.extension.equals("jpg", ignoreCase = true)
         } ?: emptyArray()
 
@@ -49,44 +71,61 @@ class PhotoRepository(private val context: Context) {
             }
     }
 
-    fun getGhostReferenceFile(prefs: AppPrefs): File? {
-        val savedPath = prefs.ghostReferencePath
+    fun getGhostReferenceFile(profileId: String = activeProfileId()): File? {
+        val profile = profileRepo.getProfiles().find { it.id == profileId }
+        val savedPath = profile?.ghostReferencePath
         if (!savedPath.isNullOrBlank()) {
             val ref = File(savedPath)
             if (ref.exists()) return ref
         }
-        return getPhotosChronological().lastOrNull()?.file
+        return getPhotosChronological(profileId).lastOrNull()?.file
     }
 
-    fun deletePhoto(photo: DailyPhoto, prefs: AppPrefs): Boolean {
+    fun setGhostReference(path: String?, profileId: String = activeProfileId()) {
+        val profile = profileRepo.getProfiles().find { it.id == profileId } ?: return
+        profileRepo.updateProfile(profile.copy(ghostReferencePath = path))
+    }
+
+    fun deletePhoto(photo: DailyPhoto, profileId: String = activeProfileId()): Boolean {
         val deleted = photo.file.delete()
-        if (deleted && prefs.ghostReferencePath == photo.path) {
-            prefs.ghostReferencePath = null
+        val profile = profileRepo.getProfiles().find { it.id == profileId }
+        if (deleted && profile?.ghostReferencePath == photo.path) {
+            profileRepo.updateProfile(profile.copy(ghostReferencePath = null))
         }
         return deleted
     }
 
     /**
-     * Processes a freshly captured camera JPEG: applies EXIF rotation, optionally
-     * mirrors horizontally (for front camera), caps max dimension to 1280px so
-     * storage and timelapse playback stay super fast, and writes to yyyy-MM-dd.jpg.
+     * Normalizes orientation, mirrors horizontally for front camera, crops to the
+     * selected aspect ratio (default 3:4), and scales to the selected max resolution.
      */
-    fun saveCapturedPhoto(tempFile: File, dateKey: String, mirrorHorizontally: Boolean): File {
-        val bitmap = decodeAndNormalize(tempFile.absolutePath, MAX_STORED_DIMENSION, mirrorHorizontally)
+    fun saveCapturedPhoto(
+        tempFile: File,
+        dateKey: String,
+        mirrorHorizontally: Boolean,
+        profileId: String = activeProfileId()
+    ): File {
+        val maxDim = prefs.photoMaxDimension
+        val ratio = prefs.aspectRatio
+        val normalized = decodeAndNormalize(tempFile.absolutePath, maxDim, mirrorHorizontally)
             ?: throw IllegalStateException("Failed to decode captured image")
-        val target = fileForDate(dateKey)
+        val cropped = cropToAspectRatio(normalized, ratio)
+        if (cropped != normalized) normalized.recycle()
+
+        val target = fileForDate(dateKey, profileId)
         FileOutputStream(target).use { out ->
-            bitmap.compress(Bitmap.CompressFormat.JPEG, JPEG_QUALITY, out)
+            cropped.compress(Bitmap.CompressFormat.JPEG, JPEG_QUALITY, out)
         }
-        bitmap.recycle()
+        cropped.recycle()
         tempFile.delete()
         return target
     }
 
-    /**
-     * Imports a photo from the system gallery URI for a specified dateKey.
-     */
-    fun importPhotoFromUri(uri: Uri, dateKey: String): File {
+    fun importPhotoFromUri(
+        uri: Uri,
+        dateKey: String,
+        profileId: String = activeProfileId()
+    ): File {
         val tempFile = File(context.cacheDir, "import_tmp_${System.currentTimeMillis()}.jpg")
         context.contentResolver.openInputStream(uri)?.use { input ->
             FileOutputStream(tempFile).use { output ->
@@ -94,15 +133,15 @@ class PhotoRepository(private val context: Context) {
             }
         } ?: throw IllegalStateException("Unable to open image stream")
 
-        return saveCapturedPhoto(tempFile, dateKey, mirrorHorizontally = false)
+        return saveCapturedPhoto(tempFile, dateKey, mirrorHorizontally = false, profileId = profileId)
     }
 
     fun decodeScaledBitmap(path: String, maxDimension: Int): Bitmap? {
         return decodeAndNormalize(path, maxDimension, mirrorHorizontally = false)
     }
 
-    fun calculateCurrentStreak(): Int {
-        val keys = getPhotosChronological().map { it.dateKey }.toSet()
+    fun calculateCurrentStreak(profileId: String = activeProfileId()): Int {
+        val keys = getPhotosChronological(profileId).map { it.dateKey }.toSet()
         if (keys.isEmpty()) return 0
 
         val cal = Calendar.getInstance()
@@ -121,8 +160,17 @@ class PhotoRepository(private val context: Context) {
         return streak
     }
 
-    fun getStorageBytes(): Long {
-        return photosDir.listFiles()?.sumOf { it.length() } ?: 0L
+    fun getTotalStorageBytes(): Long {
+        return ProfileRepository.profilesRootDir(context)
+            .walkTopDown()
+            .filter { it.isFile }
+            .sumOf { it.length() }
+    }
+
+    fun getTotalPhotoCount(): Int {
+        return ProfileRepository.profilesRootDir(context)
+            .walkTopDown()
+            .count { it.isFile && it.extension.equals("jpg", ignoreCase = true) }
     }
 
     fun formatStorageSize(bytes: Long): String {
@@ -142,6 +190,32 @@ class PhotoRepository(private val context: Context) {
         } catch (_: Exception) {
             dateKey
         }
+    }
+
+    private fun cropToAspectRatio(bitmap: Bitmap, ratio: String): Bitmap {
+        val targetAspect = when (ratio) {
+            AppPrefs.RATIO_9_16 -> 9f / 16f
+            AppPrefs.RATIO_1_1 -> 1f
+            else -> 3f / 4f
+        }
+        val w = bitmap.width
+        val h = bitmap.height
+        val currentAspect = w.toFloat() / h.toFloat()
+
+        if (kotlin.math.abs(currentAspect - targetAspect) < 0.01f) return bitmap
+
+        val cropW: Int
+        val cropH: Int
+        if (currentAspect > targetAspect) {
+            cropH = h
+            cropW = (h * targetAspect).roundToInt().coerceIn(1, w)
+        } else {
+            cropW = w
+            cropH = (w / targetAspect).roundToInt().coerceIn(1, h)
+        }
+        val left = (w - cropW) / 2
+        val top = (h - cropH) / 2
+        return Bitmap.createBitmap(bitmap, left, top, cropW, cropH)
     }
 
     private fun decodeAndNormalize(
@@ -201,8 +275,6 @@ class PhotoRepository(private val context: Context) {
     }
 
     companion object {
-        private const val DIR_NAME = "daily_photos"
-        private const val MAX_STORED_DIMENSION = 1280
-        private const val JPEG_QUALITY = 90
+        private const val JPEG_QUALITY = 92
     }
 }

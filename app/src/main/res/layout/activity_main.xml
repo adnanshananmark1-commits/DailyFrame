@@ -14,14 +14,14 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- M3 Expressive 2026 Floating Pill Navigation Dock -->
+    <!-- M3 Expressive Floating Pill Navigation Dock (5 tabs, Camera centered) -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/navDockCard"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="14dp"
+        android:layout_marginStart="12dp"
         android:layout_marginTop="6dp"
-        android:layout_marginEnd="14dp"
+        android:layout_marginEnd="12dp"
         android:layout_marginBottom="12dp"
         app:cardBackgroundColor="@color/surface_card"
         app:cardCornerRadius="28dp"
@@ -35,16 +35,18 @@
         <com.google.android.material.bottomnavigation.BottomNavigationView
             android:id="@+id/bottomNavigation"
             android:layout_width="match_parent"
-            android:layout_height="72dp"
+            android:layout_height="76dp"
             android:background="@android:color/transparent"
-            android:paddingStart="6dp"
-            android:paddingEnd="6dp"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
             app:elevation="0dp"
             app:itemActiveIndicatorStyle="@style/Widget.DailyFrame.NavIndicator"
-            app:itemIconSize="24dp"
+            app:itemIconSize="22dp"
             app:itemIconTint="@color/bottom_nav_color"
-            app:itemPaddingBottom="10dp"
+            app:itemPaddingBottom="12dp"
             app:itemPaddingTop="10dp"
+            app:itemTextAppearanceActive="@style/TextAppearance.DailyFrame.NavLabelActive"
+            app:itemTextAppearanceInactive="@style/TextAppearance.DailyFrame.NavLabel"
             app:itemTextColor="@color/bottom_nav_color"
             app:labelVisibilityMode="labeled"
             app:menu="@menu/bottom_nav_menu" />

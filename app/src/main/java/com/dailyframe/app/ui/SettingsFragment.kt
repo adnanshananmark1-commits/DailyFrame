@@ -2,7 +2,9 @@ package com.dailyframe.app.ui
 
 import android.Manifest
 import android.app.TimePickerDialog
+import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -14,11 +16,20 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.ContextCompat
 import androidx.core.os.LocaleListCompat
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import com.dailyframe.app.R
 import com.dailyframe.app.data.AppPrefs
+import com.dailyframe.app.data.BackupManager
 import com.dailyframe.app.data.PhotoRepository
+import com.dailyframe.app.data.ProfileRepository
 import com.dailyframe.app.databinding.FragmentSettingsBinding
 import com.dailyframe.app.reminders.ReminderScheduler
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.text.SimpleDateFormat
+import java.util.Date
 import java.util.Locale
 
 class SettingsFragment : Fragment() {
@@ -28,26 +39,73 @@ class SettingsFragment : Fragment() {
 
     private lateinit var prefs: AppPrefs
     private lateinit var repository: PhotoRepository
+    private lateinit var profileRepo: ProfileRepository
+
     private var suppressLanguageListener = false
+    private var suppressRatioListener = false
+    private var suppressResListener = false
+    private var suppressReminderListener = false
 
     private val notificationPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { granted ->
+        val active = profileRepo.getActiveProfile()
         if (granted) {
-            prefs.reminderEnabled = true
-            ReminderScheduler.scheduleDailyReminder(
-                requireContext(),
-                prefs.reminderHour,
-                prefs.reminderMinute
-            )
+            val updated = active.copy(reminderEnabled = true)
+            profileRepo.updateProfile(updated)
+            ReminderScheduler.scheduleForProfile(requireContext(), updated)
         } else {
-            prefs.reminderEnabled = false
+            val updated = active.copy(reminderEnabled = false)
+            profileRepo.updateProfile(updated)
+            suppressReminderListener = true
             binding.switchReminder.isChecked = false
+            suppressReminderListener = false
             Toast.makeText(
                 requireContext(),
                 R.string.notification_permission_needed,
                 Toast.LENGTH_SHORT
             ).show()
+        }
+    }
+
+    private val exportBackupLauncher = registerForActivityResult(
+        ActivityResultContracts.CreateDocument("application/zip")
+    ) { uri: Uri? ->
+        if (uri == null) return@registerForActivityResult
+        viewLifecycleOwner.lifecycleScope.launch {
+            val res = withContext(Dispatchers.IO) {
+                runCatching { BackupManager.exportBackup(requireContext(), uri) }
+            }
+            if (_binding == null) return@launch
+            if (res.isSuccess) {
+                Toast.makeText(requireContext(), R.string.backup_export_success, Toast.LENGTH_SHORT).show()
+            } else {
+                Toast.makeText(requireContext(), R.string.backup_failed, Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    private val importBackupLauncher = registerForActivityResult(
+        ActivityResultContracts.OpenDocument()
+    ) { uri: Uri? ->
+        if (uri == null) return@registerForActivityResult
+        viewLifecycleOwner.lifecycleScope.launch {
+            val res = withContext(Dispatchers.IO) {
+                runCatching { BackupManager.importBackup(requireContext(), uri) }
+            }
+            if (_binding == null) return@launch
+            if (res.isSuccess) {
+                val count = res.getOrDefault(0)
+                Toast.makeText(
+                    requireContext(),
+                    getString(R.string.backup_import_success, count),
+                    Toast.LENGTH_LONG
+                ).show()
+                refreshProfileUi()
+                updateStorageSummary()
+            } else {
+                Toast.makeText(requireContext(), R.string.backup_failed, Toast.LENGTH_SHORT).show()
+            }
         }
     }
 
@@ -64,19 +122,128 @@ class SettingsFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         prefs = AppPrefs(requireContext())
         repository = PhotoRepository(requireContext())
+        profileRepo = ProfileRepository(requireContext())
 
-        setupReminderSection()
-        setupLanguageSection()
+        setupProfilesSection()
         setupCameraDefaultsSection()
+        setupReminderSection()
+        setupBackupSection()
+        setupLanguageSection()
+        setupDeveloperSection()
         updateStorageSummary()
+    }
+
+    private fun setupProfilesSection() {
+        binding.btnSwitchProfile.attachSpringPress(scaleDown = 0.94f)
+        binding.btnCreateProfile.attachSpringPress(scaleDown = 0.94f)
+        binding.btnDeleteProfile.attachSpringPress(scaleDown = 0.90f)
+
+        refreshProfileUi()
+
+        binding.btnSwitchProfile.setOnClickListener {
+            ProfilePickerDialog.showSwitchDialog(requireContext()) {
+                refreshProfileUi()
+            }
+        }
+
+        binding.btnCreateProfile.setOnClickListener {
+            ProfilePickerDialog.showCreateDialog(requireContext()) {
+                refreshProfileUi()
+            }
+        }
+
+        binding.btnDeleteProfile.setOnClickListener {
+            val profiles = profileRepo.getProfiles()
+            if (profiles.size <= 1) {
+                Toast.makeText(requireContext(), R.string.profile_cannot_delete_last, Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+            val active = profileRepo.getActiveProfile()
+            MaterialAlertDialogBuilder(requireContext(), R.style.ThemeOverlay_DailyFrame_Dialog)
+                .setTitle(R.string.delete)
+                .setMessage(getString(R.string.profile_delete_confirm, active.name))
+                .setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.delete) { _, _ ->
+                    ReminderScheduler.cancelForProfile(requireContext(), active.id)
+                    if (profileRepo.deleteProfile(active.id)) {
+                        Toast.makeText(requireContext(), R.string.profile_deleted, Toast.LENGTH_SHORT).show()
+                        refreshProfileUi()
+                        updateStorageSummary()
+                    }
+                }
+                .show()
+        }
+    }
+
+    private fun refreshProfileUi() {
+        val active = profileRepo.getActiveProfile()
+        binding.tvActiveProfileName.text = active.name
+
+        suppressReminderListener = true
+        binding.switchReminder.isChecked = active.reminderEnabled
+        suppressReminderListener = false
+        updateTimeLabel(active.reminderHour, active.reminderMinute)
+    }
+
+    private fun setupCameraDefaultsSection() {
+        // Aspect Ratio (default 3:4)
+        suppressRatioListener = true
+        val ratioId = when (prefs.aspectRatio) {
+            AppPrefs.RATIO_9_16 -> R.id.btnRatio916
+            AppPrefs.RATIO_1_1 -> R.id.btnRatio11
+            else -> R.id.btnRatio34
+        }
+        binding.toggleAspectRatio.check(ratioId)
+        suppressRatioListener = false
+
+        binding.toggleAspectRatio.addOnButtonCheckedListener { _, checkedId, isChecked ->
+            if (!isChecked || suppressRatioListener) return@addOnButtonCheckedListener
+            prefs.aspectRatio = when (checkedId) {
+                R.id.btnRatio916 -> AppPrefs.RATIO_9_16
+                R.id.btnRatio11 -> AppPrefs.RATIO_1_1
+                else -> AppPrefs.RATIO_3_4
+            }
+        }
+
+        // Photo Resolution
+        suppressResListener = true
+        val resId = when (prefs.photoMaxDimension) {
+            AppPrefs.RES_COMPACT -> R.id.btnResCompact
+            AppPrefs.RES_FHD -> R.id.btnResFhd
+            else -> R.id.btnResHd
+        }
+        binding.toggleResolution.check(resId)
+        suppressResListener = false
+
+        binding.toggleResolution.addOnButtonCheckedListener { _, checkedId, isChecked ->
+            if (!isChecked || suppressResListener) return@addOnButtonCheckedListener
+            prefs.photoMaxDimension = when (checkedId) {
+                R.id.btnResCompact -> AppPrefs.RES_COMPACT
+                R.id.btnResFhd -> AppPrefs.RES_FHD
+                else -> AppPrefs.RES_HD
+            }
+        }
+
+        binding.switchFaceGuide.isChecked = prefs.faceGuideEnabled
+        binding.switchFaceGuide.setOnCheckedChangeListener { _, isChecked ->
+            prefs.faceGuideEnabled = isChecked
+        }
+
+        binding.seekDefaultOpacity.value = prefs.ghostOpacity.toFloat().coerceIn(5f, 85f)
+        binding.tvDefaultOpacityValue.text = "${prefs.ghostOpacity}%"
+        binding.seekDefaultOpacity.addOnChangeListener { _, value, fromUser ->
+            val opacity = value.toInt().coerceIn(5, 85)
+            if (fromUser) prefs.ghostOpacity = opacity
+            binding.tvDefaultOpacityValue.text = "$opacity%"
+        }
     }
 
     private fun setupReminderSection() {
         binding.btnTestNotification.attachSpringPress(scaleDown = 0.95f)
-        binding.switchReminder.isChecked = prefs.reminderEnabled
-        updateTimeLabel()
 
         binding.switchReminder.setOnCheckedChangeListener { _, isChecked ->
+            if (suppressReminderListener) return@setOnCheckedChangeListener
+            val active = profileRepo.getActiveProfile()
             if (isChecked) {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
                     ContextCompat.checkSelfPermission(
@@ -87,35 +254,30 @@ class SettingsFragment : Fragment() {
                     notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
                     return@setOnCheckedChangeListener
                 }
-                prefs.reminderEnabled = true
-                ReminderScheduler.scheduleDailyReminder(
-                    requireContext(),
-                    prefs.reminderHour,
-                    prefs.reminderMinute
-                )
+                val updated = active.copy(reminderEnabled = true)
+                profileRepo.updateProfile(updated)
+                ReminderScheduler.scheduleForProfile(requireContext(), updated)
             } else {
-                prefs.reminderEnabled = false
-                ReminderScheduler.cancelDailyReminder(requireContext())
+                val updated = active.copy(reminderEnabled = false)
+                profileRepo.updateProfile(updated)
+                ReminderScheduler.cancelForProfile(requireContext(), active.id)
             }
         }
 
         binding.rowReminderTime.setOnClickListener {
+            val active = profileRepo.getActiveProfile()
             TimePickerDialog(
                 requireContext(),
                 { _, hourOfDay, minute ->
-                    prefs.reminderHour = hourOfDay
-                    prefs.reminderMinute = minute
-                    updateTimeLabel()
-                    if (prefs.reminderEnabled) {
-                        ReminderScheduler.scheduleDailyReminder(
-                            requireContext(),
-                            hourOfDay,
-                            minute
-                        )
+                    val updated = active.copy(reminderHour = hourOfDay, reminderMinute = minute)
+                    profileRepo.updateProfile(updated)
+                    updateTimeLabel(hourOfDay, minute)
+                    if (updated.reminderEnabled) {
+                        ReminderScheduler.scheduleForProfile(requireContext(), updated)
                     }
                 },
-                prefs.reminderHour,
-                prefs.reminderMinute,
+                active.reminderHour,
+                active.reminderMinute,
                 true
             ).show()
         }
@@ -130,18 +292,28 @@ class SettingsFragment : Fragment() {
                 notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
                 return@setOnClickListener
             }
-            ReminderScheduler.showNotification(requireContext())
+            val active = profileRepo.getActiveProfile()
+            ReminderScheduler.showNotification(requireContext(), active.id)
             Toast.makeText(requireContext(), R.string.reminder_test_sent, Toast.LENGTH_SHORT).show()
         }
     }
 
-    private fun updateTimeLabel() {
-        binding.tvReminderTime.text = String.format(
-            Locale.US,
-            "%02d:%02d",
-            prefs.reminderHour,
-            prefs.reminderMinute
-        )
+    private fun updateTimeLabel(hour: Int, minute: Int) {
+        binding.tvReminderTime.text = String.format(Locale.US, "%02d:%02d", hour, minute)
+    }
+
+    private fun setupBackupSection() {
+        binding.btnExportBackup.attachSpringPress(scaleDown = 0.94f)
+        binding.btnImportBackup.attachSpringPress(scaleDown = 0.94f)
+
+        binding.btnExportBackup.setOnClickListener {
+            val stamp = SimpleDateFormat("yyyyMMdd_HHmm", Locale.US).format(Date())
+            exportBackupLauncher.launch("DailyFrame_Backup_$stamp.zip")
+        }
+
+        binding.btnImportBackup.setOnClickListener {
+            importBackupLauncher.launch(arrayOf("application/zip", "application/octet-stream"))
+        }
     }
 
     private fun setupLanguageSection() {
@@ -165,30 +337,27 @@ class SettingsFragment : Fragment() {
         }
     }
 
-    private fun setupCameraDefaultsSection() {
-        binding.switchFaceGuide.isChecked = prefs.faceGuideEnabled
-        binding.switchFaceGuide.setOnCheckedChangeListener { _, isChecked ->
-            prefs.faceGuideEnabled = isChecked
-        }
-
-        binding.seekDefaultOpacity.value = prefs.ghostOpacity.toFloat().coerceIn(5f, 85f)
-        binding.tvDefaultOpacityValue.text = "${prefs.ghostOpacity}%"
-
-        binding.seekDefaultOpacity.addOnChangeListener { _, value, fromUser ->
-            val opacity = value.toInt().coerceIn(5, 85)
-            if (fromUser) prefs.ghostOpacity = opacity
-            binding.tvDefaultOpacityValue.text = "$opacity%"
+    private fun setupDeveloperSection() {
+        binding.btnInstagram.attachSpringPress(scaleDown = 0.94f)
+        binding.btnInstagram.setOnClickListener {
+            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(INSTAGRAM_URL))
+            runCatching { startActivity(intent) }
         }
     }
 
     private fun updateStorageSummary() {
-        val count = repository.getPhotosChronological().size
-        val sizeStr = repository.formatStorageSize(repository.getStorageBytes())
+        val count = repository.getTotalPhotoCount()
+        val sizeStr = repository.formatStorageSize(repository.getTotalStorageBytes())
         binding.tvStorageSummary.text = getString(R.string.storage_summary, count, sizeStr)
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
+    }
+
+    companion object {
+        private const val INSTAGRAM_URL =
+            "https://www.instagram.com/adnan_shanan.b?lqvp=Z294NDF3cm41NjFl"
     }
 }

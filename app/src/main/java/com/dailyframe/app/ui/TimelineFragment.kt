@@ -17,6 +17,7 @@ import com.dailyframe.app.R
 import com.dailyframe.app.data.AppPrefs
 import com.dailyframe.app.data.DailyPhoto
 import com.dailyframe.app.data.PhotoRepository
+import com.dailyframe.app.data.ProfileRepository
 import com.dailyframe.app.databinding.DialogPhotoPreviewBinding
 import com.dailyframe.app.databinding.FragmentTimelineBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -31,6 +32,7 @@ class TimelineFragment : Fragment() {
 
     private lateinit var prefs: AppPrefs
     private lateinit var repository: PhotoRepository
+    private lateinit var profileRepo: ProfileRepository
     private lateinit var adapter: TimelineAdapter
 
     override fun onCreateView(
@@ -46,6 +48,7 @@ class TimelineFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         prefs = AppPrefs(requireContext())
         repository = PhotoRepository(requireContext())
+        profileRepo = ProfileRepository(requireContext())
 
         adapter = TimelineAdapter(repository, viewLifecycleOwner.lifecycleScope) { photo ->
             showPhotoPreviewDialog(photo)
@@ -54,6 +57,14 @@ class TimelineFragment : Fragment() {
         binding.rvTimeline.layoutManager = GridLayoutManager(requireContext(), 3)
         binding.rvTimeline.adapter = adapter
 
+        binding.btnTimelineProfile.attachSpringPress(scaleDown = 0.94f)
+        binding.btnTimelineProfile.setOnClickListener {
+            ProfilePickerDialog.showSwitchDialog(requireContext()) {
+                refreshData()
+            }
+        }
+
+        binding.btnToggleSort.attachSpringPress(scaleDown = 0.94f)
         binding.btnToggleSort.setOnClickListener {
             prefs.sortNewestFirst = !prefs.sortNewestFirst
             refreshData()
@@ -63,7 +74,10 @@ class TimelineFragment : Fragment() {
     }
 
     private fun refreshData() {
-        val chronological = repository.getPhotosChronological()
+        val active = profileRepo.getActiveProfile()
+        binding.btnTimelineProfile.text = active.name
+
+        val chronological = repository.getPhotosChronological(active.id)
         val displayList = if (prefs.sortNewestFirst) chronological.reversed() else chronological
 
         binding.btnToggleSort.setText(
@@ -71,7 +85,7 @@ class TimelineFragment : Fragment() {
         )
 
         binding.tvStatTotal.text = chronological.size.toString()
-        binding.tvStatStreak.text = repository.calculateCurrentStreak().toString()
+        binding.tvStatStreak.text = repository.calculateCurrentStreak(active.id).toString()
         binding.tvStatFirstDay.text = chronological.firstOrNull()?.let {
             repository.formatDisplayDate(it.dateKey)
         } ?: "—"
@@ -79,11 +93,12 @@ class TimelineFragment : Fragment() {
         binding.emptyTimeline.isVisible = displayList.isEmpty()
         binding.rvTimeline.isVisible = displayList.isNotEmpty()
 
-        val ghostPath = repository.getGhostReferenceFile(prefs)?.absolutePath
+        val ghostPath = repository.getGhostReferenceFile(active.id)?.absolutePath
         adapter.submitList(displayList, ghostPath)
     }
 
     private fun showPhotoPreviewDialog(photo: DailyPhoto) {
+        val activeId = profileRepo.getActiveProfile().id
         val dialog = Dialog(requireContext())
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
         val previewBinding = DialogPhotoPreviewBinding.inflate(layoutInflater)
@@ -109,7 +124,7 @@ class TimelineFragment : Fragment() {
         previewBinding.btnClosePreview.setOnClickListener { dialog.dismiss() }
 
         previewBinding.btnUseAsGhost.setOnClickListener {
-            prefs.ghostReferencePath = photo.path
+            repository.setGhostReference(photo.path, activeId)
             prefs.ghostEnabled = true
             Toast.makeText(requireContext(), R.string.ghost_ref_updated, Toast.LENGTH_SHORT).show()
             refreshData()
@@ -122,7 +137,7 @@ class TimelineFragment : Fragment() {
                 .setMessage(R.string.delete_confirm_desc)
                 .setNegativeButton(R.string.cancel, null)
                 .setPositiveButton(R.string.delete) { _, _ ->
-                    if (repository.deletePhoto(photo, prefs)) {
+                    if (repository.deletePhoto(photo, activeId)) {
                         Toast.makeText(requireContext(), R.string.photo_deleted, Toast.LENGTH_SHORT)
                             .show()
                         refreshData()

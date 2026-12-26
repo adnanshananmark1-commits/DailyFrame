@@ -13,29 +13,36 @@ class AppPrefs(context: Context) {
         get() = prefs.getInt(KEY_GHOST_OPACITY, 35).coerceIn(5, 85)
         set(value) = prefs.edit().putInt(KEY_GHOST_OPACITY, value.coerceIn(5, 85)).apply()
 
-    var ghostReferencePath: String?
-        get() = prefs.getString(KEY_GHOST_REF_PATH, null)
-        set(value) = prefs.edit().putString(KEY_GHOST_REF_PATH, value).apply()
-
     var faceGuideEnabled: Boolean
         get() = prefs.getBoolean(KEY_FACE_GUIDE, true)
         set(value) = prefs.edit().putBoolean(KEY_FACE_GUIDE, value).apply()
 
-    var reminderEnabled: Boolean
-        get() = prefs.getBoolean(KEY_REMINDER_ENABLED, false)
-        set(value) = prefs.edit().putBoolean(KEY_REMINDER_ENABLED, value).apply()
+    // Photo aspect ratio: "3:4" (default), "9:16", "1:1"
+    var aspectRatio: String
+        get() = prefs.getString(KEY_ASPECT_RATIO, RATIO_3_4) ?: RATIO_3_4
+        set(value) = prefs.edit().putString(KEY_ASPECT_RATIO, value).apply()
 
-    var reminderHour: Int
-        get() = prefs.getInt(KEY_REMINDER_HOUR, 20).coerceIn(0, 23)
-        set(value) = prefs.edit().putInt(KEY_REMINDER_HOUR, value.coerceIn(0, 23)).apply()
+    // Max photo dimension: 800 (Compact), 1280 (HD default), 1920 (Full HD)
+    var photoMaxDimension: Int
+        get() = prefs.getInt(KEY_PHOTO_RES, RES_HD)
+        set(value) = prefs.edit().putInt(KEY_PHOTO_RES, value).apply()
 
-    var reminderMinute: Int
-        get() = prefs.getInt(KEY_REMINDER_MINUTE, 0).coerceIn(0, 59)
-        set(value) = prefs.edit().putInt(KEY_REMINDER_MINUTE, value.coerceIn(0, 59)).apply()
+    var activeProfileId: String
+        get() = prefs.getString(KEY_ACTIVE_PROFILE, DEFAULT_PROFILE_ID) ?: DEFAULT_PROFILE_ID
+        set(value) = prefs.edit().putString(KEY_ACTIVE_PROFILE, value).apply()
 
-    var timelapseFps: Int
-        get() = prefs.getInt(KEY_TIMELAPSE_FPS, 6).coerceIn(1, 24)
-        set(value) = prefs.edit().putInt(KEY_TIMELAPSE_FPS, value.coerceIn(1, 24)).apply()
+    var profilesJson: String?
+        get() = prefs.getString(KEY_PROFILES_JSON, null)
+        set(value) = prefs.edit().putString(KEY_PROFILES_JSON, value).apply()
+
+    // Timelapse frame delay in milliseconds (50ms = 20fps, 100ms = 10fps, 200ms = 5fps, 500ms = 2fps)
+    var timelapseDelayMs: Int
+        get() = prefs.getInt(KEY_TIMELAPSE_DELAY_MS, 200).coerceIn(50, 1000)
+        set(value) = prefs.edit().putInt(KEY_TIMELAPSE_DELAY_MS, value.coerceIn(50, 1000)).apply()
+
+    var crossfadeEnabled: Boolean
+        get() = prefs.getBoolean(KEY_CROSSFADE, true)
+        set(value) = prefs.edit().putBoolean(KEY_CROSSFADE, value).apply()
 
     var sortNewestFirst: Boolean
         get() = prefs.getBoolean(KEY_SORT_NEWEST, true)
@@ -43,14 +50,23 @@ class AppPrefs(context: Context) {
 
     companion object {
         private const val PREFS_NAME = "dailyframe_prefs"
+        const val DEFAULT_PROFILE_ID = "default"
+        const val RATIO_3_4 = "3:4"
+        const val RATIO_9_16 = "9:16"
+        const val RATIO_1_1 = "1:1"
+        const val RES_COMPACT = 800
+        const val RES_HD = 1280
+        const val RES_FHD = 1920
+
         private const val KEY_GHOST_ENABLED = "ghost_enabled"
         private const val KEY_GHOST_OPACITY = "ghost_opacity"
-        private const val KEY_GHOST_REF_PATH = "ghost_ref_path"
         private const val KEY_FACE_GUIDE = "face_guide_enabled"
-        private const val KEY_REMINDER_ENABLED = "reminder_enabled"
-        private const val KEY_REMINDER_HOUR = "reminder_hour"
-        private const val KEY_REMINDER_MINUTE = "reminder_minute"
-        private const val KEY_TIMELAPSE_FPS = "timelapse_fps"
+        private const val KEY_ASPECT_RATIO = "aspect_ratio"
+        private const val KEY_PHOTO_RES = "photo_max_dimension"
+        private const val KEY_ACTIVE_PROFILE = "active_profile_id"
+        private const val KEY_PROFILES_JSON = "profiles_json"
+        private const val KEY_TIMELAPSE_DELAY_MS = "timelapse_delay_ms"
+        private const val KEY_CROSSFADE = "crossfade_enabled"
         private const val KEY_SORT_NEWEST = "sort_newest_first"
     }
 }

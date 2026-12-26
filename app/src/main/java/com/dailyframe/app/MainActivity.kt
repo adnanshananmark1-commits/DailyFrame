@@ -5,6 +5,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import com.dailyframe.app.databinding.ActivityMainBinding
 import com.dailyframe.app.ui.CameraFragment
+import com.dailyframe.app.ui.CompareFragment
 import com.dailyframe.app.ui.SettingsFragment
 import com.dailyframe.app.ui.TimelapseFragment
 import com.dailyframe.app.ui.TimelineFragment
@@ -20,9 +21,10 @@ class MainActivity : AppCompatActivity() {
 
         binding.bottomNavigation.setOnItemSelectedListener { item ->
             val fragment: Fragment = when (item.itemId) {
-                R.id.nav_camera -> CameraFragment()
-                R.id.nav_timelapse -> TimelapseFragment()
                 R.id.nav_timeline -> TimelineFragment()
+                R.id.nav_timelapse -> TimelapseFragment()
+                R.id.nav_camera -> CameraFragment()
+                R.id.nav_compare -> CompareFragment()
                 R.id.nav_settings -> SettingsFragment()
                 else -> CameraFragment()
             }
