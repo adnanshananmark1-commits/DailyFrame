@@ -66,30 +66,86 @@ object ReminderScheduler {
         }
     }
 
-    fun scheduleForProfile(context: Context, profile: Profile, forceNextDay: Boolean = false) {
+    fun resolveSecondReminderTime(prefs: AppPrefs, profile: Profile, dateKey: String): Pair<Int, Int> {
+        if (prefs.secondReminderCustomTime) {
+            return prefs.secondReminderHour to prefs.secondReminderMinute
+        }
+        if (prefs.secondReminderDateKey == dateKey) {
+            return prefs.secondReminderHour to prefs.secondReminderMinute
+        }
+        // Pick a fresh random time starting from 10:00 AM up to 19:29 (or up to 21:30 avoiding primary +/- 30 min)
+        val primaryTotal = profile.reminderHour * 60 + profile.reminderMinute
+        val minTotal = 10 * 60 // 10:00 AM
+        val maxTotal = (21 * 60 + 30)
+        var picked = kotlin.random.Random.nextInt(minTotal, maxTotal + 1)
+        var tries = 0
+        while (kotlin.math.abs(picked - primaryTotal) < 30 && tries < 20) {
+            picked = kotlin.random.Random.nextInt(minTotal, maxTotal + 1)
+            tries++
+        }
+        val hour = picked / 60
+        val minute = picked % 60
+        prefs.secondReminderHour = hour
+        prefs.secondReminderMinute = minute
+        prefs.secondReminderDateKey = dateKey
+        return hour to minute
+    }
+
+    fun scheduleForProfile(
+        context: Context,
+        profile: Profile,
+        forceNextDay: Boolean = false,
+        onlySecond: Boolean = false
+    ) {
         if (!profile.reminderEnabled) {
             cancelForProfile(context, profile.id)
             return
         }
 
         val prefs = AppPrefs(context)
-        scheduleSingleAlarm(
-            context = context,
-            profileId = profile.id,
-            hour = profile.reminderHour,
-            minute = profile.reminderMinute,
-            isSecond = false,
-            forceNextDay = forceNextDay
-        )
+        val photoRepo = PhotoRepository(context)
+        val targetCal = Calendar.getInstance().apply {
+            if (forceNextDay) add(Calendar.DAY_OF_YEAR, 1)
+        }
+        val targetKey = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(targetCal.time)
 
-        if (prefs.secondReminderEnabled) {
+        if (!onlySecond) {
             scheduleSingleAlarm(
                 context = context,
                 profileId = profile.id,
-                hour = prefs.secondReminderHour,
-                minute = 0,
-                isSecond = true,
+                hour = profile.reminderHour,
+                minute = profile.reminderMinute,
+                isSecond = false,
                 forceNextDay = forceNextDay
+            )
+        }
+
+        if (prefs.secondReminderEnabled) {
+            val (secHour, secMin) = resolveSecondReminderTime(prefs, profile, targetKey)
+            // If we're scheduling for today and that random time already passed, leave today alone
+            // (it will fire tomorrow with a new random time).
+            val calCheck = Calendar.getInstance().apply {
+                set(Calendar.HOUR_OF_DAY, secHour)
+                set(Calendar.MINUTE, secMin)
+                set(Calendar.SECOND, 0)
+                set(Calendar.MILLISECOND, 0)
+            }
+            val shouldPushNextDay = forceNextDay || calCheck.timeInMillis <= System.currentTimeMillis()
+            val finalTime = if (shouldPushNextDay && !forceNextDay) {
+                val tomorrowKey = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(
+                    Calendar.getInstance().apply { add(Calendar.DAY_OF_YEAR, 1) }.time
+                )
+                resolveSecondReminderTime(prefs, profile, tomorrowKey)
+            } else {
+                secHour to secMin
+            }
+            scheduleSingleAlarm(
+                context = context,
+                profileId = profile.id,
+                hour = finalTime.first,
+                minute = finalTime.second,
+                isSecond = true,
+                forceNextDay = shouldPushNextDay
             )
         } else {
             cancelSingleAlarm(context, profile.id, isSecond = true)

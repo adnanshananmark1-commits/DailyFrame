@@ -231,7 +231,7 @@
     <string name="developer_credit">by Adnan Shanan</string>
     <string name="app_tagline">Every Day.A New Memory</string>
     <string name="instagram_label">Follow on Instagram</string>
-    <string name="version_label">Visage v5.0.0</string>
+    <string name="version_label">Visage v5.1.0</string>
 
     <!-- Achievements & Badges -->
     <string name="achievements_title">Achievements</string>
@@ -316,8 +316,9 @@
     <string name="notif_tone_gentle">Gentle</string>
     <string name="notif_tone_minimal">Minimal</string>
     <string name="notif_second_reminder_title">Second reminder</string>
-    <string name="notif_second_reminder_desc">Optional extra nudge if photo isn\'t taken yet</string>
+    <string name="notif_second_reminder_desc">Auto random gentle nudge once a day from 10:00 AM</string>
     <string name="notif_second_time_title">Second reminder time</string>
+    <string name="notif_second_time_random">Random (10:00+)</string>
     <string name="notif_quiet_hours_title">Quiet hours</string>
     <string name="notif_quiet_hours_desc">Pause reminders during sleep hours</string>
     <string name="notif_quiet_start_title">Quiet start</string>

@@ -231,7 +231,7 @@
     <string name="developer_credit">by Adnan Shanan</string>
     <string name="app_tagline">Every Day.A New Memory</string>
     <string name="instagram_label">حساب إنستغرام</string>
-    <string name="version_label">Visage v5.0.0</string>
+    <string name="version_label">Visage v5.1.0</string>
 
     <!-- Achievements & Badges -->
     <string name="achievements_title">الإنجازات</string>
@@ -316,8 +316,9 @@
     <string name="notif_tone_gentle">هادئ</string>
     <string name="notif_tone_minimal">بسيط</string>
     <string name="notif_second_reminder_title">تذكير ثانٍ اختياري</string>
-    <string name="notif_second_reminder_desc">تذكير لطيف إضافي إذا لم تلتقط صورة اليوم بعد</string>
+    <string name="notif_second_reminder_desc">إشعار لطيف تلقائي مرة يومياً بوقت عشوائي من الساعة 10 صباحاً</string>
     <string name="notif_second_time_title">وقت التذكير الثاني</string>
+    <string name="notif_second_time_random">عشوائي (10:00+)</string>
     <string name="notif_quiet_hours_title">ساعات الهدوء</string>
     <string name="notif_quiet_hours_desc">إيقاف الإشعارات تلقائياً خلال ساعات النوم</string>
     <string name="notif_quiet_start_title">بداية الهدوء</string>

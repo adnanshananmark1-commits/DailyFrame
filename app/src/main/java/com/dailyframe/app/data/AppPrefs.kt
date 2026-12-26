@@ -75,12 +75,24 @@ class AppPrefs(context: Context) {
         set(value) = prefs.edit().putString(KEY_NOTIF_TONE, value).apply()
 
     var secondReminderEnabled: Boolean
-        get() = prefs.getBoolean(KEY_SECOND_REMINDER, false)
+        get() = prefs.getBoolean(KEY_SECOND_REMINDER, true)
         set(value) = prefs.edit().putBoolean(KEY_SECOND_REMINDER, value).apply()
 
     var secondReminderHour: Int
-        get() = prefs.getInt(KEY_SECOND_REMINDER_HOUR, 22).coerceIn(0, 23)
+        get() = prefs.getInt(KEY_SECOND_REMINDER_HOUR, 14).coerceIn(0, 23)
         set(value) = prefs.edit().putInt(KEY_SECOND_REMINDER_HOUR, value.coerceIn(0, 23)).apply()
+
+    var secondReminderMinute: Int
+        get() = prefs.getInt(KEY_SECOND_REMINDER_MINUTE, 0).coerceIn(0, 59)
+        set(value) = prefs.edit().putInt(KEY_SECOND_REMINDER_MINUTE, value.coerceIn(0, 59)).apply()
+
+    var secondReminderDateKey: String?
+        get() = prefs.getString(KEY_SECOND_REMINDER_DATE, null)
+        set(value) = prefs.edit().putString(KEY_SECOND_REMINDER_DATE, value).apply()
+
+    var secondReminderCustomTime: Boolean
+        get() = prefs.getBoolean(KEY_SECOND_REMINDER_CUSTOM, false)
+        set(value) = prefs.edit().putBoolean(KEY_SECOND_REMINDER_CUSTOM, value).apply()
 
     var quietHoursEnabled: Boolean
         get() = prefs.getBoolean(KEY_QUIET_ENABLED, false)
@@ -130,6 +142,9 @@ class AppPrefs(context: Context) {
         private const val KEY_NOTIF_TONE = "notif_tone"
         private const val KEY_SECOND_REMINDER = "second_reminder_enabled"
         private const val KEY_SECOND_REMINDER_HOUR = "second_reminder_hour"
+        private const val KEY_SECOND_REMINDER_MINUTE = "second_reminder_minute"
+        private const val KEY_SECOND_REMINDER_DATE = "second_reminder_date"
+        private const val KEY_SECOND_REMINDER_CUSTOM = "second_reminder_custom"
         private const val KEY_QUIET_ENABLED = "quiet_hours_enabled"
         private const val KEY_QUIET_START = "quiet_start_hour"
         private const val KEY_QUIET_END = "quiet_end_hour"

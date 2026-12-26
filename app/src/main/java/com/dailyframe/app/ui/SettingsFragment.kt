@@ -292,29 +292,15 @@ class SettingsFragment : Fragment() {
             ).show()
         }
 
-        // Notification personality tone
-        val toneCheckedId = when (prefs.notificationTone) {
-            "playful" -> R.id.btnTonePlayful
-            "gentle" -> R.id.btnToneGentle
-            "minimal" -> R.id.btnToneMinimal
-            else -> R.id.btnToneFriendly
-        }
-        binding.toggleNotifTone.check(toneCheckedId)
-        binding.toggleNotifTone.addOnButtonCheckedListener { _, checkedId, isChecked ->
-            if (!isChecked) return@addOnButtonCheckedListener
-            prefs.notificationTone = when (checkedId) {
-                R.id.btnTonePlayful -> "playful"
-                R.id.btnToneGentle -> "gentle"
-                R.id.btnToneMinimal -> "minimal"
-                else -> "friendly"
-            }
-        }
-
-        // Second reminder
+        // Second reminder (auto-enabled by default at a random time each day starting 10:00 AM)
         fun updateSecondTimeUi() {
             val enabled = prefs.secondReminderEnabled
             binding.rowSecondReminderTime.alpha = if (enabled) 1f else 0.45f
-            binding.tvSecondReminderTime.text = String.format(Locale.US, "%02d:00", prefs.secondReminderHour)
+            binding.tvSecondReminderTime.text = if (prefs.secondReminderCustomTime) {
+                String.format(Locale.US, "%02d:%02d", prefs.secondReminderHour, prefs.secondReminderMinute)
+            } else {
+                getString(R.string.notif_second_time_random)
+            }
         }
         binding.switchSecondReminder.isChecked = prefs.secondReminderEnabled
         updateSecondTimeUi()
@@ -329,8 +315,10 @@ class SettingsFragment : Fragment() {
         binding.rowSecondReminderTime.setOnClickListener {
             TimePickerDialog(
                 requireContext(),
-                { _, hourOfDay, _ ->
+                { _, hourOfDay, minute ->
                     prefs.secondReminderHour = hourOfDay
+                    prefs.secondReminderMinute = minute
+                    prefs.secondReminderCustomTime = true
                     updateSecondTimeUi()
                     val active = profileRepo.getActiveProfile()
                     if (active.reminderEnabled) {
@@ -338,7 +326,7 @@ class SettingsFragment : Fragment() {
                     }
                 },
                 prefs.secondReminderHour,
-                0,
+                prefs.secondReminderMinute,
                 true
             ).show()
         }

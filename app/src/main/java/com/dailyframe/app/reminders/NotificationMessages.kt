@@ -57,7 +57,8 @@ object NotificationMessages {
             "ثانية وحدة وبنحفظ هيبة اليوم!",
             "صورتك اليوم بعدها ناقصة!",
             "يلا على السريع، صورة وحدة وما منزعجك 😄",
-            "الذكرى الحلوة بدها كبسة وحدة بس!"
+            "الذكرى الحلوة بدها كبسة وحدة بس!",
+            "بعتلي صورة مش قادر اتنفس"
         ),
         TONE_GENTLE to listOf(
             "يوم جديد، صورة جديدة.",
@@ -168,40 +169,42 @@ object NotificationMessages {
 
     fun pickMessage(
         context: Context,
-        tone: String,
+        @Suppress("UNUSED_PARAMETER") tone: String = "",
         excludeId: String? = null,
         persistHistory: Boolean = true
     ): SelectedMessage {
         val isArabic = Locale.getDefault().language.startsWith("ar")
         val langTag = if (isArabic) "ar" else "en"
         val map = if (isArabic) arabicMessages else englishMessages
-        val list = map[tone] ?: map[TONE_FRIENDLY]!!
+
+        // Flatten all 4 personalities so the app always chooses a random style & message
+        val allEntries = mutableListOf<SelectedMessage>()
+        map.forEach { (t, list) ->
+            list.forEachIndexed { idx, text ->
+                allEntries.add(SelectedMessage("${langTag}_${t}_$idx", text))
+            }
+        }
 
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         val recentRaw = prefs.getString(KEY_RECENT_IDS, "") ?: ""
         val recent = recentRaw.split(",").filter { it.isNotBlank() }.toMutableList()
 
-        val allIds = list.indices.map { idx -> "${langTag}_${tone}_$idx" }
-        val candidates = list.indices.filter { idx ->
-            val id = allIds[idx]
-            id !in recent && id != excludeId
-        }
-        val chosenIdx = when {
+        val candidates = allEntries.filter { it.id !in recent && it.id != excludeId }
+        val chosen = when {
             candidates.isNotEmpty() -> candidates[Random.nextInt(candidates.size)]
             excludeId != null -> {
-                val nonExcluded = list.indices.filter { allIds[it] != excludeId }
-                if (nonExcluded.isNotEmpty()) nonExcluded[Random.nextInt(nonExcluded.size)] else 0
+                val nonExcluded = allEntries.filter { it.id != excludeId }
+                if (nonExcluded.isNotEmpty()) nonExcluded[Random.nextInt(nonExcluded.size)] else allEntries.first()
             }
-            else -> Random.nextInt(list.size)
+            else -> allEntries[Random.nextInt(allEntries.size)]
         }
 
-        val chosenId = allIds[chosenIdx]
         if (persistHistory) {
-            recent.remove(chosenId)
-            recent.add(0, chosenId)
+            recent.remove(chosen.id)
+            recent.add(0, chosen.id)
             prefs.edit().putString(KEY_RECENT_IDS, recent.take(HISTORY_SIZE).joinToString(",")).apply()
         }
 
-        return SelectedMessage(chosenId, list[chosenIdx])
+        return chosen
     }
 }

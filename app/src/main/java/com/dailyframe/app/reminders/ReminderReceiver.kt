@@ -14,7 +14,12 @@ class ReminderReceiver : BroadcastReceiver() {
 
         ReminderScheduler.showNotification(context, profileId, isSecond = isSecond)
         profileRepo.getProfiles().find { it.id == profileId }?.let { profile ->
-            ReminderScheduler.scheduleForProfile(context, profile, forceNextDay = true)
+            ReminderScheduler.scheduleForProfile(
+                context,
+                profile,
+                forceNextDay = true,
+                onlySecond = isSecond
+            )
         }
     }
 }
