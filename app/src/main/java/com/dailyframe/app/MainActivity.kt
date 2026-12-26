@@ -137,6 +137,19 @@ class MainActivity : AppCompatActivity() {
             .commit()
     }
 
+    override fun onKeyDown(keyCode: Int, event: android.view.KeyEvent?): Boolean {
+        if (keyCode == android.view.KeyEvent.KEYCODE_VOLUME_UP ||
+            keyCode == android.view.KeyEvent.KEYCODE_VOLUME_DOWN
+        ) {
+            val current = supportFragmentManager.findFragmentById(R.id.fragmentContainer)
+            if (current is CameraFragment && current.isVisible && (event?.repeatCount ?: 0) == 0) {
+                current.triggerShutterFromVolumeKey()
+                return true
+            }
+        }
+        return super.onKeyDown(keyCode, event)
+    }
+
     companion object {
         private const val KEY_SELECTED_TAB = "selected_tab"
     }

@@ -430,6 +430,11 @@ class CameraFragment : Fragment() {
         }, ContextCompat.getMainExecutor(context))
     }
 
+    fun triggerShutterFromVolumeKey() {
+        if (!isAdded || _binding == null || isCapturing || !hasCameraPermission()) return
+        capturePhoto()
+    }
+
     private fun capturePhoto() {
         val capture = imageCapture ?: return
         if (isCapturing) return
