@@ -86,8 +86,8 @@
     <string name="compare_pick_before">اختر قبل</string>
     <string name="compare_pick_after">اختر بعد</string>
     <string name="compare_swap">تبديل</string>
-    <string name="compare_empty_title">نحتاج صورتين للمقارنة</string>
-    <string name="compare_empty_desc">التقط صوراً في يومين مختلفين على الأقل لتحريك ستارة المقارنة بين قبل وبعد.</string>
+    <string name="compare_empty_title">تُفعَّل في اليوم الثاني</string>
+    <string name="compare_empty_desc">التقط صورة ثانية غداً لتفعيل المقارنة قبل وبعد، السحب اليدوي، والتايم لابس.</string>
     <string name="compare_drag_hint">اسحب الشريط العمودي للمقارنة بين الصورتين</string>
 
     <!-- Timeline -->
@@ -165,9 +165,16 @@
     <string name="tour_title_4">صور تجريبية جاهزة للتجربة!</string>
     <string name="tour_desc_4">أضفنا لك 5 صور تجريبية لشخص واحد باختلافات خفيفة لتفهم فوراً كيف تشتغل كل الميزات. فيك تحذفها بأي وقت من معرض الصور.</string>
 
+    <!-- Theme / Appearance -->
+    <string name="section_theme">المظهر</string>
+    <string name="theme_title">لون واجهة التطبيق</string>
+    <string name="theme_system">النظام</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
+
     <!-- Developer Credit -->
     <string name="developer_credit">By : Adnan Shanan</string>
     <string name="app_tagline">Every Day.A New Memory</string>
     <string name="instagram_label">حساب إنستغرام</string>
-    <string name="version_label">Visage v3.1.0</string>
+    <string name="version_label">Visage v3.2.0</string>
 </resources>

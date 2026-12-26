@@ -86,8 +86,8 @@
     <string name="compare_pick_before">Pick Before</string>
     <string name="compare_pick_after">Pick After</string>
     <string name="compare_swap">Swap</string>
-    <string name="compare_empty_title">Need 2 photos to compare</string>
-    <string name="compare_empty_desc">Capture photos on at least two days to slide between Before and After.</string>
+    <string name="compare_empty_title">Unlocks on Day 2</string>
+    <string name="compare_empty_desc">Take a second photo tomorrow to unlock Before &amp; After, Manual Scrub, and Timelapse.</string>
     <string name="compare_drag_hint">Drag the vertical handle to compare</string>
 
     <!-- Timeline -->
@@ -165,9 +165,16 @@
     <string name="tour_title_4">Demo Photos Ready to Try!</string>
     <string name="tour_desc_4">We added 5 sample progression photos so you can test every feature right away. Delete them anytime in Photos.</string>
 
+    <!-- Theme / Appearance -->
+    <string name="section_theme">Appearance</string>
+    <string name="theme_title">App Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+
     <!-- Developer Credit -->
     <string name="developer_credit">By : Adnan Shanan</string>
     <string name="app_tagline">Every Day.A New Memory</string>
     <string name="instagram_label">Follow on Instagram</string>
-    <string name="version_label">Visage v3.1.0</string>
+    <string name="version_label">Visage v3.2.0</string>
 </resources>

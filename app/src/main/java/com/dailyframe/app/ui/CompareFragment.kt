@@ -119,6 +119,10 @@ class CompareFragment : Fragment() {
         binding.btnCompareSettings.setOnClickListener {
             (activity as? MainActivity)?.openSettings()
         }
+        binding.btnCompareGoCamera.attachSpringPress(scaleDown = 0.94f)
+        binding.btnCompareGoCamera.setOnClickListener {
+            (activity as? MainActivity)?.switchToTab(R.id.nav_camera)
+        }
 
         binding.btnCompareProfile.setOnClickListener {
             stopPlayback()
@@ -278,7 +282,14 @@ class CompareFragment : Fragment() {
         binding.btnCompareProfile.text = active.name
 
         photos = repository.getPhotosChronological(active.id)
-        if (photos.size < 2) {
+        val hasEnoughToCompare = photos.size >= 2
+        binding.toggleCompareMode.isEnabled = hasEnoughToCompare
+        binding.btnModeTimelapse.isEnabled = hasEnoughToCompare
+        binding.btnModeScrub.isEnabled = hasEnoughToCompare
+        binding.btnModeSplit.isEnabled = hasEnoughToCompare
+        binding.toggleCompareMode.alpha = if (hasEnoughToCompare) 1f else 0.45f
+
+        if (!hasEnoughToCompare) {
             binding.studioContainer.isVisible = false
             binding.emptyCompare.isVisible = true
             releaseBitmaps()

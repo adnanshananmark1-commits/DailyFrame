@@ -60,6 +60,11 @@ class AppPrefs(context: Context) {
         get() = prefs.getStringSet(KEY_DEMO_PHOTO_KEYS, emptySet())?.toSet() ?: emptySet()
         set(value) = prefs.edit().putStringSet(KEY_DEMO_PHOTO_KEYS, value).apply()
 
+    // Theme mode: "system" (default), "light", "dark"
+    var themeMode: String
+        get() = prefs.getString(KEY_THEME_MODE, THEME_SYSTEM) ?: THEME_SYSTEM
+        set(value) = prefs.edit().putString(KEY_THEME_MODE, value).apply()
+
     companion object {
         private const val PREFS_NAME = "dailyframe_prefs"
         const val DEFAULT_PROFILE_ID = "default"
@@ -69,6 +74,10 @@ class AppPrefs(context: Context) {
         const val RES_COMPACT = 800
         const val RES_HD = 1280
         const val RES_FHD = 1920
+
+        const val THEME_SYSTEM = "system"
+        const val THEME_LIGHT = "light"
+        const val THEME_DARK = "dark"
 
         private const val KEY_GHOST_ENABLED = "ghost_enabled"
         private const val KEY_GHOST_OPACITY = "ghost_opacity"
@@ -83,5 +92,6 @@ class AppPrefs(context: Context) {
         private const val KEY_DEMO_SEEDED = "demo_seeded"
         private const val KEY_ONBOARDING_SHOWN = "onboarding_shown"
         private const val KEY_DEMO_PHOTO_KEYS = "demo_photo_keys"
+        private const val KEY_THEME_MODE = "theme_mode"
     }
 }

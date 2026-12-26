@@ -557,6 +557,22 @@
             android:text="@string/compare_empty_desc"
             android:textColor="@color/text_secondary"
             android:textSize="14sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCompareGoCamera"
+            android:layout_width="wrap_content"
+            android:layout_height="50dp"
+            android:layout_marginTop="22dp"
+            android:paddingStart="26dp"
+            android:paddingEnd="26dp"
+            android:text="@string/timelapse_go_camera"
+            android:textColor="@color/on_primary"
+            android:textStyle="bold"
+            app:backgroundTint="@color/accent_violet"
+            app:cornerRadius="999dp"
+            app:icon="@drawable/ic_camera"
+            app:iconPadding="10dp"
+            app:iconTint="@color/on_primary" />
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

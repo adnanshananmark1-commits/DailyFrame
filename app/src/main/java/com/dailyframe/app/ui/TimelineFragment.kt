@@ -88,9 +88,10 @@ class TimelineFragment : Fragment() {
             if (prefs.sortNewestFirst) R.string.sort_newest else R.string.sort_oldest
         )
 
-        binding.tvStatTotal.text = chronological.size.toString()
-        binding.tvStatStreak.text = repository.calculateCurrentStreak(active.id).toString()
-        binding.tvStatFirstDay.text = chronological.firstOrNull()?.let {
+        val realPhotos = repository.getRealPhotosChronological(active.id)
+        binding.tvStatTotal.text = realPhotos.size.toString()
+        binding.tvStatStreak.text = if (realPhotos.isEmpty()) "0" else repository.calculateCurrentStreak(active.id).toString()
+        binding.tvStatFirstDay.text = realPhotos.firstOrNull()?.let {
             repository.formatDisplayDate(it.dateKey)
         } ?: "—"
 

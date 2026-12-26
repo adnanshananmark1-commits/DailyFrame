@@ -42,6 +42,7 @@ class SettingsFragment : Fragment() {
     private lateinit var profileRepo: ProfileRepository
 
     private var suppressLanguageListener = false
+    private var suppressThemeListener = false
     private var suppressRatioListener = false
     private var suppressResListener = false
     private var suppressReminderListener = false
@@ -136,6 +137,7 @@ class SettingsFragment : Fragment() {
         setupCameraDefaultsSection()
         setupReminderSection()
         setupBackupSection()
+        setupThemeSection()
         setupLanguageSection()
         setupDeveloperSection()
         updateStorageSummary()
@@ -321,6 +323,30 @@ class SettingsFragment : Fragment() {
 
         binding.btnImportBackup.setOnClickListener {
             importBackupLauncher.launch(arrayOf("application/zip", "application/octet-stream"))
+        }
+    }
+
+    private fun setupThemeSection() {
+        suppressThemeListener = true
+        val checkedId = when (prefs.themeMode) {
+            AppPrefs.THEME_LIGHT -> R.id.btnThemeLight
+            AppPrefs.THEME_DARK -> R.id.btnThemeDark
+            else -> R.id.btnThemeSystem
+        }
+        binding.toggleThemeMode.check(checkedId)
+        suppressThemeListener = false
+
+        binding.toggleThemeMode.addOnButtonCheckedListener { _, id, isChecked ->
+            if (!isChecked || suppressThemeListener) return@addOnButtonCheckedListener
+            val mode = when (id) {
+                R.id.btnThemeLight -> AppPrefs.THEME_LIGHT
+                R.id.btnThemeDark -> AppPrefs.THEME_DARK
+                else -> AppPrefs.THEME_SYSTEM
+            }
+            if (prefs.themeMode != mode) {
+                prefs.themeMode = mode
+                com.dailyframe.app.DailyFrameApp.applyThemeMode(mode)
+            }
         }
     }
 

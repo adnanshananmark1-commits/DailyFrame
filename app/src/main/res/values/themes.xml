@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.DailyFrame" parent="Theme.Material3.Dark.NoActionBar">
+    <style name="Theme.DailyFrame" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/accent_violet</item>
         <item name="colorOnPrimary">@color/on_primary</item>
         <item name="colorPrimaryContainer">@color/accent_violet_dim</item>
@@ -28,28 +28,24 @@
 
         <item name="android:statusBarColor">@color/bg_obsidian</item>
         <item name="android:navigationBarColor">@color/bg_obsidian</item>
-        <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
 
-        <!-- Clean vertical typography for Arabic & English -->
         <item name="android:includeFontPadding">false</item>
         <item name="android:textViewStyle">@style/Widget.DailyFrame.TextView</item>
         <item name="materialButtonStyle">@style/Widget.DailyFrame.Button</item>
 
-        <!-- Expressive rounded shape tokens -->
         <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.DailyFrame.Small</item>
         <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.DailyFrame.Medium</item>
         <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.DailyFrame.Large</item>
     </style>
 
-    <!-- Raised, airy typography so Arabic never feels cramped or too low -->
     <style name="Widget.DailyFrame.TextView" parent="Widget.MaterialComponents.TextView">
         <item name="android:includeFontPadding">false</item>
         <item name="android:lineSpacingMultiplier">1.15</item>
         <item name="android:paddingBottom">2dp</item>
     </style>
 
-    <!-- Generous icon-to-text gap on every button -->
     <style name="Widget.DailyFrame.Button" parent="Widget.Material3.Button">
         <item name="iconPadding">12dp</item>
         <item name="android:includeFontPadding">false</item>
@@ -78,7 +74,6 @@
         <item name="cornerSize">24dp</item>
     </style>
 
-    <!-- Raised bottom nav text so labels sit comfortably separated from icons -->
     <style name="TextAppearance.DailyFrame.NavLabel" parent="TextAppearance.Material3.LabelSmall">
         <item name="android:textSize">11sp</item>
         <item name="android:includeFontPadding">false</item>
@@ -90,7 +85,6 @@
         <item name="android:includeFontPadding">false</item>
     </style>
 
-    <!-- Expressive Bottom Navigation active indicator -->
     <style name="Widget.DailyFrame.NavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
         <item name="android:color">@color/accent_violet_dim</item>
         <item name="android:width">54dp</item>
@@ -99,7 +93,6 @@
         <item name="shapeAppearance">@style/ShapeAppearance.DailyFrame.Pill</item>
     </style>
 
-    <!-- Expressive circular tonal icon button (pixel-centered icon) -->
     <style name="Widget.DailyFrame.IconButton.Glass" parent="Widget.Material3.Button.IconButton.Filled.Tonal">
         <item name="android:insetTop">0dp</item>
         <item name="android:insetBottom">0dp</item>
@@ -113,7 +106,7 @@
         <item name="iconGravity">textStart</item>
         <item name="iconPadding">0dp</item>
         <item name="backgroundTint">@color/overlay_pill</item>
-        <item name="iconTint">@color/text_primary</item>
+        <item name="iconTint">@color/overlay_text_primary</item>
         <item name="strokeColor">@color/overlay_glass_stroke</item>
         <item name="strokeWidth">1dp</item>
         <item name="shapeAppearance">@style/ShapeAppearance.DailyFrame.Pill</item>
@@ -136,7 +129,6 @@
         <item name="shapeAppearance">@style/ShapeAppearance.DailyFrame.Pill</item>
     </style>
 
-    <!-- Thick modern M3 Slider -->
     <style name="Widget.DailyFrame.Slider" parent="Widget.Material3.Slider">
         <item name="trackHeight">10dp</item>
         <item name="thumbRadius">10dp</item>
@@ -146,7 +138,6 @@
         <item name="labelBehavior">gone</item>
     </style>
 
-    <!-- Expressive Filter Chip -->
     <style name="Widget.DailyFrame.Chip.Fps" parent="Widget.Material3.Chip.Filter">
         <item name="chipCornerRadius">999dp</item>
         <item name="chipMinHeight">38dp</item>
@@ -159,7 +150,6 @@
         <item name="android:includeFontPadding">false</item>
     </style>
 
-    <!-- Segmented Toggle Button -->
     <style name="Widget.DailyFrame.ToggleButton" parent="Widget.Material3.Button.OutlinedButton">
         <item name="backgroundTint">@color/toggle_btn_bg</item>
         <item name="strokeColor">@color/toggle_btn_stroke</item>
@@ -171,7 +161,6 @@
         <item name="android:includeFontPadding">false</item>
     </style>
 
-    <!-- Expressive Dialog -->
     <style name="ThemeOverlay.DailyFrame.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
         <item name="shapeAppearanceOverlay">@style/ShapeAppearance.DailyFrame.Large</item>
         <item name="colorSurface">@color/surface_elevated</item>

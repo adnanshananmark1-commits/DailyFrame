@@ -24,6 +24,61 @@ class PhotoRepository(private val context: Context) {
     init {
         migrateLegacyPhotosIfNeeded()
         seedDemoPhotosIfNeeded()
+        // If the user upgraded from an older version where they already took a real photo,
+        // clean up the leftover demo photos immediately!
+        if (hasAnyRealPhoto()) {
+            clearDemoPhotosIfPresent()
+        }
+    }
+
+    private fun sha256(bytes: ByteArray): String {
+        val digest = java.security.MessageDigest.getInstance("SHA-256").digest(bytes)
+        return digest.joinToString("") { "%02x".format(it) }
+    }
+
+    private fun demoAssetHashes(): Set<String> {
+        val cached = cachedDemoHashes
+        if (cached != null) return cached
+        val hashes = mutableSetOf<String>()
+        for (i in 1..5) {
+            runCatching {
+                context.assets.open("demo_photos/day$i.jpg").use { ins ->
+                    hashes.add(sha256(ins.readBytes()))
+                }
+            }
+        }
+        cachedDemoHashes = hashes
+        return hashes
+    }
+
+    fun isDemoPhoto(file: File): Boolean {
+        if (file.nameWithoutExtension in prefs.demoPhotoKeys) return true
+        val hashes = demoAssetHashes()
+        if (hashes.isEmpty()) return false
+        return runCatching { sha256(file.readBytes()) in hashes }.getOrDefault(false)
+    }
+
+    fun hasAnyRealPhoto(profileId: String = AppPrefs.DEFAULT_PROFILE_ID): Boolean {
+        val files = photosDir(profileId).listFiles { f ->
+            f.isFile && f.extension.equals("jpg", ignoreCase = true)
+        } ?: return false
+        return files.any { !isDemoPhoto(it) }
+    }
+
+    fun getRealPhotosChronological(profileId: String = activeProfileId()): List<DailyPhoto> {
+        val files = photosDir(profileId).listFiles { file ->
+            file.isFile && file.extension.equals("jpg", ignoreCase = true) && !isDemoPhoto(file)
+        } ?: emptyArray()
+
+        return files
+            .sortedBy { it.nameWithoutExtension }
+            .mapIndexed { index, file ->
+                DailyPhoto(
+                    dateKey = file.nameWithoutExtension,
+                    file = file,
+                    dayNumber = index + 1
+                )
+            }
     }
 
     private fun seedDemoPhotosIfNeeded() {
@@ -37,7 +92,6 @@ class PhotoRepository(private val context: Context) {
         try {
             val cal = Calendar.getInstance()
             val seededKeys = mutableSetOf<String>()
-            // Put demo photos on days -5 to -1 so "today" stays free for the user's real selfie!
             for (i in 1..5) {
                 val targetCal = (cal.clone() as Calendar).apply {
                     add(Calendar.DAY_OF_YEAR, -(6 - i))
@@ -57,20 +111,20 @@ class PhotoRepository(private val context: Context) {
     }
 
     /**
-     * Removes the temporary onboarding demo photos as soon as the user saves
-     * their first real photo so their own transformation starts cleanly at Day 1.
+     * Removes ALL temporary demo photos (both tracked keys and legacy hash matches)
+     * as soon as the user saves their first real photo so they start cleanly at Day 1.
      */
     fun clearDemoPhotosIfPresent() {
-        val keys = prefs.demoPhotoKeys
-        if (keys.isEmpty()) return
-
         val defaultDir = ProfileRepository.profilePhotosDir(context, AppPrefs.DEFAULT_PROFILE_ID)
         val defaultProfile = profileRepo.getProfiles().find { it.id == AppPrefs.DEFAULT_PROFILE_ID }
         var ghostCleared = false
 
-        keys.forEach { key ->
-            val file = File(defaultDir, "$key.jpg")
-            if (file.exists()) {
+        val allFiles = defaultDir.listFiles { f ->
+            f.isFile && f.extension.equals("jpg", ignoreCase = true)
+        } ?: emptyArray()
+
+        allFiles.forEach { file ->
+            if (isDemoPhoto(file)) {
                 if (defaultProfile?.ghostReferencePath == file.absolutePath) {
                     ghostCleared = true
                 }
@@ -336,5 +390,7 @@ class PhotoRepository(private val context: Context) {
 
     companion object {
         private const val JPEG_QUALITY = 92
+        @Volatile
+        private var cachedDemoHashes: Set<String>? = null
     }
 }
