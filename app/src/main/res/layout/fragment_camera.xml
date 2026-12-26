@@ -5,126 +5,25 @@
     android:layout_height="match_parent"
     android:background="@color/bg_obsidian">
 
-    <!-- Top compact bar: Profile pill + Ratio pill + Controls -->
-    <LinearLayout
-        android:id="@+id/topBar"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_gravity="top"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingStart="12dp"
-        android:paddingTop="10dp"
-        android:paddingEnd="12dp"
-        android:paddingBottom="6dp">
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnProfilePill"
-            style="@style/Widget.Material3.Button.TonalButton"
-            android:layout_width="wrap_content"
-            android:layout_height="38dp"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
-            android:paddingStart="12dp"
-            android:paddingEnd="14dp"
-            android:textColor="@color/on_primary_container"
-            android:textSize="12sp"
-            app:backgroundTint="@color/accent_violet_dim"
-            app:cornerRadius="999dp"
-            app:icon="@drawable/ic_folder"
-            app:iconPadding="8dp"
-            app:iconSize="16dp"
-            app:iconTint="@color/accent_violet_light" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnRatioPill"
-            style="@style/Widget.Material3.Button.TonalButton"
-            android:layout_width="wrap_content"
-            android:layout_height="38dp"
-            android:layout_marginStart="8dp"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
-            android:minWidth="0dp"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp"
-            android:text="3:4"
-            android:textColor="@color/accent_cyan"
-            android:textSize="12sp"
-            android:textStyle="bold"
-            app:backgroundTint="@color/accent_cyan_dim"
-            app:cornerRadius="999dp" />
-
-        <Space
-            android:layout_width="0dp"
-            android:layout_height="1dp"
-            android:layout_weight="1" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnFlash"
-            style="@style/Widget.DailyFrame.IconButton.Glass"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:contentDescription="@string/toggle_flash"
-            app:icon="@drawable/ic_flash_off"
-            app:iconSize="18dp" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnFaceGuide"
-            style="@style/Widget.DailyFrame.IconButton.Glass"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:layout_marginStart="6dp"
-            android:contentDescription="@string/toggle_guide"
-            app:icon="@drawable/ic_face_guide"
-            app:iconSize="18dp"
-            app:iconTint="@color/accent_cyan" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnGhostToggle"
-            style="@style/Widget.DailyFrame.IconButton.Glass"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:layout_marginStart="6dp"
-            android:contentDescription="@string/toggle_ghost"
-            app:icon="@drawable/ic_layers"
-            app:iconSize="18dp"
-            app:iconTint="@color/accent_violet_light" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnCameraSettings"
-            style="@style/Widget.DailyFrame.IconButton.Glass"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:layout_marginStart="6dp"
-            android:contentDescription="@string/settings_title"
-            app:icon="@drawable/ic_settings"
-            app:iconSize="18dp"
-            app:iconTint="@color/text_primary" />
-    </LinearLayout>
-
-    <!-- Main viewfinder container with enforced aspect ratio (default 3:4) -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_marginTop="54dp"
-        android:paddingStart="10dp"
-        android:paddingEnd="10dp"
-        android:paddingBottom="6dp">
+        android:layout_height="match_parent">
 
+        <!-- Edge-to-edge full-width viewfinder (NO side margins, NO top panel!) -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/viewfinderCard"
             android:layout_width="0dp"
             android:layout_height="0dp"
             app:cardBackgroundColor="@color/black"
-            app:cardCornerRadius="28dp"
-            app:layout_constraintBottom_toTopOf="@id/bottomControls"
+            app:cardCornerRadius="0dp"
+            app:cardElevation="0dp"
+            app:layout_constraintBottom_toTopOf="@id/shutterRow"
             app:layout_constraintDimensionRatio="H,3:4"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.45"
-            app:strokeColor="@color/surface_border_subtle"
-            app:strokeWidth="1dp">
+            app:layout_constraintVertical_bias="0.0"
+            app:strokeWidth="0dp">
 
             <FrameLayout
                 android:layout_width="match_parent"
@@ -157,7 +56,7 @@
                     android:alpha="0"
                     android:background="@color/white" />
 
-                <!-- Day & Streak floating pills inside viewfinder -->
+                <!-- Minimal floating Day / Streak pill -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -175,7 +74,7 @@
                         android:paddingTop="6dp"
                         android:paddingEnd="12dp"
                         android:paddingBottom="6dp"
-                        android:textColor="@color/text_primary"
+                        android:textColor="@color/overlay_text_primary"
                         android:textSize="12sp"
                         android:textStyle="bold" />
 
@@ -200,116 +99,265 @@
                     android:id="@+id/tvTodayStatus"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="bottom|center_horizontal"
-                    android:layout_marginBottom="12dp"
+                    android:layout_gravity="top|end"
+                    android:layout_margin="12dp"
                     android:background="@drawable/bg_pill_overlay"
-                    android:paddingStart="14dp"
+                    android:paddingStart="12dp"
                     android:paddingTop="6dp"
-                    android:paddingEnd="14dp"
+                    android:paddingEnd="12dp"
                     android:paddingBottom="6dp"
                     android:text="@string/today_done_badge"
                     android:textColor="@color/accent_emerald"
-                    android:textSize="12sp"
+                    android:textSize="11sp"
                     android:textStyle="bold"
                     android:visibility="gone" />
+
+                <!-- Compact bottom floating controls inside viewfinder (Pixel zoom-pill style) -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|center_horizontal"
+                    android:layout_marginBottom="12dp"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <!-- Ghost opacity slider (only when ghost is active) -->
+                    <LinearLayout
+                        android:id="@+id/ghostSliderContainer"
+                        android:layout_width="220dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:background="@drawable/bg_pill_overlay"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:id="@+id/tvGhostOpacityLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/overlay_text_primary"
+                            android:textSize="10sp"
+                            android:textStyle="bold" />
+
+                        <com.google.android.material.slider.Slider
+                            android:id="@+id/seekGhostOpacity"
+                            style="@style/Widget.DailyFrame.Slider"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:stepSize="1"
+                            android:value="35"
+                            android:valueFrom="5"
+                            android:valueTo="85"
+                            app:thumbColor="@color/accent_violet_light"
+                            app:trackColorActive="@color/accent_violet"
+                            app:trackColorInactive="#55FFFFFF" />
+                    </LinearLayout>
+
+                    <!-- Compact pill strip: Flash | Face Guide | Ghost | Ratio -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:background="@drawable/bg_pill_overlay"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="6dp"
+                        android:paddingEnd="6dp">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnFlash"
+                            style="@style/Widget.DailyFrame.IconButton.Glass"
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:contentDescription="@string/toggle_flash"
+                            app:backgroundTint="@android:color/transparent"
+                            app:icon="@drawable/ic_flash_off"
+                            app:iconSize="17dp"
+                            app:strokeWidth="0dp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnFaceGuide"
+                            style="@style/Widget.DailyFrame.IconButton.Glass"
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:layout_marginStart="4dp"
+                            android:contentDescription="@string/toggle_guide"
+                            app:backgroundTint="@android:color/transparent"
+                            app:icon="@drawable/ic_face_guide"
+                            app:iconSize="17dp"
+                            app:iconTint="@color/accent_cyan"
+                            app:strokeWidth="0dp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnGhostToggle"
+                            style="@style/Widget.DailyFrame.IconButton.Glass"
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:layout_marginStart="4dp"
+                            android:contentDescription="@string/toggle_ghost"
+                            app:backgroundTint="@android:color/transparent"
+                            app:icon="@drawable/ic_layers"
+                            app:iconSize="17dp"
+                            app:iconTint="@color/accent_violet_light"
+                            app:strokeWidth="0dp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnRatioPill"
+                            style="@style/Widget.Material3.Button.TextButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="30dp"
+                            android:layout_marginStart="4dp"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            android:minWidth="0dp"
+                            android:paddingStart="10dp"
+                            android:paddingEnd="10dp"
+                            android:text="3:4"
+                            android:textColor="@color/overlay_text_primary"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            app:backgroundTint="#33FFFFFF"
+                            app:cornerRadius="999dp" />
+                    </LinearLayout>
+                </LinearLayout>
             </FrameLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Bottom Controls Dock -->
+        <!-- Open Pixel-Style Shutter Row (NO bulky card background!) -->
         <LinearLayout
-            android:id="@+id/bottomControls"
+            android:id="@+id/shutterRow"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:background="@drawable/bg_card"
-            android:orientation="vertical"
-            android:paddingStart="16dp"
-            android:paddingTop="10dp"
-            android:paddingEnd="16dp"
-            android:paddingBottom="12dp"
-            app:layout_constraintBottom_toBottomOf="parent"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingStart="24dp"
+            android:paddingTop="18dp"
+            android:paddingEnd="24dp"
+            android:paddingBottom="10dp"
+            app:layout_constraintBottom_toTopOf="@id/utilityRow"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent">
 
-            <!-- Ghost opacity slider -->
-            <LinearLayout
-                android:id="@+id/ghostSliderContainer"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+            <!-- Left: Circular Gallery Import Button (shows latest thumbnail when available) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/galleryThumbCard"
+                android:layout_width="54dp"
+                android:layout_height="54dp"
+                app:cardBackgroundColor="@color/surface_elevated"
+                app:cardCornerRadius="27dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/text_primary"
+                app:strokeWidth="1.8dp">
 
-                <TextView
-                    android:id="@+id/tvGhostOpacityLabel"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:minWidth="86dp"
-                    android:textColor="@color/text_primary"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-
-                <com.google.android.material.slider.Slider
-                    android:id="@+id/seekGhostOpacity"
-                    style="@style/Widget.DailyFrame.Slider"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:stepSize="1"
-                    android:value="35"
-                    android:valueFrom="5"
-                    android:valueTo="85"
-                    app:thumbColor="@color/accent_violet_light"
-                    app:trackColorActive="@color/accent_violet"
-                    app:trackColorInactive="@color/surface_highest" />
-            </LinearLayout>
-
-            <!-- Shutter row -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:orientation="horizontal">
+                <ImageView
+                    android:id="@+id/ivGalleryThumb"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@string/import_gallery"
+                    android:scaleType="centerCrop"
+                    android:visibility="gone" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnImportGallery"
                     style="@style/Widget.DailyFrame.IconButton.Tonal"
-                    android:layout_width="54dp"
-                    android:layout_height="54dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
                     android:contentDescription="@string/import_gallery"
-                    app:backgroundTint="@color/surface_highest"
+                    app:backgroundTint="@android:color/transparent"
                     app:icon="@drawable/ic_gallery"
                     app:iconSize="22dp"
                     app:iconTint="@color/text_primary" />
+            </com.google.android.material.card.MaterialCardView>
 
-                <Space
-                    android:layout_width="32dp"
-                    android:layout_height="1dp" />
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
 
-                <ImageButton
-                    android:id="@+id/btnCapture"
-                    android:layout_width="76dp"
-                    android:layout_height="76dp"
-                    android:background="@android:color/transparent"
-                    android:contentDescription="@string/nav_camera"
-                    android:scaleType="fitCenter"
-                    android:src="@drawable/bg_shutter_button" />
+            <!-- Center: Pixel Camera Shutter Button -->
+            <ImageButton
+                android:id="@+id/btnCapture"
+                android:layout_width="82dp"
+                android:layout_height="82dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="@string/nav_camera"
+                android:scaleType="fitCenter"
+                android:src="@drawable/bg_shutter_button" />
 
-                <Space
-                    android:layout_width="32dp"
-                    android:layout_height="1dp" />
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <!-- Right: Hollow Outlined Circular Flip Camera Button -->
+            <FrameLayout
+                android:layout_width="54dp"
+                android:layout_height="54dp"
+                android:background="@drawable/bg_circle_outline">
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnFlipCamera"
                     style="@style/Widget.DailyFrame.IconButton.Tonal"
-                    android:layout_width="54dp"
-                    android:layout_height="54dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
                     android:contentDescription="@string/switch_camera"
-                    app:backgroundTint="@color/surface_highest"
+                    app:backgroundTint="@android:color/transparent"
                     app:icon="@drawable/ic_flip_camera"
-                    app:iconSize="22dp"
+                    app:iconSize="24dp"
                     app:iconTint="@color/text_primary" />
-            </LinearLayout>
+            </FrameLayout>
+        </LinearLayout>
+
+        <!-- Minimal bottom utility row: Profile + Settings (replaces removed top panel!) -->
+        <LinearLayout
+            android:id="@+id/utilityRow"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:paddingBottom="6dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnProfilePill"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="14dp"
+                android:textColor="@color/on_primary_container"
+                android:textSize="11.5sp"
+                app:backgroundTint="@color/accent_violet_dim"
+                app:cornerRadius="999dp"
+                app:icon="@drawable/ic_folder"
+                app:iconPadding="8dp"
+                app:iconSize="15dp"
+                app:iconTint="@color/accent_violet_light" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCameraSettings"
+                style="@style/Widget.DailyFrame.IconButton.Tonal"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:contentDescription="@string/settings_title"
+                app:backgroundTint="@color/surface_elevated"
+                app:icon="@drawable/ic_settings"
+                app:iconSize="19dp"
+                app:iconTint="@color/text_primary" />
         </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
 

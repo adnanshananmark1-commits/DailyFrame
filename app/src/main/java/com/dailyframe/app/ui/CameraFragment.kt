@@ -195,8 +195,8 @@ class CameraFragment : Fragment() {
         binding.btnFlash.setIconResource(
             if (flashEnabled) R.drawable.ic_flash_on else R.drawable.ic_flash_off
         )
-        val tint = if (flashEnabled) R.color.accent_cyan else R.color.text_primary
-        val bg = if (flashEnabled) R.color.accent_cyan_dim else R.color.overlay_pill
+        val tint = if (flashEnabled) R.color.accent_cyan else R.color.overlay_text_primary
+        val bg = if (flashEnabled) R.color.accent_cyan_dim else android.R.color.transparent
         binding.btnFlash.iconTint = ColorStateList.valueOf(ContextCompat.getColor(ctx, tint))
         binding.btnFlash.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(ctx, bg))
         imageCapture?.flashMode = if (flashEnabled) {
@@ -210,8 +210,8 @@ class CameraFragment : Fragment() {
         val ctx = requireContext()
         val enabled = prefs.faceGuideEnabled
         binding.faceGuideView.isVisible = enabled
-        val tint = if (enabled) R.color.accent_cyan else R.color.text_secondary
-        val bg = if (enabled) R.color.accent_cyan_dim else R.color.overlay_pill
+        val tint = if (enabled) R.color.accent_cyan else R.color.overlay_text_secondary
+        val bg = if (enabled) R.color.accent_cyan_dim else android.R.color.transparent
         binding.btnFaceGuide.iconTint = ColorStateList.valueOf(ContextCompat.getColor(ctx, tint))
         binding.btnFaceGuide.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(ctx, bg))
     }
@@ -234,6 +234,23 @@ class CameraFragment : Fragment() {
         }
 
         binding.tvTodayStatus.isVisible = hasToday
+        val latestReal = photos.lastOrNull()
+        if (latestReal != null) {
+            viewLifecycleOwner.lifecycleScope.launch {
+                val thumb = withContext(Dispatchers.IO) {
+                    repository.decodeScaledBitmap(latestReal.path, 160)
+                }
+                if (_binding == null) return@launch
+                if (thumb != null) {
+                    binding.ivGalleryThumb.setImageBitmap(thumb)
+                    binding.ivGalleryThumb.isVisible = true
+                    binding.btnImportGallery.alpha = 0f
+                }
+            }
+        } else {
+            binding.ivGalleryThumb.isVisible = false
+            binding.btnImportGallery.alpha = 1f
+        }
         loadGhostReference(activeProfile.id)
     }
 
@@ -245,9 +262,9 @@ class CameraFragment : Fragment() {
             binding.ghostSliderContainer.isVisible = false
             val ctx = requireContext()
             binding.btnGhostToggle.iconTint =
-                ColorStateList.valueOf(ContextCompat.getColor(ctx, R.color.text_muted))
+                ColorStateList.valueOf(ContextCompat.getColor(ctx, R.color.overlay_text_secondary))
             binding.btnGhostToggle.backgroundTintList =
-                ColorStateList.valueOf(ContextCompat.getColor(ctx, R.color.overlay_pill))
+                ColorStateList.valueOf(ContextCompat.getColor(ctx, android.R.color.transparent))
             return
         }
 
@@ -272,8 +289,8 @@ class CameraFragment : Fragment() {
         binding.ghostOverlayImage.alpha = prefs.ghostOpacity / 100f
         binding.tvGhostOpacityLabel.text = getString(R.string.ghost_opacity_format, prefs.ghostOpacity)
 
-        val tint = if (enabled) R.color.accent_violet_light else R.color.text_secondary
-        val bg = if (enabled) R.color.accent_violet_dim else R.color.overlay_pill
+        val tint = if (enabled) R.color.accent_violet_light else R.color.overlay_text_secondary
+        val bg = if (enabled) R.color.accent_violet_dim else android.R.color.transparent
         binding.btnGhostToggle.iconTint = ColorStateList.valueOf(ContextCompat.getColor(ctx, tint))
         binding.btnGhostToggle.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(ctx, bg))
     }
