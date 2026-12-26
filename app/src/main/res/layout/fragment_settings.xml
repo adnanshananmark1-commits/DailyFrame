@@ -692,100 +692,66 @@
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Minimal Developer Credit Footer: By : Adnan Shanan + Instagram logo only -->
+        <!-- Minimal Centered Developer Footer (no "Your face" motto) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:gravity="center"
+            android:layout_marginTop="24dp"
+            android:gravity="center_horizontal"
             android:orientation="vertical"
-            android:paddingTop="6dp"
-            android:paddingBottom="10dp">
+            android:paddingTop="8dp"
+            android:paddingBottom="16dp">
 
-            <LinearLayout
+            <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:gravity="start"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/developer_credit"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/app_tagline"
-                        android:textColor="@color/accent_violet_light"
-                        android:textSize="11sp"
-                        android:textStyle="italic" />
-                </LinearLayout>
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnInstagram"
-                    style="@style/Widget.DailyFrame.IconButton.Tonal"
-                    android:layout_width="38dp"
-                    android:layout_height="38dp"
-                    android:layout_marginStart="14dp"
-                    android:contentDescription="@string/instagram_label"
-                    app:backgroundTint="@color/accent_rose_dim"
-                    app:icon="@drawable/ic_instagram"
-                    app:iconSize="19dp"
-                    app:iconTint="@color/accent_rose" />
-            </LinearLayout>
+                android:gravity="center"
+                android:text="@string/app_tagline"
+                android:textColor="@color/accent_violet"
+                android:textSize="13sp"
+                android:textStyle="bold" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="@string/visage_motto"
-                android:textColor="@color/text_muted"
-                android:textSize="11sp" />
+                android:gravity="center"
+                android:text="@string/developer_credit"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp" />
 
-            <LinearLayout
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnInstagram"
+                style="@style/Widget.DailyFrame.IconButton.Tonal"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginTop="12dp"
+                android:contentDescription="@string/instagram_label"
+                app:backgroundTint="@color/accent_rose_dim"
+                app:icon="@drawable/ic_instagram"
+                app:iconSize="20dp"
+                app:iconTint="@color/accent_rose" />
+
+            <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:text="@string/version_label"
+                android:textColor="@color/text_muted"
+                android:textSize="11.5sp" />
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnReplayTour"
-                    style="@style/Widget.Material3.Button.TextButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="34dp"
-                    android:insetTop="0dp"
-                    android:insetBottom="0dp"
-                    android:text="@string/tour_replay_btn"
-                    android:textColor="@color/accent_cyan"
-                    android:textSize="11sp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
-                    android:text="•"
-                    android:textColor="@color/text_muted"
-                    android:textSize="11sp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
-                    android:text="@string/version_label"
-                    android:textColor="@color/text_muted"
-                    android:textSize="11sp" />
-            </LinearLayout>
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnReplayTour"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:layout_marginTop="4dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:text="@string/tour_replay_btn"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp" />
         </LinearLayout>
     </LinearLayout>
 </ScrollView>

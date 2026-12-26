@@ -173,8 +173,71 @@ class CameraFragment : Fragment() {
         }
 
         binding.btnImportGallery.setOnClickListener {
-            galleryPickerLauncher.launch("image/*")
+            val activeId = profileRepo.getActiveProfile().id
+            val latest = repository.getRealPhotosChronological(activeId).lastOrNull()
+            if (latest != null) {
+                showLatestPhotoPreviewDialog(latest, activeId)
+            } else {
+                galleryPickerLauncher.launch("image/*")
+            }
         }
+        binding.btnImportGallery.setOnLongClickListener {
+            galleryPickerLauncher.launch("image/*")
+            true
+        }
+    }
+
+    private fun showLatestPhotoPreviewDialog(photo: com.dailyframe.app.data.DailyPhoto, profileId: String) {
+        val ctx = context ?: return
+        val dialog = android.app.Dialog(ctx)
+        dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
+        val previewBinding = com.dailyframe.app.databinding.DialogPhotoPreviewBinding.inflate(layoutInflater)
+        dialog.setContentView(previewBinding.root)
+        dialog.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
+        dialog.window?.setLayout(
+            (resources.displayMetrics.widthPixels * 0.92).toInt(),
+            ViewGroup.LayoutParams.WRAP_CONTENT
+        )
+
+        previewBinding.tvPreviewDay.text = getString(R.string.day_badge_format, photo.dayNumber)
+        previewBinding.tvPreviewDate.text = repository.formatDisplayDate(photo.dateKey)
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            val bitmap = withContext(Dispatchers.IO) {
+                repository.decodeScaledBitmap(photo.path, 1080)
+            }
+            if (bitmap != null && dialog.isShowing) {
+                previewBinding.ivPreviewPhoto.setImageBitmap(bitmap)
+            }
+        }
+
+        previewBinding.btnClosePreview.setOnClickListener { dialog.dismiss() }
+        previewBinding.btnUseAsGhost.setOnClickListener {
+            repository.setGhostReference(photo.path, profileId)
+            prefs.ghostEnabled = true
+            Toast.makeText(requireContext(), R.string.ghost_ref_updated, Toast.LENGTH_SHORT).show()
+            updateBadgesAndGhost()
+            dialog.dismiss()
+        }
+        previewBinding.btnDeletePhoto.setOnClickListener {
+            com.google.android.material.dialog.MaterialAlertDialogBuilder(
+                requireContext(),
+                R.style.ThemeOverlay_DailyFrame_Dialog
+            )
+                .setTitle(R.string.delete_confirm_title)
+                .setMessage(R.string.delete_confirm_desc)
+                .setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.delete) { _, _ ->
+                    if (repository.deletePhoto(photo, profileId)) {
+                        Toast.makeText(requireContext(), R.string.photo_deleted, Toast.LENGTH_SHORT).show()
+                        updateBadgesAndGhost()
+                    }
+                    dialog.dismiss()
+                }
+                .show()
+        }
+
+        dialog.show()
     }
 
     private fun applyAspectRatioUi() {

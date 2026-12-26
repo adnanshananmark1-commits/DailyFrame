@@ -219,8 +219,8 @@
     <string name="visage_motto">Your face. Your time. Your story.</string>
 
     <!-- Developer Credit -->
-    <string name="developer_credit">By : Adnan Shanan</string>
+    <string name="developer_credit">by Adnan Shanan</string>
     <string name="app_tagline">Every Day.A New Memory</string>
     <string name="instagram_label">حساب إنستغرام</string>
-    <string name="version_label">Visage v4.0.0</string>
+    <string name="version_label">Visage v4.1.0</string>
 </resources>
