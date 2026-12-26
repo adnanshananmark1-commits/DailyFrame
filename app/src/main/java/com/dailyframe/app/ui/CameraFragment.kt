@@ -252,14 +252,7 @@ class CameraFragment : Fragment() {
         val hasToday = repository.hasTodayPhoto(activeProfile.id)
         val dayNumber = if (hasToday) photos.size.coerceAtLeast(1) else photos.size + 1
         binding.tvDayBadge.text = getString(R.string.day_badge_format, dayNumber)
-
-        val streak = if (photos.isEmpty()) 0 else repository.calculateCurrentStreak(activeProfile.id)
-        if (streak > 0) {
-            binding.tvStreakBadge.isVisible = true
-            binding.tvStreakBadge.text = getString(R.string.streak_badge_format, streak)
-        } else {
-            binding.tvStreakBadge.isVisible = false
-        }
+        binding.tvStreakBadge.isVisible = false
 
         binding.tvTodayStatus.isVisible = hasToday
         val latestReal = photos.lastOrNull()

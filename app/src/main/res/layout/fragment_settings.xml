@@ -429,7 +429,7 @@
                     android:paddingTop="7dp"
                     android:paddingEnd="16dp"
                     android:paddingBottom="7dp"
-                    android:text="21:00"
+                    android:text="20:00"
                     android:textColor="@color/accent_cyan"
                     android:textSize="14sp"
                     android:textStyle="bold" />

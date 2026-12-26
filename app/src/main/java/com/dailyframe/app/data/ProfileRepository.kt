@@ -17,8 +17,8 @@ class ProfileRepository(private val context: Context) {
             val defaultProfile = Profile(
                 id = AppPrefs.DEFAULT_PROFILE_ID,
                 name = context.getString(R.string.profile_default_name),
-                reminderEnabled = false,
-                reminderHour = 21,
+                reminderEnabled = true,
+                reminderHour = 20,
                 reminderMinute = 0
             )
             saveProfiles(listOf(defaultProfile))
@@ -34,8 +34,8 @@ class ProfileRepository(private val context: Context) {
                     Profile(
                         id = obj.getString("id"),
                         name = obj.getString("name"),
-                        reminderEnabled = obj.optBoolean("reminderEnabled", false),
-                        reminderHour = obj.optInt("reminderHour", 21).coerceIn(0, 23),
+                        reminderEnabled = obj.optBoolean("reminderEnabled", true),
+                        reminderHour = obj.optInt("reminderHour", 20).coerceIn(0, 23),
                         reminderMinute = obj.optInt("reminderMinute", 0).coerceIn(0, 59),
                         ghostReferencePath = obj.optString("ghostReferencePath").takeIf { it.isNotBlank() }
                     )
@@ -44,7 +44,10 @@ class ProfileRepository(private val context: Context) {
             if (list.isEmpty()) {
                 val fallback = Profile(
                     id = AppPrefs.DEFAULT_PROFILE_ID,
-                    name = context.getString(R.string.profile_default_name)
+                    name = context.getString(R.string.profile_default_name),
+                    reminderEnabled = true,
+                    reminderHour = 20,
+                    reminderMinute = 0
                 )
                 saveProfiles(listOf(fallback))
                 listOf(fallback)
@@ -54,7 +57,10 @@ class ProfileRepository(private val context: Context) {
         } catch (_: Exception) {
             val fallback = Profile(
                 id = AppPrefs.DEFAULT_PROFILE_ID,
-                name = context.getString(R.string.profile_default_name)
+                name = context.getString(R.string.profile_default_name),
+                reminderEnabled = true,
+                reminderHour = 20,
+                reminderMinute = 0
             )
             saveProfiles(listOf(fallback))
             listOf(fallback)
@@ -78,8 +84,8 @@ class ProfileRepository(private val context: Context) {
         val newProfile = Profile(
             id = "p_${UUID.randomUUID().toString().take(8)}",
             name = cleanName,
-            reminderEnabled = false,
-            reminderHour = 21,
+            reminderEnabled = true,
+            reminderHour = 20,
             reminderMinute = 0
         )
         val updated = getProfiles().toMutableList().apply { add(newProfile) }

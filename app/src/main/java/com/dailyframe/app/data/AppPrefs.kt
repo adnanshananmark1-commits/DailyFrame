@@ -65,6 +65,10 @@ class AppPrefs(context: Context) {
         get() = prefs.getString(KEY_THEME_MODE, THEME_SYSTEM) ?: THEME_SYSTEM
         set(value) = prefs.edit().putString(KEY_THEME_MODE, value).apply()
 
+    var defaultReminderApplied: Boolean
+        get() = prefs.getBoolean(KEY_DEFAULT_REMINDER_APPLIED, false)
+        set(value) = prefs.edit().putBoolean(KEY_DEFAULT_REMINDER_APPLIED, value).apply()
+
     companion object {
         private const val PREFS_NAME = "dailyframe_prefs"
         const val DEFAULT_PROFILE_ID = "default"
@@ -93,5 +97,6 @@ class AppPrefs(context: Context) {
         private const val KEY_ONBOARDING_SHOWN = "onboarding_shown"
         private const val KEY_DEMO_PHOTO_KEYS = "demo_photo_keys"
         private const val KEY_THEME_MODE = "theme_mode"
+        private const val KEY_DEFAULT_REMINDER_APPLIED = "default_reminder_20h_applied"
     }
 }
