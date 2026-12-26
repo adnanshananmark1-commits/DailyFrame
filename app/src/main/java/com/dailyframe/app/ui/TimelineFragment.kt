@@ -88,6 +88,16 @@ class TimelineFragment : Fragment() {
             (activity as? MainActivity)?.openSettings()
         }
 
+        binding.cardAchievements.attachSpringPress(scaleDown = 0.95f)
+        binding.cardAchievements.setOnClickListener {
+            (activity as? MainActivity)?.openAchievements()
+        }
+
+        binding.cardReflections.attachSpringPress(scaleDown = 0.95f)
+        binding.cardReflections.setOnClickListener {
+            (activity as? MainActivity)?.openReflections()
+        }
+
         binding.toggleViewMode.check(R.id.btnViewGrid)
         binding.toggleViewMode.addOnButtonCheckedListener { _, checkedId, isChecked ->
             if (!isChecked) return@addOnButtonCheckedListener
@@ -140,6 +150,19 @@ class TimelineFragment : Fragment() {
             "${repository.formatDisplayDate(stats.firstDateKey)}  →  ${repository.formatDisplayDate(stats.latestDateKey)}"
         } else {
             "—"
+        }
+
+        val achStates = com.dailyframe.app.data.AchievementManager(requireContext()).getAllStates(active.id)
+        val achUnlocked = achStates.count { it.unlocked }
+        binding.tvAchCardCount.text = "$achUnlocked / ${achStates.size}"
+
+        val refRepo = com.dailyframe.app.data.ReflectionRepository(requireContext())
+        val todayRef = refRepo.getByDate(active.id, repository.todayKey())
+        val totalRefs = refRepo.getAll(active.id).size
+        binding.tvRefCardSubtitle.text = when {
+            todayRef != null -> todayRef.answer
+            totalRefs > 0 -> "$totalRefs • ${getString(R.string.reflection_card_empty)}"
+            else -> getString(R.string.reflection_card_empty)
         }
 
         val ghostPath = repository.getGhostReferenceFile(active.id)?.absolutePath

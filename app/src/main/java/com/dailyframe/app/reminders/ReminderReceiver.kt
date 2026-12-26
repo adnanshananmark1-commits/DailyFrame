@@ -10,10 +10,11 @@ class ReminderReceiver : BroadcastReceiver() {
         val profileRepo = ProfileRepository(context)
         val profileId = intent?.getStringExtra(ReminderScheduler.EXTRA_PROFILE_ID)
             ?: profileRepo.getActiveProfile().id
+        val isSecond = intent?.getBooleanExtra(ReminderScheduler.EXTRA_IS_SECOND, false) ?: false
 
-        ReminderScheduler.showNotification(context, profileId)
+        ReminderScheduler.showNotification(context, profileId, isSecond = isSecond)
         profileRepo.getProfiles().find { it.id == profileId }?.let { profile ->
-            ReminderScheduler.scheduleForProfile(context, profile)
+            ReminderScheduler.scheduleForProfile(context, profile, forceNextDay = true)
         }
     }
 }

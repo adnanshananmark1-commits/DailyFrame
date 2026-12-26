@@ -69,6 +69,35 @@ class AppPrefs(context: Context) {
         get() = prefs.getBoolean(KEY_DEFAULT_REMINDER_APPLIED, false)
         set(value) = prefs.edit().putBoolean(KEY_DEFAULT_REMINDER_APPLIED, value).apply()
 
+    // Smart notification settings
+    var notificationTone: String
+        get() = prefs.getString(KEY_NOTIF_TONE, "friendly") ?: "friendly"
+        set(value) = prefs.edit().putString(KEY_NOTIF_TONE, value).apply()
+
+    var secondReminderEnabled: Boolean
+        get() = prefs.getBoolean(KEY_SECOND_REMINDER, false)
+        set(value) = prefs.edit().putBoolean(KEY_SECOND_REMINDER, value).apply()
+
+    var secondReminderHour: Int
+        get() = prefs.getInt(KEY_SECOND_REMINDER_HOUR, 22).coerceIn(0, 23)
+        set(value) = prefs.edit().putInt(KEY_SECOND_REMINDER_HOUR, value.coerceIn(0, 23)).apply()
+
+    var quietHoursEnabled: Boolean
+        get() = prefs.getBoolean(KEY_QUIET_ENABLED, false)
+        set(value) = prefs.edit().putBoolean(KEY_QUIET_ENABLED, value).apply()
+
+    var quietStartHour: Int
+        get() = prefs.getInt(KEY_QUIET_START, 23).coerceIn(0, 23)
+        set(value) = prefs.edit().putInt(KEY_QUIET_START, value.coerceIn(0, 23)).apply()
+
+    var quietEndHour: Int
+        get() = prefs.getInt(KEY_QUIET_END, 7).coerceIn(0, 23)
+        set(value) = prefs.edit().putInt(KEY_QUIET_END, value.coerceIn(0, 23)).apply()
+
+    var lastFirstReminderMsgId: String?
+        get() = prefs.getString(KEY_LAST_FIRST_MSG_ID, null)
+        set(value) = prefs.edit().putString(KEY_LAST_FIRST_MSG_ID, value).apply()
+
     companion object {
         private const val PREFS_NAME = "dailyframe_prefs"
         const val DEFAULT_PROFILE_ID = "default"
@@ -98,5 +127,12 @@ class AppPrefs(context: Context) {
         private const val KEY_DEMO_PHOTO_KEYS = "demo_photo_keys"
         private const val KEY_THEME_MODE = "theme_mode"
         private const val KEY_DEFAULT_REMINDER_APPLIED = "default_reminder_20h_applied"
+        private const val KEY_NOTIF_TONE = "notif_tone"
+        private const val KEY_SECOND_REMINDER = "second_reminder_enabled"
+        private const val KEY_SECOND_REMINDER_HOUR = "second_reminder_hour"
+        private const val KEY_QUIET_ENABLED = "quiet_hours_enabled"
+        private const val KEY_QUIET_START = "quiet_start_hour"
+        private const val KEY_QUIET_END = "quiet_end_hour"
+        private const val KEY_LAST_FIRST_MSG_ID = "last_first_msg_id"
     }
 }

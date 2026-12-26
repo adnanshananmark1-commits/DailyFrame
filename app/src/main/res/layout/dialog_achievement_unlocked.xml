@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_card"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/achievements_popup_title"
+        android:textColor="@color/accent_violet"
+        android:textSize="13sp"
+        android:textStyle="bold" />
+
+    <FrameLayout
+        android:id="@+id/popupBadgeContainer"
+        android:layout_width="76dp"
+        android:layout_height="76dp"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/bg_icon_badge_violet">
+
+        <ImageView
+            android:id="@+id/ivPopupBadgeIcon"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_gravity="center"
+            android:contentDescription="@string/achievements_title"
+            android:src="@drawable/ic_trophy"
+            app:tint="@color/accent_violet" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/tvPopupBadgeTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="center"
+        android:textColor="@color/text_primary"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvPopupBadgeDesc"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:gravity="center"
+        android:textColor="@color/text_secondary"
+        android:textSize="13.5sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPopupShare"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="0dp"
+            android:layout_height="46dp"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:text="@string/achievements_share_btn"
+            android:textColor="@color/on_primary_container"
+            app:backgroundTint="@color/accent_violet_dim"
+            app:cornerRadius="12dp"
+            app:icon="@drawable/ic_share"
+            app:iconPadding="6dp"
+            app:iconSize="16dp"
+            app:iconTint="@color/accent_violet" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPopupClose"
+            android:layout_width="0dp"
+            android:layout_height="46dp"
+            android:layout_marginStart="6dp"
+            android:layout_weight="1"
+            android:text="@string/btn_close"
+            android:textColor="@color/on_primary"
+            app:backgroundTint="@color/accent_violet"
+            app:cornerRadius="12dp" />
+    </LinearLayout>
+</LinearLayout>

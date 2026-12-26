@@ -292,6 +292,95 @@ class SettingsFragment : Fragment() {
             ).show()
         }
 
+        // Notification personality tone
+        val toneCheckedId = when (prefs.notificationTone) {
+            "playful" -> R.id.btnTonePlayful
+            "gentle" -> R.id.btnToneGentle
+            "minimal" -> R.id.btnToneMinimal
+            else -> R.id.btnToneFriendly
+        }
+        binding.toggleNotifTone.check(toneCheckedId)
+        binding.toggleNotifTone.addOnButtonCheckedListener { _, checkedId, isChecked ->
+            if (!isChecked) return@addOnButtonCheckedListener
+            prefs.notificationTone = when (checkedId) {
+                R.id.btnTonePlayful -> "playful"
+                R.id.btnToneGentle -> "gentle"
+                R.id.btnToneMinimal -> "minimal"
+                else -> "friendly"
+            }
+        }
+
+        // Second reminder
+        fun updateSecondTimeUi() {
+            val enabled = prefs.secondReminderEnabled
+            binding.rowSecondReminderTime.alpha = if (enabled) 1f else 0.45f
+            binding.tvSecondReminderTime.text = String.format(Locale.US, "%02d:00", prefs.secondReminderHour)
+        }
+        binding.switchSecondReminder.isChecked = prefs.secondReminderEnabled
+        updateSecondTimeUi()
+        binding.switchSecondReminder.setOnCheckedChangeListener { _, isChecked ->
+            prefs.secondReminderEnabled = isChecked
+            updateSecondTimeUi()
+            val active = profileRepo.getActiveProfile()
+            if (active.reminderEnabled) {
+                ReminderScheduler.scheduleForProfile(requireContext(), active)
+            }
+        }
+        binding.rowSecondReminderTime.setOnClickListener {
+            TimePickerDialog(
+                requireContext(),
+                { _, hourOfDay, _ ->
+                    prefs.secondReminderHour = hourOfDay
+                    updateSecondTimeUi()
+                    val active = profileRepo.getActiveProfile()
+                    if (active.reminderEnabled) {
+                        ReminderScheduler.scheduleForProfile(requireContext(), active)
+                    }
+                },
+                prefs.secondReminderHour,
+                0,
+                true
+            ).show()
+        }
+
+        // Quiet hours
+        fun updateQuietHoursUi() {
+            val enabled = prefs.quietHoursEnabled
+            binding.rowQuietHoursTimes.alpha = if (enabled) 1f else 0.45f
+            binding.tvQuietStart.text = "${getString(R.string.notif_quiet_start_title)}: ${String.format(Locale.US, "%02d:00", prefs.quietStartHour)}"
+            binding.tvQuietEnd.text = "${getString(R.string.notif_quiet_end_title)}: ${String.format(Locale.US, "%02d:00", prefs.quietEndHour)}"
+        }
+        binding.switchQuietHours.isChecked = prefs.quietHoursEnabled
+        updateQuietHoursUi()
+        binding.switchQuietHours.setOnCheckedChangeListener { _, isChecked ->
+            prefs.quietHoursEnabled = isChecked
+            updateQuietHoursUi()
+        }
+        binding.tvQuietStart.setOnClickListener {
+            TimePickerDialog(
+                requireContext(),
+                { _, hourOfDay, _ ->
+                    prefs.quietStartHour = hourOfDay
+                    updateQuietHoursUi()
+                },
+                prefs.quietStartHour,
+                0,
+                true
+            ).show()
+        }
+        binding.tvQuietEnd.setOnClickListener {
+            TimePickerDialog(
+                requireContext(),
+                { _, hourOfDay, _ ->
+                    prefs.quietEndHour = hourOfDay
+                    updateQuietHoursUi()
+                },
+                prefs.quietEndHour,
+                0,
+                true
+            ).show()
+        }
+
         binding.btnTestNotification.setOnClickListener {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
                 ContextCompat.checkSelfPermission(
@@ -303,7 +392,7 @@ class SettingsFragment : Fragment() {
                 return@setOnClickListener
             }
             val active = profileRepo.getActiveProfile()
-            ReminderScheduler.showNotification(requireContext(), active.id)
+            ReminderScheduler.showNotification(requireContext(), active.id, isPreview = true)
             Toast.makeText(requireContext(), R.string.reminder_test_sent, Toast.LENGTH_SHORT).show()
         }
     }

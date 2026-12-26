@@ -137,6 +137,22 @@ class MainActivity : AppCompatActivity() {
             .commit()
     }
 
+    fun openAchievements() {
+        binding.navDockCard.isVisible = false
+        supportFragmentManager.beginTransaction()
+            .replace(R.id.fragmentContainer, com.dailyframe.app.ui.AchievementsFragment())
+            .addToBackStack("achievements")
+            .commit()
+    }
+
+    fun openReflections() {
+        binding.navDockCard.isVisible = false
+        supportFragmentManager.beginTransaction()
+            .replace(R.id.fragmentContainer, com.dailyframe.app.ui.ReflectionsFragment())
+            .addToBackStack("reflections")
+            .commit()
+    }
+
     override fun onKeyDown(keyCode: Int, event: android.view.KeyEvent?): Boolean {
         if (keyCode == android.view.KeyEvent.KEYCODE_VOLUME_UP ||
             keyCode == android.view.KeyEvent.KEYCODE_VOLUME_DOWN

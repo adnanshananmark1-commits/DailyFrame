@@ -231,5 +231,96 @@
     <string name="developer_credit">by Adnan Shanan</string>
     <string name="app_tagline">Every Day.A New Memory</string>
     <string name="instagram_label">حساب إنستغرام</string>
-    <string name="version_label">Visage v4.3.0</string>
+    <string name="version_label">Visage v5.0.0</string>
+
+    <!-- Achievements & Badges -->
+    <string name="achievements_title">الإنجازات</string>
+    <string name="achievements_summary_format">%1$d من %2$d مفتوحة • %3$d%%</string>
+    <string name="achievements_unlocked_on">تم الفتح %1$s</string>
+    <string name="achievements_locked">مغلق</string>
+    <string name="achievements_share_btn">مشاركة الشارة</string>
+    <string name="achievements_share_text">حقّقت إنجاز \"%1$s\" في تطبيق Visage! 🏆</string>
+    <string name="achievements_popup_title">إنجاز جديد!</string>
+    <string name="achievements_card_subtitle">%1$d / %2$d شارة مفتوحة</string>
+    <string name="achievements_open_btn">عرض</string>
+
+    <string name="ach_cat_getting_started">البداية</string>
+    <string name="ach_cat_photo_milestones">عدد الصور</string>
+    <string name="ach_cat_consistency">الاستمرارية</string>
+
+    <string name="ach_first_photo_title">أول صورة</string>
+    <string name="ach_first_photo_desc">التقط أول صورة يومية لك</string>
+    <string name="ach_first_week_title">الأسبوع الأول</string>
+    <string name="ach_first_week_desc">أكمل 7 أيام من المتابعة</string>
+    <string name="ach_14_days_title">بداية الثبات</string>
+    <string name="ach_14_days_desc">وصل إلى 14 يوماً من المتابعة</string>
+    <string name="ach_30_days_title">شهر كامل</string>
+    <string name="ach_30_days_desc">وصل إلى 30 يوماً من المتابعة</string>
+    <string name="ach_90_days_title">3 أشهر</string>
+    <string name="ach_90_days_desc">وصل إلى 90 يوماً من المتابعة</string>
+    <string name="ach_180_days_title">نصف سنة</string>
+    <string name="ach_180_days_desc">وصل إلى 180 يوماً من المتابعة</string>
+    <string name="ach_365_days_title">سنة كاملة</string>
+    <string name="ach_365_days_desc">أكمل سنة كاملة من المتابعة</string>
+    <string name="ach_1000_days_title">مسافر عبر الزمن</string>
+    <string name="ach_1000_days_desc">وصل إلى 1000 يوم من المتابعة</string>
+
+    <string name="ach_photos_10_title">10 صور</string>
+    <string name="ach_photos_10_desc">احفظ 10 صور في ألبومك</string>
+    <string name="ach_photos_50_title">50 صورة</string>
+    <string name="ach_photos_50_desc">احفظ 50 صورة في ألبومك</string>
+    <string name="ach_photos_100_title">100 صورة</string>
+    <string name="ach_photos_100_desc">احفظ 100 صورة في ألبومك</string>
+    <string name="ach_photos_365_title">365 صورة</string>
+    <string name="ach_photos_365_desc">احفظ 365 صورة في ألبومك</string>
+    <string name="ach_photos_500_title">500 صورة</string>
+    <string name="ach_photos_500_desc">احفظ 500 صورة في ألبومك</string>
+    <string name="ach_photos_1000_title">1000 صورة</string>
+    <string name="ach_photos_1000_desc">احفظ 1000 صورة في ألبومك</string>
+
+    <string name="ach_streak_3_title">سلسلة 3 أيام</string>
+    <string name="ach_streak_3_desc">التقط صوراً 3 أيام متتالية</string>
+    <string name="ach_streak_7_title">سلسلة 7 أيام</string>
+    <string name="ach_streak_7_desc">التقط صوراً 7 أيام متتالية</string>
+    <string name="ach_streak_14_title">سلسلة 14 يوماً</string>
+    <string name="ach_streak_14_desc">التقط صوراً 14 يوماً متتالياً</string>
+    <string name="ach_streak_30_title">سلسلة 30 يوماً</string>
+    <string name="ach_streak_30_desc">التقط صوراً 30 يوماً متتالياً</string>
+    <string name="ach_streak_100_title">سلسلة 100 يوم</string>
+    <string name="ach_streak_100_desc">التقط صوراً 100 يوم متتالي</string>
+    <string name="ach_streak_365_title">سلسلة 365 يوماً</string>
+    <string name="ach_streak_365_desc">التقط صوراً 365 يوماً متتالياً</string>
+
+    <!-- Daily Reflection -->
+    <string name="reflection_title">تأمل اليوم</string>
+    <string name="reflection_prompt_badge">سؤال اليوم</string>
+    <string name="reflection_answer_btn">إجابة</string>
+    <string name="reflection_skip_btn">تخطّي</string>
+    <string name="reflection_save_btn">حفظ</string>
+    <string name="reflection_edit_btn">تعديل</string>
+    <string name="reflection_hint">اكتب ذكرى أو خاطرة قصيرة عن يومك…</string>
+    <string name="reflection_saved">تم حفظ التأمل</string>
+    <string name="reflection_deleted">تم حذف التأمل</string>
+    <string name="reflection_delete_confirm">حذف هذا التأمل؟</string>
+    <string name="reflection_history_title">تأملاتي</string>
+    <string name="reflection_search_hint">ابحث في تأملاتك…</string>
+    <string name="reflection_empty_title">لا توجد تأملات بعد</string>
+    <string name="reflection_empty_desc">أجب على سؤال اليوم الاختياري بعد التقاط الصورة لتحفظ ذكرياتك وأفكارك.</string>
+    <string name="reflection_card_empty">أضف ملاحظة سريعة عن يومك</string>
+    <string name="reflection_history_btn">السجل</string>
+
+    <!-- Smart Notifications -->
+    <string name="notif_tone_title">أسلوب الإشعارات</string>
+    <string name="notif_tone_friendly">ودود</string>
+    <string name="notif_tone_playful">مرح</string>
+    <string name="notif_tone_gentle">هادئ</string>
+    <string name="notif_tone_minimal">بسيط</string>
+    <string name="notif_second_reminder_title">تذكير ثانٍ اختياري</string>
+    <string name="notif_second_reminder_desc">تذكير لطيف إضافي إذا لم تلتقط صورة اليوم بعد</string>
+    <string name="notif_second_time_title">وقت التذكير الثاني</string>
+    <string name="notif_quiet_hours_title">ساعات الهدوء</string>
+    <string name="notif_quiet_hours_desc">إيقاف الإشعارات تلقائياً خلال ساعات النوم</string>
+    <string name="notif_quiet_start_title">بداية الهدوء</string>
+    <string name="notif_quiet_end_title">نهاية الهدوء</string>
+    <string name="notif_preview_btn">تجربة إشعار عشوائي</string>
 </resources>

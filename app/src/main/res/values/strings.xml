@@ -231,5 +231,96 @@
     <string name="developer_credit">by Adnan Shanan</string>
     <string name="app_tagline">Every Day.A New Memory</string>
     <string name="instagram_label">Follow on Instagram</string>
-    <string name="version_label">Visage v4.3.0</string>
+    <string name="version_label">Visage v5.0.0</string>
+
+    <!-- Achievements & Badges -->
+    <string name="achievements_title">Achievements</string>
+    <string name="achievements_summary_format">%1$d of %2$d unlocked • %3$d%%</string>
+    <string name="achievements_unlocked_on">Unlocked %1$s</string>
+    <string name="achievements_locked">Locked</string>
+    <string name="achievements_share_btn">Share Badge</string>
+    <string name="achievements_share_text">I unlocked \"%1$s\" in Visage! 🏆</string>
+    <string name="achievements_popup_title">Achievement Unlocked!</string>
+    <string name="achievements_card_subtitle">%1$d / %2$d badges unlocked</string>
+    <string name="achievements_open_btn">View</string>
+
+    <string name="ach_cat_getting_started">Getting Started</string>
+    <string name="ach_cat_photo_milestones">Photo Milestones</string>
+    <string name="ach_cat_consistency">Consistency</string>
+
+    <string name="ach_first_photo_title">First Photo</string>
+    <string name="ach_first_photo_desc">Capture your very first daily photo</string>
+    <string name="ach_first_week_title">First Week</string>
+    <string name="ach_first_week_desc">Track your journey for 7 days</string>
+    <string name="ach_14_days_title">Getting Consistent</string>
+    <string name="ach_14_days_desc">Reach 14 days of tracking</string>
+    <string name="ach_30_days_title">One Month</string>
+    <string name="ach_30_days_desc">Reach 30 days of tracking</string>
+    <string name="ach_90_days_title">Three Months</string>
+    <string name="ach_90_days_desc">Reach 90 days of tracking</string>
+    <string name="ach_180_days_title">Half a Year</string>
+    <string name="ach_180_days_desc">Reach 180 days of tracking</string>
+    <string name="ach_365_days_title">One Year</string>
+    <string name="ach_365_days_desc">Complete a full year of tracking</string>
+    <string name="ach_1000_days_title">Time Traveler</string>
+    <string name="ach_1000_days_desc">Reach 1,000 days of tracking</string>
+
+    <string name="ach_photos_10_title">10 Photos</string>
+    <string name="ach_photos_10_desc">Save 10 photos in your album</string>
+    <string name="ach_photos_50_title">50 Photos</string>
+    <string name="ach_photos_50_desc">Save 50 photos in your album</string>
+    <string name="ach_photos_100_title">100 Photos</string>
+    <string name="ach_photos_100_desc">Save 100 photos in your album</string>
+    <string name="ach_photos_365_title">365 Photos</string>
+    <string name="ach_photos_365_desc">Save 365 photos in your album</string>
+    <string name="ach_photos_500_title">500 Photos</string>
+    <string name="ach_photos_500_desc">Save 500 photos in your album</string>
+    <string name="ach_photos_1000_title">1000 Photos</string>
+    <string name="ach_photos_1000_desc">Save 1,000 photos in your album</string>
+
+    <string name="ach_streak_3_title">3-Day Streak</string>
+    <string name="ach_streak_3_desc">Capture photos 3 days in a row</string>
+    <string name="ach_streak_7_title">7-Day Streak</string>
+    <string name="ach_streak_7_desc">Capture photos 7 days in a row</string>
+    <string name="ach_streak_14_title">14-Day Streak</string>
+    <string name="ach_streak_14_desc">Capture photos 14 days in a row</string>
+    <string name="ach_streak_30_title">30-Day Streak</string>
+    <string name="ach_streak_30_desc">Capture photos 30 days in a row</string>
+    <string name="ach_streak_100_title">100-Day Streak</string>
+    <string name="ach_streak_100_desc">Capture photos 100 days in a row</string>
+    <string name="ach_streak_365_title">365-Day Streak</string>
+    <string name="ach_streak_365_desc">Capture photos 365 days in a row</string>
+
+    <!-- Daily Reflection -->
+    <string name="reflection_title">Daily Reflection</string>
+    <string name="reflection_prompt_badge">Question of the Day</string>
+    <string name="reflection_answer_btn">Answer</string>
+    <string name="reflection_skip_btn">Skip</string>
+    <string name="reflection_save_btn">Save</string>
+    <string name="reflection_edit_btn">Edit</string>
+    <string name="reflection_hint">Write a short memory or thought…</string>
+    <string name="reflection_saved">Reflection saved</string>
+    <string name="reflection_deleted">Reflection deleted</string>
+    <string name="reflection_delete_confirm">Delete this reflection?</string>
+    <string name="reflection_history_title">Reflections</string>
+    <string name="reflection_search_hint">Search your reflections…</string>
+    <string name="reflection_empty_title">No reflections yet</string>
+    <string name="reflection_empty_desc">Answer the optional daily question after taking a photo to preserve your thoughts.</string>
+    <string name="reflection_card_empty">Add a quick note about today</string>
+    <string name="reflection_history_btn">History</string>
+
+    <!-- Smart Notifications -->
+    <string name="notif_tone_title">Notification Personality</string>
+    <string name="notif_tone_friendly">Friendly</string>
+    <string name="notif_tone_playful">Playful</string>
+    <string name="notif_tone_gentle">Gentle</string>
+    <string name="notif_tone_minimal">Minimal</string>
+    <string name="notif_second_reminder_title">Second reminder</string>
+    <string name="notif_second_reminder_desc">Optional extra nudge if photo isn\'t taken yet</string>
+    <string name="notif_second_time_title">Second reminder time</string>
+    <string name="notif_quiet_hours_title">Quiet hours</string>
+    <string name="notif_quiet_hours_desc">Pause reminders during sleep hours</string>
+    <string name="notif_quiet_start_title">Quiet start</string>
+    <string name="notif_quiet_end_title">Quiet end</string>
+    <string name="notif_preview_btn">Preview Random Notification</string>
 </resources>

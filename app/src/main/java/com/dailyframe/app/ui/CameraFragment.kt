@@ -526,9 +526,46 @@ class CameraFragment : Fragment() {
                 }
                 if (_binding == null) return@launch
                 if (saved.isSuccess) {
+                    val ctx = requireContext()
                     val msg = if (wasRetake) R.string.photo_retaken else R.string.photo_saved
-                    Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show()
+                    Toast.makeText(ctx, msg, Toast.LENGTH_SHORT).show()
                     updateBadgesAndGhost()
+
+                    // 1. Stop all remaining photo reminders for today immediately
+                    com.dailyframe.app.reminders.ReminderScheduler.onTodayPhotoCaptured(ctx, profileId)
+
+                    // 2. Check & celebrate any newly unlocked achievements, then show optional reflection
+                    val newlyUnlocked = com.dailyframe.app.data.AchievementManager(ctx).checkAndUnlockNew(profileId)
+                    val todayKey = repository.todayKey()
+                    val needsReflection = com.dailyframe.app.data.ReflectionRepository(ctx)
+                        .getByDate(profileId, todayKey) == null
+
+                    fun maybePromptReflection() {
+                        if (!isAdded || _binding == null || !needsReflection) return
+                        ReflectionDialog.show(
+                            context = ctx,
+                            profileId = profileId,
+                            dateKey = todayKey,
+                            existing = null,
+                            startInEditor = false
+                        )
+                    }
+
+                    if (newlyUnlocked.isNotEmpty()) {
+                        fun showNext(index: Int) {
+                            if (!isAdded || _binding == null) return
+                            if (index >= newlyUnlocked.size) {
+                                maybePromptReflection()
+                                return
+                            }
+                            AchievementUnlockDialog.show(ctx, newlyUnlocked[index]) {
+                                showNext(index + 1)
+                            }
+                        }
+                        showNext(0)
+                    } else {
+                        maybePromptReflection()
+                    }
                 } else {
                     Toast.makeText(requireContext(), R.string.photo_save_failed, Toast.LENGTH_SHORT).show()
                 }
