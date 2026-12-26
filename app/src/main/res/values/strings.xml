@@ -218,9 +218,18 @@
     <!-- About VISAGE -->
     <string name="visage_motto">Your face. Your time. Your story.</string>
 
+    <!-- Social Photo Sharing -->
+    <string name="share_photo_title">Share Photo</string>
+    <string name="share_instagram">Instagram</string>
+    <string name="share_whatsapp">WhatsApp</string>
+    <string name="share_facebook">Facebook</string>
+    <string name="share_more">More apps…</string>
+    <string name="share_app_not_installed">App not installed — opening other options</string>
+    <string name="share_failed">Could not share photo</string>
+
     <!-- Developer Credit -->
     <string name="developer_credit">by Adnan Shanan</string>
     <string name="app_tagline">Every Day.A New Memory</string>
     <string name="instagram_label">Follow on Instagram</string>
-    <string name="version_label">Visage v4.2.0</string>
+    <string name="version_label">Visage v4.3.0</string>
 </resources>

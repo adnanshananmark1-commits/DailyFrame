@@ -36,6 +36,18 @@
         </LinearLayout>
 
         <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSharePhoto"
+            style="@style/Widget.DailyFrame.IconButton.Tonal"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:layout_marginEnd="8dp"
+            android:contentDescription="@string/share_photo_title"
+            app:backgroundTint="@color/accent_violet_dim"
+            app:icon="@drawable/ic_share"
+            app:iconSize="20dp"
+            app:iconTint="@color/accent_violet" />
+
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnClosePreview"
             style="@style/Widget.DailyFrame.IconButton.Tonal"
             android:layout_width="42dp"

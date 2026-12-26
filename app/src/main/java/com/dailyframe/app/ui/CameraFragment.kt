@@ -211,6 +211,9 @@ class CameraFragment : Fragment() {
             }
         }
 
+        previewBinding.btnSharePhoto.setOnClickListener {
+            ShareHelper.showSharePhotoDialog(requireContext(), photo.file)
+        }
         previewBinding.btnClosePreview.setOnClickListener { dialog.dismiss() }
         previewBinding.btnUseAsGhost.setOnClickListener {
             repository.setGhostReference(photo.path, profileId)
