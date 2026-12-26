@@ -220,12 +220,14 @@ class CameraFragment : Fragment() {
         val activeProfile = profileRepo.getActiveProfile()
         binding.btnProfilePill.text = activeProfile.name
 
+        val demoKeys = prefs.demoPhotoKeys
         val photos = repository.getPhotosChronological(activeProfile.id)
+            .filterNot { it.dateKey in demoKeys }
         val hasToday = repository.hasTodayPhoto(activeProfile.id)
-        val dayNumber = if (hasToday) photos.size else photos.size + 1
+        val dayNumber = if (hasToday) photos.size.coerceAtLeast(1) else photos.size + 1
         binding.tvDayBadge.text = getString(R.string.day_badge_format, dayNumber)
 
-        val streak = repository.calculateCurrentStreak(activeProfile.id)
+        val streak = if (photos.isEmpty()) 0 else repository.calculateCurrentStreak(activeProfile.id)
         if (streak > 0) {
             binding.tvStreakBadge.isVisible = true
             binding.tvStreakBadge.text = getString(R.string.streak_badge_format, streak)

@@ -36,6 +36,7 @@ class PhotoRepository(private val context: Context) {
         }
         try {
             val cal = Calendar.getInstance()
+            val seededKeys = mutableSetOf<String>()
             // Put demo photos on days -5 to -1 so "today" stays free for the user's real selfie!
             for (i in 1..5) {
                 val targetCal = (cal.clone() as Calendar).apply {
@@ -46,11 +47,41 @@ class PhotoRepository(private val context: Context) {
                 context.assets.open("demo_photos/day$i.jpg").use { input ->
                     FileOutputStream(dest).use { output -> input.copyTo(output) }
                 }
+                seededKeys.add(dateKey)
             }
+            prefs.demoPhotoKeys = seededKeys
             prefs.demoSeeded = true
         } catch (_: Exception) {
             // Ignore if assets unavailable
         }
+    }
+
+    /**
+     * Removes the temporary onboarding demo photos as soon as the user saves
+     * their first real photo so their own transformation starts cleanly at Day 1.
+     */
+    fun clearDemoPhotosIfPresent() {
+        val keys = prefs.demoPhotoKeys
+        if (keys.isEmpty()) return
+
+        val defaultDir = ProfileRepository.profilePhotosDir(context, AppPrefs.DEFAULT_PROFILE_ID)
+        val defaultProfile = profileRepo.getProfiles().find { it.id == AppPrefs.DEFAULT_PROFILE_ID }
+        var ghostCleared = false
+
+        keys.forEach { key ->
+            val file = File(defaultDir, "$key.jpg")
+            if (file.exists()) {
+                if (defaultProfile?.ghostReferencePath == file.absolutePath) {
+                    ghostCleared = true
+                }
+                file.delete()
+            }
+        }
+
+        if (ghostCleared && defaultProfile != null) {
+            profileRepo.updateProfile(defaultProfile.copy(ghostReferencePath = null))
+        }
+        prefs.demoPhotoKeys = emptySet()
     }
 
     private fun migrateLegacyPhotosIfNeeded() {
@@ -133,6 +164,7 @@ class PhotoRepository(private val context: Context) {
         mirrorHorizontally: Boolean,
         profileId: String = activeProfileId()
     ): File {
+        clearDemoPhotosIfPresent()
         val maxDim = prefs.photoMaxDimension
         val ratio = prefs.aspectRatio
         val normalized = decodeAndNormalize(tempFile.absolutePath, maxDim, mirrorHorizontally)

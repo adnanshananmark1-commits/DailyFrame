@@ -37,6 +37,28 @@ class MainActivity : AppCompatActivity() {
             windowInsets
         }
 
+        // Apply crisp vertical breathing room (7dp) between each bottom nav icon and its label
+        binding.bottomNavigation.post {
+            val gapPx = (7 * resources.displayMetrics.density).toInt()
+            val menuView = binding.bottomNavigation.getChildAt(0) as? android.view.ViewGroup
+            if (menuView != null) {
+                for (i in 0 until menuView.childCount) {
+                    val itemView = menuView.getChildAt(i)
+                    val labelsGroup = itemView.findViewById<android.view.View>(
+                        com.google.android.material.R.id.navigation_bar_item_labels_group
+                    )
+                    if (labelsGroup != null) {
+                        val lp = labelsGroup.layoutParams as? android.view.ViewGroup.MarginLayoutParams
+                        if (lp != null) {
+                            lp.topMargin = gapPx
+                            labelsGroup.layoutParams = lp
+                        }
+                        labelsGroup.translationY = (2 * resources.displayMetrics.density)
+                    }
+                }
+            }
+        }
+
         binding.bottomNavigation.setOnItemSelectedListener { item ->
             supportFragmentManager.popBackStack()
             binding.navDockCard.isVisible = true

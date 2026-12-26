@@ -56,6 +56,10 @@ class AppPrefs(context: Context) {
         get() = prefs.getBoolean(KEY_ONBOARDING_SHOWN, false)
         set(value) = prefs.edit().putBoolean(KEY_ONBOARDING_SHOWN, value).apply()
 
+    var demoPhotoKeys: Set<String>
+        get() = prefs.getStringSet(KEY_DEMO_PHOTO_KEYS, emptySet())?.toSet() ?: emptySet()
+        set(value) = prefs.edit().putStringSet(KEY_DEMO_PHOTO_KEYS, value).apply()
+
     companion object {
         private const val PREFS_NAME = "dailyframe_prefs"
         const val DEFAULT_PROFILE_ID = "default"
@@ -78,5 +82,6 @@ class AppPrefs(context: Context) {
         private const val KEY_SORT_NEWEST = "sort_newest_first"
         private const val KEY_DEMO_SEEDED = "demo_seeded"
         private const val KEY_ONBOARDING_SHOWN = "onboarding_shown"
+        private const val KEY_DEMO_PHOTO_KEYS = "demo_photo_keys"
     }
 }
