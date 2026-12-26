@@ -23,6 +23,34 @@ class PhotoRepository(private val context: Context) {
 
     init {
         migrateLegacyPhotosIfNeeded()
+        seedDemoPhotosIfNeeded()
+    }
+
+    private fun seedDemoPhotosIfNeeded() {
+        if (prefs.demoSeeded) return
+        val defaultDir = ProfileRepository.profilePhotosDir(context, AppPrefs.DEFAULT_PROFILE_ID)
+        val existing = defaultDir.listFiles { f -> f.isFile && f.extension.equals("jpg", ignoreCase = true) }
+        if (!existing.isNullOrEmpty()) {
+            prefs.demoSeeded = true
+            return
+        }
+        try {
+            val cal = Calendar.getInstance()
+            // Put demo photos on days -5 to -1 so "today" stays free for the user's real selfie!
+            for (i in 1..5) {
+                val targetCal = (cal.clone() as Calendar).apply {
+                    add(Calendar.DAY_OF_YEAR, -(6 - i))
+                }
+                val dateKey = dateKeyFormat.format(targetCal.time)
+                val dest = File(defaultDir, "$dateKey.jpg")
+                context.assets.open("demo_photos/day$i.jpg").use { input ->
+                    FileOutputStream(dest).use { output -> input.copyTo(output) }
+                }
+            }
+            prefs.demoSeeded = true
+        } catch (_: Exception) {
+            // Ignore if assets unavailable
+        }
     }
 
     private fun migrateLegacyPhotosIfNeeded() {

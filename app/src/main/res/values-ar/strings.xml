@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">فريم يومي</string>
+    <string name="app_name">Visage</string>
 
     <!-- Navigation -->
     <string name="nav_camera">الكاميرا</string>
@@ -145,8 +145,29 @@
     <string name="storage_summary">%1$d صورة • %2$s في مجلد خاص منفصل</string>
     <string name="privacy_note">جميع صورك محفوظة في مجلد خاص داخل التطبيق منفصل تماماً عن صور كاميرا الهاتف الأساسية.</string>
 
+    <!-- Unified Compare Studio Modes -->
+    <string name="mode_split">قبل / بعد</string>
+    <string name="mode_timelapse">تايم لابس</string>
+    <string name="mode_scrub">سحب يدوي</string>
+    <string name="scrub_hint">اسحب الشريط بإيدك يمين ويسار لتمشي بين صور الأيام</string>
+
+    <!-- Onboarding Tour -->
+    <string name="tour_skip">تخطّي</string>
+    <string name="tour_next">التالي</string>
+    <string name="tour_start">ابدأ الآن!</string>
+    <string name="tour_replay_btn">إعادة الجولة التعريفية</string>
+    <string name="tour_title_1">التصوير اليومي وشبح الأمس</string>
+    <string name="tour_desc_1">ثبّت وجهك داخل الدليل البيضاوي مع الصورة السابقة الشفافة لتكون كل صورة بنفس الزاوية تماماً.</string>
+    <string name="tour_title_2">مقارنة، سحب يدوي، وتايم لابس</string>
+    <string name="tour_desc_2">من تبويب «مقارنة» بتختار: قبل/بعد بسحب الستارة، أو سحب يدوي بالشريط، أو تايم لابس سريع (50ms–500ms) مع تصدير فيديو MP4.</string>
+    <string name="tour_title_3">ملفات منفصلة وخصوصية تامة</string>
+    <string name="tour_desc_3">كل الصور محفوظة بمجلد خاص منفصل عن كاميرا الهاتف. أنشئ ملفاً لكل شخص أو هدف (شخصي، لياقة، نمو طفل، عناية بالبشرة، لحية).</string>
+    <string name="tour_title_4">صور تجريبية جاهزة للتجربة!</string>
+    <string name="tour_desc_4">أضفنا لك 5 صور تجريبية لشخص واحد باختلافات خفيفة لتفهم فوراً كيف تشتغل كل الميزات. فيك تحذفها بأي وقت من معرض الصور.</string>
+
     <!-- Developer Credit -->
     <string name="developer_credit">By : Adnan Shanan</string>
+    <string name="app_tagline">Every Day.A New Memory</string>
     <string name="instagram_label">حساب إنستغرام</string>
-    <string name="version_label">فريم يومي v2.0.0</string>
+    <string name="version_label">Visage v3.0.0</string>
 </resources>

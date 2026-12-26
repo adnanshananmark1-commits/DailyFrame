@@ -105,6 +105,11 @@ class CameraFragment : Fragment() {
         binding.btnGhostToggle.attachSpringPress(scaleDown = 0.90f)
         binding.btnProfilePill.attachSpringPress(scaleDown = 0.94f)
         binding.btnRatioPill.attachSpringPress(scaleDown = 0.94f)
+        binding.btnCameraSettings.attachSpringPress(scaleDown = 0.90f)
+
+        binding.btnCameraSettings.setOnClickListener {
+            (activity as? com.dailyframe.app.MainActivity)?.openSettings()
+        }
 
         binding.btnProfilePill.setOnClickListener {
             ProfilePickerDialog.showSwitchDialog(requireContext()) {

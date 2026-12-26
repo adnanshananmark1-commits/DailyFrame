@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">DailyFrame</string>
+    <string name="app_name">Visage</string>
 
     <!-- Navigation -->
     <string name="nav_camera">Camera</string>
@@ -145,8 +145,29 @@
     <string name="storage_summary">%1$d photos • %2$s stored in private folder</string>
     <string name="privacy_note">All photos stay 100% private inside a dedicated app folder, separate from your main Camera gallery.</string>
 
+    <!-- Unified Compare Studio Modes -->
+    <string name="mode_split">Before / After</string>
+    <string name="mode_timelapse">Auto Speed</string>
+    <string name="mode_scrub">Manual Scrub</string>
+    <string name="scrub_hint">Drag the slider left &amp; right to flip through your days</string>
+
+    <!-- Onboarding Tour -->
+    <string name="tour_skip">Skip</string>
+    <string name="tour_next">Next</string>
+    <string name="tour_start">Let\'s Go!</string>
+    <string name="tour_replay_btn">Replay App Tour</string>
+    <string name="tour_title_1">Daily Selfie &amp; Ghost Overlay</string>
+    <string name="tour_desc_1">Align your face with the oval guide and transparent previous photo so every frame matches smoothly.</string>
+    <string name="tour_title_2">Compare, Scrub &amp; Timelapse</string>
+    <string name="tour_desc_2">Open Compare to slide Before &amp; After, drag through days with your finger, or play an auto timelapse (50ms–500ms) and export MP4.</string>
+    <string name="tour_title_3">Separate Private Albums</string>
+    <string name="tour_desc_3">Your photos stay 100% private in a separate app folder. Create albums for Personal, Fitness, Baby Growth, Skincare, or Beard.</string>
+    <string name="tour_title_4">Demo Photos Ready to Try!</string>
+    <string name="tour_desc_4">We added 5 sample progression photos so you can test every feature right away. Delete them anytime in Photos.</string>
+
     <!-- Developer Credit -->
     <string name="developer_credit">By : Adnan Shanan</string>
+    <string name="app_tagline">Every Day.A New Memory</string>
     <string name="instagram_label">Follow on Instagram</string>
-    <string name="version_label">DailyFrame v2.0.0</string>
+    <string name="version_label">Visage v3.0.0</string>
 </resources>

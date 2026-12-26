@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_floating_dock"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <!-- Step Icon Badge -->
+    <FrameLayout
+        android:id="@+id/badgeContainer"
+        android:layout_width="86dp"
+        android:layout_height="86dp"
+        android:background="@drawable/bg_icon_badge_violet">
+
+        <ImageView
+            android:id="@+id/ivTourIcon"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_gravity="center"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/ic_camera"
+            app:tint="@color/accent_violet_light" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/tvTourTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:gravity="center"
+        android:textColor="@color/text_primary"
+        android:textSize="21sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvTourDesc"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:gravity="center"
+        android:lineSpacingMultiplier="1.25"
+        android:textColor="@color/text_secondary"
+        android:textSize="14sp" />
+
+    <!-- Step Indicator Dots -->
+    <LinearLayout
+        android:id="@+id/dotsContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="22dp"
+        android:gravity="center"
+        android:orientation="horizontal" />
+
+    <!-- Action Buttons -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="22dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnTourSkip"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="46dp"
+            android:text="@string/tour_skip"
+            android:textColor="@color/text_secondary" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnTourNext"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:paddingStart="26dp"
+            android:paddingEnd="26dp"
+            android:text="@string/tour_next"
+            android:textColor="@color/on_primary"
+            android:textStyle="bold"
+            app:backgroundTint="@color/accent_violet"
+            app:cornerRadius="999dp" />
+    </LinearLayout>
+</LinearLayout>

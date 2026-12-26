@@ -124,6 +124,14 @@ class SettingsFragment : Fragment() {
         repository = PhotoRepository(requireContext())
         profileRepo = ProfileRepository(requireContext())
 
+        binding.btnSettingsBack.attachSpringPress(scaleDown = 0.90f)
+        binding.btnSettingsBack.setOnClickListener {
+            parentFragmentManager.popBackStack()
+        }
+        binding.btnReplayTour.setOnClickListener {
+            OnboardingDialog.show(requireContext()) {}
+        }
+
         setupProfilesSection()
         setupCameraDefaultsSection()
         setupReminderSection()

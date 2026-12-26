@@ -65,6 +65,10 @@ class TimelineFragment : Fragment() {
         }
 
         binding.btnToggleSort.attachSpringPress(scaleDown = 0.94f)
+        binding.btnTimelineSettings.attachSpringPress(scaleDown = 0.90f)
+        binding.btnTimelineSettings.setOnClickListener {
+            (activity as? com.dailyframe.app.MainActivity)?.openSettings()
+        }
         binding.btnToggleSort.setOnClickListener {
             prefs.sortNewestFirst = !prefs.sortNewestFirst
             refreshData()

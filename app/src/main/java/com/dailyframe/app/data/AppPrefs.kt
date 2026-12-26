@@ -48,6 +48,14 @@ class AppPrefs(context: Context) {
         get() = prefs.getBoolean(KEY_SORT_NEWEST, true)
         set(value) = prefs.edit().putBoolean(KEY_SORT_NEWEST, value).apply()
 
+    var demoSeeded: Boolean
+        get() = prefs.getBoolean(KEY_DEMO_SEEDED, false)
+        set(value) = prefs.edit().putBoolean(KEY_DEMO_SEEDED, value).apply()
+
+    var onboardingShown: Boolean
+        get() = prefs.getBoolean(KEY_ONBOARDING_SHOWN, false)
+        set(value) = prefs.edit().putBoolean(KEY_ONBOARDING_SHOWN, value).apply()
+
     companion object {
         private const val PREFS_NAME = "dailyframe_prefs"
         const val DEFAULT_PROFILE_ID = "default"
@@ -68,5 +76,7 @@ class AppPrefs(context: Context) {
         private const val KEY_TIMELAPSE_DELAY_MS = "timelapse_delay_ms"
         private const val KEY_CROSSFADE = "crossfade_enabled"
         private const val KEY_SORT_NEWEST = "sort_newest_first"
+        private const val KEY_DEMO_SEEDED = "demo_seeded"
+        private const val KEY_ONBOARDING_SHOWN = "onboarding_shown"
     }
 }

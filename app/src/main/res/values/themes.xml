@@ -99,12 +99,18 @@
         <item name="shapeAppearance">@style/ShapeAppearance.DailyFrame.Pill</item>
     </style>
 
-    <!-- Expressive circular tonal icon button -->
+    <!-- Expressive circular tonal icon button (pixel-centered icon) -->
     <style name="Widget.DailyFrame.IconButton.Glass" parent="Widget.Material3.Button.IconButton.Filled.Tonal">
         <item name="android:insetTop">0dp</item>
         <item name="android:insetBottom">0dp</item>
         <item name="android:insetLeft">0dp</item>
         <item name="android:insetRight">0dp</item>
+        <item name="android:padding">0dp</item>
+        <item name="android:paddingStart">0dp</item>
+        <item name="android:paddingEnd">0dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="iconGravity">textStart</item>
         <item name="iconPadding">0dp</item>
         <item name="backgroundTint">@color/overlay_pill</item>
         <item name="iconTint">@color/text_primary</item>
@@ -118,6 +124,12 @@
         <item name="android:insetBottom">0dp</item>
         <item name="android:insetLeft">0dp</item>
         <item name="android:insetRight">0dp</item>
+        <item name="android:padding">0dp</item>
+        <item name="android:paddingStart">0dp</item>
+        <item name="android:paddingEnd">0dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="iconGravity">textStart</item>
         <item name="iconPadding">0dp</item>
         <item name="backgroundTint">@color/surface_elevated</item>
         <item name="iconTint">@color/text_secondary</item>

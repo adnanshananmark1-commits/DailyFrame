@@ -4,19 +4,19 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bg_obsidian"
-    android:paddingStart="16dp"
-    android:paddingTop="14dp"
-    android:paddingEnd="16dp"
-    android:paddingBottom="10dp">
+    android:paddingStart="14dp"
+    android:paddingTop="6dp"
+    android:paddingEnd="14dp"
+    android:paddingBottom="8dp">
 
-    <!-- Header -->
+    <!-- Header: Title + Profile Pill + Settings Gear -->
     <LinearLayout
         android:id="@+id/compareHeader"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingBottom="12dp"
+        android:paddingBottom="10dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -25,7 +25,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="@string/compare_title"
+            android:text="@string/nav_compare"
             android:textColor="@color/text_primary"
             android:textSize="26sp"
             android:textStyle="bold" />
@@ -34,7 +34,8 @@
             android:id="@+id/btnCompareProfile"
             style="@style/Widget.Material3.Button.TonalButton"
             android:layout_width="wrap_content"
-            android:layout_height="40dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="8dp"
             android:insetTop="0dp"
             android:insetBottom="0dp"
             android:textColor="@color/on_primary_container"
@@ -43,22 +44,85 @@
             app:cornerRadius="999dp"
             app:icon="@drawable/ic_folder"
             app:iconPadding="8dp"
-            app:iconSize="16dp"
+            app:iconSize="15dp"
             app:iconTint="@color/accent_violet_light" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCompareSettings"
+            style="@style/Widget.DailyFrame.IconButton.Tonal"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:contentDescription="@string/settings_title"
+            app:icon="@drawable/ic_settings"
+            app:iconSize="20dp"
+            app:iconTint="@color/text_primary" />
     </LinearLayout>
 
-    <!-- Compare content -->
+    <!-- 3-Mode Segmented Toggle: Split / Auto Timelapse / Manual Scrub -->
+    <com.google.android.material.button.MaterialButtonToggleGroup
+        android:id="@+id/toggleCompareMode"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/compareHeader"
+        app:selectionRequired="true"
+        app:singleSelection="true">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnModeTimelapse"
+            style="@style/Widget.DailyFrame.ToggleButton"
+            android:layout_width="0dp"
+            android:layout_height="42dp"
+            android:layout_weight="1"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:text="@string/mode_timelapse"
+            android:textSize="12sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnModeScrub"
+            style="@style/Widget.DailyFrame.ToggleButton"
+            android:layout_width="0dp"
+            android:layout_height="42dp"
+            android:layout_weight="1"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:text="@string/mode_scrub"
+            android:textSize="12sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnModeSplit"
+            style="@style/Widget.DailyFrame.ToggleButton"
+            android:layout_width="0dp"
+            android:layout_height="42dp"
+            android:layout_weight="1"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:text="@string/mode_split"
+            android:textSize="12sp" />
+    </com.google.android.material.button.MaterialButtonToggleGroup>
+
+    <!-- Studio Content Container -->
     <LinearLayout
-        android:id="@+id/compareContainer"
+        android:id="@+id/studioContainer"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:layout_marginTop="10dp"
         android:orientation="vertical"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/compareHeader">
+        app:layout_constraintTop_toBottomOf="@id/toggleCompareMode">
 
-        <!-- Interactive Split Curtain Card -->
+        <!-- Hero Preview Card -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="0dp"
@@ -68,30 +132,345 @@
             app:strokeColor="@color/surface_border_subtle"
             app:strokeWidth="1dp">
 
-            <com.dailyframe.app.ui.SplitCompareView
-                android:id="@+id/splitCompareView"
+            <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent" />
+                android:layout_height="match_parent">
+
+                <!-- Split Curtain View (visible in Split mode) -->
+                <com.dailyframe.app.ui.SplitCompareView
+                    android:id="@+id/splitCompareView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone" />
+
+                <!-- Frame Player Views (visible in Timelapse & Scrub modes) -->
+                <FrameLayout
+                    android:id="@+id/frameStage"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <ImageView
+                        android:id="@+id/ivPrevFrame"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@string/nav_compare"
+                        android:scaleType="centerCrop" />
+
+                    <ImageView
+                        android:id="@+id/ivCurrFrame"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@string/nav_compare"
+                        android:scaleType="centerCrop" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="110dp"
+                        android:layout_gravity="bottom"
+                        android:background="@drawable/bg_photo_scrim" />
+
+                    <!-- Day & Date Overlay -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="bottom|start"
+                        android:layout_margin="14dp"
+                        android:background="@drawable/bg_pill_overlay"
+                        android:orientation="vertical"
+                        android:paddingStart="16dp"
+                        android:paddingTop="8dp"
+                        android:paddingEnd="16dp"
+                        android:paddingBottom="8dp">
+
+                        <TextView
+                            android:id="@+id/tvFrameDay"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/text_primary"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvFrameDate"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <!-- Counter Pill top-end -->
+                    <TextView
+                        android:id="@+id/tvFrameBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="top|end"
+                        android:layout_margin="14dp"
+                        android:background="@drawable/bg_pill_overlay"
+                        android:paddingStart="12dp"
+                        android:paddingTop="6dp"
+                        android:paddingEnd="12dp"
+                        android:paddingBottom="6dp"
+                        android:textColor="@color/accent_cyan"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </FrameLayout>
+
+                <!-- Export Progress Overlay -->
+                <LinearLayout
+                    android:id="@+id/exportProgressOverlay"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@color/overlay_dark"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="24dp"
+                    android:visibility="gone">
+
+                    <ProgressBar
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:indeterminateTint="@color/accent_cyan" />
+
+                    <TextView
+                        android:id="@+id/tvExportProgress"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <ProgressBar
+                    android:id="@+id/progressLoading"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:indeterminateTint="@color/accent_violet_light"
+                    android:visibility="gone" />
+            </FrameLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <TextView
+        <!-- MODE 1: Auto Timelapse Controls -->
+        <LinearLayout
+            android:id="@+id/controlsTimelapse"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:gravity="center"
-            android:text="@string/compare_drag_hint"
-            android:textColor="@color/text_secondary"
-            android:textSize="12sp" />
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="14dp">
 
-        <!-- Pickers & Swap Row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnReverse"
+                    style="@style/Widget.DailyFrame.IconButton.Tonal"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:contentDescription="@string/timelapse_reverse"
+                    app:icon="@drawable/ic_reverse"
+                    app:iconSize="20dp"
+                    app:iconTint="@color/text_secondary" />
+
+                <Space
+                    android:layout_width="16dp"
+                    android:layout_height="1dp" />
+
+                <com.google.android.material.floatingactionbutton.FloatingActionButton
+                    android:id="@+id/btnPlayPause"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/timelapse_play"
+                    android:src="@drawable/ic_play"
+                    app:backgroundTint="@color/accent_violet"
+                    app:fabCustomSize="58dp"
+                    app:maxImageSize="26dp"
+                    app:shapeAppearanceOverlay="@style/ShapeAppearance.DailyFrame.Squircle"
+                    app:tint="@color/on_primary" />
+
+                <Space
+                    android:layout_width="16dp"
+                    android:layout_height="1dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnLoop"
+                    style="@style/Widget.DailyFrame.IconButton.Tonal"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:contentDescription="@string/timelapse_loop"
+                    app:backgroundTint="@color/accent_cyan_dim"
+                    app:icon="@drawable/ic_loop"
+                    app:iconSize="20dp"
+                    app:iconTint="@color/accent_cyan" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvSpeedLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minWidth="106dp"
+                    android:textColor="@color/text_primary"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.slider.Slider
+                    android:id="@+id/seekSpeedMs"
+                    style="@style/Widget.DailyFrame.Slider"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:stepSize="10"
+                    android:value="200"
+                    android:valueFrom="50"
+                    android:valueTo="1000"
+                    app:thumbColor="@color/accent_cyan"
+                    app:trackColorActive="@color/accent_cyan"
+                    app:trackColorInactive="@color/surface_highest" />
+            </LinearLayout>
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:scrollbars="none">
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/chipGroupSpeed"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:chipSpacingHorizontal="8dp"
+                    app:singleLine="true"
+                    app:singleSelection="true">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip50ms"
+                        style="@style/Widget.DailyFrame.Chip.Fps"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="50ms" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip100ms"
+                        style="@style/Widget.DailyFrame.Chip.Fps"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="100ms" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip200ms"
+                        style="@style/Widget.DailyFrame.Chip.Fps"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="200ms" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip500ms"
+                        style="@style/Widget.DailyFrame.Chip.Fps"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="500ms" />
+                </com.google.android.material.chip.ChipGroup>
+            </HorizontalScrollView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCrossfade"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="@string/timelapse_crossfade"
+                    android:textSize="12sp"
+                    app:cornerRadius="999dp"
+                    app:icon="@drawable/ic_layers"
+                    app:iconPadding="10dp"
+                    app:iconSize="18dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnExportMp4"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="@string/timelapse_export_mp4"
+                    android:textColor="@color/on_primary"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="@color/accent_violet"
+                    app:cornerRadius="999dp"
+                    app:icon="@drawable/ic_export"
+                    app:iconPadding="10dp"
+                    app:iconSize="18dp"
+                    app:iconTint="@color/on_primary" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- MODE 2: Manual Finger Scrub Controls -->
         <LinearLayout
+            android:id="@+id/controlsScrub"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="18dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="@string/scrub_hint"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp" />
+
+            <com.google.android.material.slider.Slider
+                android:id="@+id/seekManualScrub"
+                style="@style/Widget.DailyFrame.Slider"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:stepSize="1"
+                android:value="0"
+                android:valueFrom="0"
+                android:valueTo="1"
+                app:thumbColor="@color/accent_violet_light"
+                app:trackColorActive="@color/accent_violet"
+                app:trackColorInactive="@color/surface_highest" />
+        </LinearLayout>
+
+        <!-- MODE 3: Before / After Split Curtain Controls -->
+        <LinearLayout
+            android:id="@+id/controlsSplit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
             android:background="@drawable/bg_card"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:padding="12dp">
+            android:padding="12dp"
+            android:visibility="gone">
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnPickBefore"
@@ -144,7 +523,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/compareHeader">
+        app:layout_constraintTop_toBottomOf="@id/toggleCompareMode">
 
         <FrameLayout
             android:layout_width="86dp"
