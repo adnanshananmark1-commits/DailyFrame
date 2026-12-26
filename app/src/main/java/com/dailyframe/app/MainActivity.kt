@@ -2,7 +2,9 @@ package com.dailyframe.app
 
 import android.os.Bundle
 import android.view.View
+import android.view.animation.OvershootInterpolator
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
@@ -14,11 +16,13 @@ import com.dailyframe.app.ui.CompareFragment
 import com.dailyframe.app.ui.OnboardingDialog
 import com.dailyframe.app.ui.SettingsFragment
 import com.dailyframe.app.ui.TimelineFragment
+import com.dailyframe.app.ui.attachSpringPress
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
     private lateinit var prefs: AppPrefs
+    private var selectedTabId: Int = R.id.nav_camera
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -26,8 +30,8 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
         prefs = AppPrefs(this)
 
-        // Apply system bar insets + extra top breathing room so top buttons sit comfortably
-        // below the status bar and never accidentally drag down the notification shade.
+        // Apply system bar insets + extra top breathing room so top buttons never
+        // accidentally pull down the Android notification shade.
         val extraTopPx = (14 * resources.displayMetrics.density).toInt()
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, windowInsets ->
             val insets = windowInsets.getInsets(
@@ -37,42 +41,13 @@ class MainActivity : AppCompatActivity() {
             windowInsets
         }
 
-        // Apply crisp vertical breathing room (7dp) between each bottom nav icon and its label
-        binding.bottomNavigation.post {
-            val gapPx = (7 * resources.displayMetrics.density).toInt()
-            val menuView = binding.bottomNavigation.getChildAt(0) as? android.view.ViewGroup
-            if (menuView != null) {
-                for (i in 0 until menuView.childCount) {
-                    val itemView = menuView.getChildAt(i)
-                    val labelsGroup = itemView.findViewById<android.view.View>(
-                        com.google.android.material.R.id.navigation_bar_item_labels_group
-                    )
-                    if (labelsGroup != null) {
-                        val lp = labelsGroup.layoutParams as? android.view.ViewGroup.MarginLayoutParams
-                        if (lp != null) {
-                            lp.topMargin = gapPx
-                            labelsGroup.layoutParams = lp
-                        }
-                        labelsGroup.translationY = (2 * resources.displayMetrics.density)
-                    }
-                }
-            }
-        }
+        binding.tabTimeline.attachSpringPress(scaleDown = 0.92f)
+        binding.tabCamera.attachSpringPress(scaleDown = 0.92f)
+        binding.tabCompare.attachSpringPress(scaleDown = 0.92f)
 
-        binding.bottomNavigation.setOnItemSelectedListener { item ->
-            supportFragmentManager.popBackStack()
-            binding.navDockCard.isVisible = true
-            val fragment: Fragment = when (item.itemId) {
-                R.id.nav_timeline -> TimelineFragment()
-                R.id.nav_camera -> CameraFragment()
-                R.id.nav_compare -> CompareFragment()
-                else -> CameraFragment()
-            }
-            supportFragmentManager.beginTransaction()
-                .replace(R.id.fragmentContainer, fragment)
-                .commit()
-            true
-        }
+        binding.tabTimeline.setOnClickListener { switchToTab(R.id.nav_timeline) }
+        binding.tabCamera.setOnClickListener { switchToTab(R.id.nav_camera) }
+        binding.tabCompare.setOnClickListener { switchToTab(R.id.nav_compare) }
 
         supportFragmentManager.addOnBackStackChangedListener {
             val showingSettings = supportFragmentManager.backStackEntryCount > 0
@@ -80,7 +55,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         if (savedInstanceState == null) {
-            binding.bottomNavigation.selectedItemId = R.id.nav_camera
+            switchToTab(R.id.nav_camera, animate = false)
             if (!prefs.onboardingShown) {
                 binding.root.post {
                     if (!isFinishing && !isDestroyed) {
@@ -90,13 +65,68 @@ class MainActivity : AppCompatActivity() {
                     }
                 }
             }
+        } else {
+            selectedTabId = savedInstanceState.getInt(KEY_SELECTED_TAB, R.id.nav_camera)
+            updateDockVisuals(selectedTabId, animate = false)
         }
     }
 
-    fun switchToTab(menuItemId: Int) {
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt(KEY_SELECTED_TAB, selectedTabId)
+    }
+
+    fun switchToTab(menuItemId: Int, animate: Boolean = true) {
+        selectedTabId = menuItemId
         supportFragmentManager.popBackStack()
         binding.navDockCard.isVisible = true
-        binding.bottomNavigation.selectedItemId = menuItemId
+        updateDockVisuals(menuItemId, animate)
+
+        val fragment: Fragment = when (menuItemId) {
+            R.id.nav_timeline -> TimelineFragment()
+            R.id.nav_camera -> CameraFragment()
+            R.id.nav_compare -> CompareFragment()
+            else -> CameraFragment()
+        }
+        supportFragmentManager.beginTransaction()
+            .replace(R.id.fragmentContainer, fragment)
+            .commit()
+    }
+
+    private fun updateDockVisuals(activeId: Int, animate: Boolean) {
+        val activeIconColor = ContextCompat.getColor(this, R.color.on_primary_container)
+        val inactiveIconColor = ContextCompat.getColor(this, R.color.text_secondary)
+
+        fun applyTab(bg: View, icon: android.widget.ImageView, isActive: Boolean) {
+            if (isActive) {
+                bg.visibility = View.VISIBLE
+                icon.setColorFilter(activeIconColor)
+                if (animate) {
+                    bg.scaleX = 0.72f
+                    bg.scaleY = 0.72f
+                    bg.alpha = 0.4f
+                    bg.animate()
+                        .scaleX(1f)
+                        .scaleY(1f)
+                        .alpha(1f)
+                        .setDuration(220)
+                        .setInterpolator(OvershootInterpolator(1.6f))
+                        .start()
+                } else {
+                    bg.scaleX = 1f
+                    bg.scaleY = 1f
+                    bg.alpha = 1f
+                }
+            } else {
+                bg.animate().cancel()
+                bg.visibility = View.INVISIBLE
+                icon.setColorFilter(inactiveIconColor)
+            }
+        }
+
+        applyTab(binding.bgTabTimeline, binding.icTabTimeline, activeId == R.id.nav_timeline)
+        applyTab(binding.bgTabCamera, binding.icTabCamera, activeId == R.id.nav_camera)
+        applyTab(binding.bgTabCompare, binding.icTabCompare, activeId == R.id.nav_compare)
     }
 
     fun openSettings() {
@@ -105,5 +135,9 @@ class MainActivity : AppCompatActivity() {
             .replace(R.id.fragmentContainer, SettingsFragment())
             .addToBackStack("settings")
             .commit()
+    }
+
+    companion object {
+        private const val KEY_SELECTED_TAB = "selected_tab"
     }
 }

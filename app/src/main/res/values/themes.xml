@@ -86,10 +86,9 @@
     </style>
 
     <style name="Widget.DailyFrame.NavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
-        <item name="android:color">@color/accent_violet_dim</item>
-        <item name="android:width">54dp</item>
-        <item name="android:height">32dp</item>
-        <item name="android:layout_marginBottom">4dp</item>
+        <item name="android:color">@color/accent_violet</item>
+        <item name="android:width">48dp</item>
+        <item name="android:height">48dp</item>
         <item name="shapeAppearance">@style/ShapeAppearance.DailyFrame.Pill</item>
     </style>
 

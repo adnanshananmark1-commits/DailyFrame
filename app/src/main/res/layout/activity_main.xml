@@ -14,42 +14,110 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- M3 Expressive Floating Pill Navigation Dock (5 tabs, Camera centered) -->
+    <!-- Sleek Floating Capsule Dock matching reference design -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/navDockCard"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
+        android:layout_height="70dp"
+        android:layout_marginStart="22dp"
         android:layout_marginTop="6dp"
-        android:layout_marginEnd="12dp"
-        android:layout_marginBottom="12dp"
+        android:layout_marginEnd="22dp"
+        android:layout_marginBottom="14dp"
         app:cardBackgroundColor="@color/surface_card"
-        app:cardCornerRadius="28dp"
-        app:cardElevation="6dp"
+        app:cardCornerRadius="35dp"
+        app:cardElevation="8dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:strokeColor="@color/surface_border"
+        app:strokeColor="@color/surface_border_subtle"
         app:strokeWidth="1dp">
 
-        <com.google.android.material.bottomnavigation.BottomNavigationView
-            android:id="@+id/bottomNavigation"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="84dp"
-            android:background="@android:color/transparent"
-            android:paddingStart="6dp"
-            android:paddingEnd="6dp"
-            app:elevation="0dp"
-            app:itemActiveIndicatorStyle="@style/Widget.DailyFrame.NavIndicator"
-            app:itemIconSize="22dp"
-            app:itemIconTint="@color/bottom_nav_color"
-            app:itemPaddingBottom="12dp"
-            app:itemPaddingTop="12dp"
-            app:itemTextAppearanceActive="@style/TextAppearance.DailyFrame.NavLabelActive"
-            app:itemTextAppearanceInactive="@style/TextAppearance.DailyFrame.NavLabel"
-            app:itemTextColor="@color/bottom_nav_color"
-            app:labelVisibilityMode="labeled"
-            app:menu="@menu/bottom_nav_menu" />
+            android:layout_height="match_parent"
+            android:baselineAligned="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="6dp">
+
+            <!-- Tab 1: Photos / Gallery -->
+            <FrameLayout
+                android:id="@+id/tabTimeline"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:contentDescription="@string/nav_timeline"
+                android:focusable="true">
+
+                <View
+                    android:id="@+id/bgTabTimeline"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_pill_nav_active"
+                    android:visibility="invisible" />
+
+                <ImageView
+                    android:id="@+id/icTabTimeline"
+                    android:layout_width="25dp"
+                    android:layout_height="25dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/nav_timeline"
+                    android:src="@drawable/ic_timeline" />
+            </FrameLayout>
+
+            <!-- Tab 2: Camera (Center) -->
+            <FrameLayout
+                android:id="@+id/tabCamera"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:contentDescription="@string/nav_camera"
+                android:focusable="true">
+
+                <View
+                    android:id="@+id/bgTabCamera"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_pill_nav_active"
+                    android:visibility="visible" />
+
+                <ImageView
+                    android:id="@+id/icTabCamera"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/nav_camera"
+                    android:src="@drawable/ic_camera" />
+            </FrameLayout>
+
+            <!-- Tab 3: Compare / Timelapse Studio -->
+            <FrameLayout
+                android:id="@+id/tabCompare"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:contentDescription="@string/nav_compare"
+                android:focusable="true">
+
+                <View
+                    android:id="@+id/bgTabCompare"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_pill_nav_active"
+                    android:visibility="invisible" />
+
+                <ImageView
+                    android:id="@+id/icTabCompare"
+                    android:layout_width="25dp"
+                    android:layout_height="25dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/nav_compare"
+                    android:src="@drawable/ic_compare" />
+            </FrameLayout>
+        </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
