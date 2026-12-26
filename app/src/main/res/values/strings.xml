@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DailyFrame</string>
+
+    <!-- Navigation -->
+    <string name="nav_camera">Camera</string>
+    <string name="nav_timelapse">Timelapse</string>
+    <string name="nav_timeline">Timeline</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Camera -->
+    <string name="camera_permission_title">Camera Access Needed</string>
+    <string name="camera_permission_desc">Allow camera permission to capture your daily photo and align it with the ghost overlay.</string>
+    <string name="btn_grant_permission">Allow Camera</string>
+    <string name="today_done_badge">Today saved • Tap shutter to retake</string>
+    <string name="day_badge_format">Day %1$d</string>
+    <string name="streak_badge_format">Streak %1$d d</string>
+    <string name="ghost_label">Ghost Overlay</string>
+    <string name="ghost_opacity_format">Ghost %1$d%%</string>
+    <string name="ghost_no_ref">No reference photo yet</string>
+    <string name="photo_saved">Photo saved for today!</string>
+    <string name="photo_retaken">Today\'s photo updated!</string>
+    <string name="photo_save_failed">Could not save photo. Please try again.</string>
+    <string name="photo_imported">Photo imported to your timeline!</string>
+    <string name="import_gallery">Import</string>
+    <string name="switch_camera">Flip Camera</string>
+    <string name="toggle_flash">Flash</string>
+    <string name="toggle_guide">Face Guide</string>
+    <string name="toggle_ghost">Ghost Overlay</string>
+    <string name="import_date_picker_title">Choose date for this photo</string>
+
+    <!-- Timelapse -->
+    <string name="timelapse_title">Timelapse</string>
+    <string name="timelapse_empty_title">Your story starts with Day 1</string>
+    <string name="timelapse_empty_desc">Take at least one daily photo to preview your transformation frame by frame.</string>
+    <string name="timelapse_go_camera">Open Camera</string>
+    <string name="timelapse_day_counter">Day %1$d of %2$d</string>
+    <string name="timelapse_fps_label">Speed: %1$d FPS</string>
+    <string name="timelapse_speed_title">Playback Speed</string>
+    <string name="timelapse_play">Play</string>
+    <string name="timelapse_pause">Pause</string>
+    <string name="timelapse_loop">Loop</string>
+    <string name="timelapse_reverse">Reverse</string>
+    <string name="timelapse_loading">Preparing frames…</string>
+    <string name="timelapse_one_photo_hint">Add more daily photos to watch the timelapse animation.</string>
+
+    <!-- Timeline -->
+    <string name="timeline_title">Timeline</string>
+    <string name="timeline_empty_title">No photos yet</string>
+    <string name="timeline_empty_desc">Start taking one selfie a day to build your visual diary.</string>
+    <string name="stats_total_frames">Frames</string>
+    <string name="stats_streak">Streak</string>
+    <string name="stats_first_day">Started</string>
+    <string name="sort_newest">Newest first</string>
+    <string name="sort_oldest">Oldest first</string>
+    <string name="btn_set_ghost">Use as Ghost</string>
+    <string name="btn_delete_photo">Delete</string>
+    <string name="btn_close">Close</string>
+    <string name="ghost_ref_updated">Updated Ghost Overlay reference photo</string>
+    <string name="delete_confirm_title">Delete this photo?</string>
+    <string name="delete_confirm_desc">This frame will be removed permanently from your timeline.</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="photo_deleted">Photo deleted</string>
+    <string name="reference_badge">Ghost</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="section_reminder">Daily Reminder</string>
+    <string name="reminder_enable_title">Daily notification</string>
+    <string name="reminder_enable_desc">Remind me every day to take my photo</string>
+    <string name="reminder_time_title">Reminder time</string>
+    <string name="reminder_test_btn">Send test notification</string>
+    <string name="reminder_test_sent">Test notification sent</string>
+    <string name="notification_channel_name">Daily Photo Reminders</string>
+    <string name="notification_channel_desc">Daily reminder to capture your DailyFrame selfie</string>
+    <string name="notification_title">Time for your DailyFrame!</string>
+    <string name="notification_body">Take today\'s photo to keep your transformation streak alive.</string>
+    <string name="notification_permission_needed">Allow notifications so we can remind you daily.</string>
+
+    <string name="section_language">Language</string>
+    <string name="language_title">App Language</string>
+    <string name="language_en">English</string>
+    <string name="language_ar">العربية</string>
+
+    <string name="section_camera">Camera Defaults</string>
+    <string name="setting_face_guide">Show face alignment oval</string>
+    <string name="setting_ghost_opacity">Default ghost opacity</string>
+
+    <string name="section_storage">Privacy &amp; Storage</string>
+    <string name="storage_summary">%1$d photos • %2$s stored locally</string>
+    <string name="privacy_note">All your photos stay 100% private on this device. Nothing is uploaded to any server.</string>
+    <string name="version_label">DailyFrame v1.0.0</string>
+</resources>

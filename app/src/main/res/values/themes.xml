@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.DailyFrame" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/accent_violet</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+        <item name="colorPrimaryContainer">@color/accent_violet_dim</item>
+        <item name="colorOnPrimaryContainer">@color/on_primary_container</item>
+
+        <item name="colorSecondary">@color/accent_cyan</item>
+        <item name="colorOnSecondary">@color/bg_obsidian</item>
+        <item name="colorSecondaryContainer">@color/accent_cyan_dim</item>
+        <item name="colorOnSecondaryContainer">@color/on_secondary_container</item>
+
+        <item name="colorError">@color/accent_rose</item>
+        <item name="colorErrorContainer">@color/accent_rose_dim</item>
+
+        <item name="android:colorBackground">@color/bg_obsidian</item>
+        <item name="colorSurface">@color/surface_card</item>
+        <item name="colorSurfaceVariant">@color/surface_elevated</item>
+        <item name="colorSurfaceContainerLowest">@color/surface_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/surface_card</item>
+        <item name="colorSurfaceContainer">@color/surface_elevated</item>
+        <item name="colorSurfaceContainerHigh">@color/surface_highest</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorOutline">@color/surface_border</item>
+        <item name="colorOutlineVariant">@color/surface_border_subtle</item>
+
+        <item name="android:statusBarColor">@color/bg_obsidian</item>
+        <item name="android:navigationBarColor">@color/bg_obsidian</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+
+        <!-- Expressive rounded shape tokens -->
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.DailyFrame.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.DailyFrame.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.DailyFrame.Large</item>
+    </style>
+
+    <style name="ShapeAppearance.DailyFrame.Small" parent="ShapeAppearance.Material3.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">14dp</item>
+    </style>
+
+    <style name="ShapeAppearance.DailyFrame.Medium" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">22dp</item>
+    </style>
+
+    <style name="ShapeAppearance.DailyFrame.Large" parent="ShapeAppearance.Material3.LargeComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">28dp</item>
+    </style>
+
+    <style name="ShapeAppearance.DailyFrame.Pill" parent="ShapeAppearance.Material3.Corner.Full" />
+
+    <style name="ShapeAppearance.DailyFrame.Squircle" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">24dp</item>
+    </style>
+
+    <!-- Expressive Bottom Navigation active indicator -->
+    <style name="Widget.DailyFrame.NavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/accent_violet_dim</item>
+        <item name="android:width">60dp</item>
+        <item name="android:height">34dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.DailyFrame.Pill</item>
+    </style>
+
+    <!-- Expressive circular tonal icon button -->
+    <style name="Widget.DailyFrame.IconButton.Glass" parent="Widget.Material3.Button.IconButton.Filled.Tonal">
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:insetLeft">0dp</item>
+        <item name="android:insetRight">0dp</item>
+        <item name="backgroundTint">@color/overlay_pill</item>
+        <item name="iconTint">@color/text_primary</item>
+        <item name="strokeColor">@color/overlay_glass_stroke</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.DailyFrame.Pill</item>
+    </style>
+
+    <style name="Widget.DailyFrame.IconButton.Tonal" parent="Widget.Material3.Button.IconButton.Filled.Tonal">
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:insetLeft">0dp</item>
+        <item name="android:insetRight">0dp</item>
+        <item name="backgroundTint">@color/surface_elevated</item>
+        <item name="iconTint">@color/text_secondary</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.DailyFrame.Pill</item>
+    </style>
+
+    <!-- Thick modern M3 Slider -->
+    <style name="Widget.DailyFrame.Slider" parent="Widget.Material3.Slider">
+        <item name="trackHeight">10dp</item>
+        <item name="thumbRadius">10dp</item>
+        <item name="thumbElevation">3dp</item>
+        <item name="haloRadius">20dp</item>
+        <item name="tickVisible">false</item>
+        <item name="labelBehavior">gone</item>
+    </style>
+
+    <!-- Expressive Filter Chip -->
+    <style name="Widget.DailyFrame.Chip.Fps" parent="Widget.Material3.Chip.Filter">
+        <item name="chipCornerRadius">999dp</item>
+        <item name="chipMinHeight">38dp</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="chipStrokeColor">@color/chip_fps_stroke</item>
+        <item name="chipBackgroundColor">@color/chip_fps_bg</item>
+        <item name="android:textColor">@color/chip_fps_text</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <!-- Segmented Language Toggle Button -->
+    <style name="Widget.DailyFrame.ToggleButton" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="backgroundTint">@color/toggle_btn_bg</item>
+        <item name="strokeColor">@color/toggle_btn_stroke</item>
+        <item name="android:textColor">@color/toggle_btn_text</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cornerRadius">18dp</item>
+        <item name="android:minHeight">48dp</item>
+    </style>
+
+    <!-- Expressive Dialog -->
+    <style name="ThemeOverlay.DailyFrame.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.DailyFrame.Large</item>
+        <item name="colorSurface">@color/surface_elevated</item>
+    </style>
+</resources>
