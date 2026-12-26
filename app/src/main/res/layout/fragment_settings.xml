@@ -744,6 +744,14 @@
                     app:iconTint="@color/accent_rose" />
             </LinearLayout>
 
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/visage_motto"
+                android:textColor="@color/text_muted"
+                android:textSize="11sp" />
+
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

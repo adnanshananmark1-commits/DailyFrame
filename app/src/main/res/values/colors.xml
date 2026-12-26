@@ -1,47 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- M3 Expressive 2026 Light Tonal Surface Hierarchy -->
-    <color name="bg_obsidian">#F5F6FC</color>
+    <!-- VISAGE Minimal Flat 2D Light Theme -->
+    <color name="bg_obsidian">#F7F7FB</color>
     <color name="surface_lowest">#FFFFFF</color>
     <color name="surface_card">#FFFFFF</color>
-    <color name="surface_elevated">#EDEFF8</color>
-    <color name="surface_highest">#E1E5F3</color>
-    <color name="surface_border">#D5DAF0</color>
-    <color name="surface_border_subtle">#E6E9F6</color>
+    <color name="surface_elevated">#F0F0F7</color>
+    <color name="surface_highest">#E5E5F0</color>
+    <color name="surface_border">#EAEAF1</color>
+    <color name="surface_border_subtle">#EAEAF1</color>
 
-    <!-- Primary: Expressive Electric Violet -->
-    <color name="accent_violet">#6C4EF6</color>
-    <color name="accent_violet_light">#5B3FE0</color>
-    <color name="accent_violet_dim">#EAE5FF</color>
+    <!-- Primary Accent Tokens -->
+    <color name="accent_violet">#635BDB</color>
+    <color name="accent_violet_light">#8B7CF6</color>
+    <color name="accent_violet_dark">#4941B8</color>
+    <color name="accent_violet_dim">#EFEEFB</color>
     <color name="on_primary">#FFFFFF</color>
-    <color name="on_primary_container">#2A1A75</color>
+    <color name="on_primary_container">#4941B8</color>
 
-    <!-- Secondary: Crisp Teal/Cyan -->
-    <color name="accent_cyan">#0891B2</color>
-    <color name="accent_cyan_dim">#DEF5FA</color>
-    <color name="on_secondary_container">#084C5C</color>
+    <!-- Subtle supporting semantic tokens (used sparingly) -->
+    <color name="accent_cyan">#635BDB</color>
+    <color name="accent_cyan_dim">#EFEEFB</color>
+    <color name="on_secondary_container">#22213A</color>
 
-    <!-- Tertiary / Semantic -->
-    <color name="accent_emerald">#16A34A</color>
-    <color name="accent_emerald_dim">#DCFCE7</color>
-    <color name="accent_rose">#E11D48</color>
-    <color name="accent_rose_dim">#FFE4EC</color>
-    <color name="accent_amber">#D97706</color>
+    <color name="accent_emerald">#1F9D55</color>
+    <color name="accent_emerald_dim">#E7F6EC</color>
+    <color name="accent_rose">#D64545</color>
+    <color name="accent_rose_dim">#FCEBEB</color>
+    <color name="accent_amber">#C27803</color>
 
     <!-- Text Hierarchy -->
-    <color name="text_primary">#141827</color>
-    <color name="text_secondary">#525B72</color>
-    <color name="text_muted">#7B8499</color>
+    <color name="text_primary">#22213A</color>
+    <color name="text_secondary">#8C8CA0</color>
+    <color name="text_muted">#A4A4B6</color>
 
-    <!-- Glass / Scrim Overlays (keep readable over photos) -->
-    <color name="overlay_dark">#B8090B11</color>
-    <color name="overlay_pill">#CC141824</color>
-    <color name="overlay_glass_stroke">#33FFFFFF</color>
-    <color name="overlay_text_primary">#F3F4FB</color>
-    <color name="overlay_text_secondary">#C7CEE0</color>
+    <!-- Media Overlays -->
+    <color name="overlay_dark">#A611111B</color>
+    <color name="overlay_pill">#CC1C1C2A</color>
+    <color name="overlay_glass_stroke">#26FFFFFF</color>
+    <color name="overlay_text_primary">#F5F4FA</color>
+    <color name="overlay_text_secondary">#A2A1B5</color>
 
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>
     <color name="transparent">#00000000</color>
-    <color name="ic_launcher_background">#121024</color>
+    <color name="ic_launcher_background">#11111B</color>
 </resources>

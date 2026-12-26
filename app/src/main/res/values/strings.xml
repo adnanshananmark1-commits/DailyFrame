@@ -172,9 +172,55 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
 
+    <!-- Post-capture confirmation -->
+    <string name="capture_preview_title">Review Photo</string>
+    <string name="capture_save">Save</string>
+    <string name="capture_retake">Retake</string>
+    <string name="capture_replace_confirm">Today already has a photo. Replace it with this new photo?</string>
+    <string name="capture_replace">Replace</string>
+
+    <!-- Timeline Calendar & Views -->
+    <string name="view_grid">Grid</string>
+    <string name="view_calendar">Calendar</string>
+    <string name="calendar_empty_day">No photo on this day</string>
+    <string name="calendar_take_today">Capture today</string>
+
+    <!-- Memories -->
+    <string name="memories_title">Memories</string>
+    <string name="memory_7_days">7 days ago</string>
+    <string name="memory_30_days">30 days ago</string>
+    <string name="memory_1_year">1 year ago</string>
+    <string name="memory_compare">Compare</string>
+
+    <!-- Progress Statistics -->
+    <string name="stats_title">Progress Stats</string>
+    <string name="stats_days_tracked">Days tracked</string>
+    <string name="stats_longest_streak">Longest streak</string>
+    <string name="stats_completion">Completion</string>
+    <string name="stats_latest_day">Latest</string>
+    <string name="stats_days_suffix">%1$d d</string>
+
+    <!-- Compare & Timelapse Enhancements -->
+    <string name="compare_first_latest">First vs Latest</string>
+    <string name="range_all">All</string>
+    <string name="range_7d">7d</string>
+    <string name="range_30d">30d</string>
+    <string name="range_3m">3m</string>
+    <string name="range_6m">6m</string>
+    <string name="range_1y">1y</string>
+    <string name="export_cancel">Cancel</string>
+    <string name="export_cancelled">Export cancelled</string>
+    <string name="export_options_title">Export MP4 Options</string>
+    <string name="export_quality_720">Standard (720p)</string>
+    <string name="export_quality_1080">High (1080p)</string>
+    <string name="export_start">Export</string>
+
+    <!-- About VISAGE -->
+    <string name="visage_motto">Your face. Your time. Your story.</string>
+
     <!-- Developer Credit -->
     <string name="developer_credit">By : Adnan Shanan</string>
     <string name="app_tagline">Every Day.A New Memory</string>
     <string name="instagram_label">Follow on Instagram</string>
-    <string name="version_label">Visage v3.6.0</string>
+    <string name="version_label">Visage v4.0.0</string>
 </resources>

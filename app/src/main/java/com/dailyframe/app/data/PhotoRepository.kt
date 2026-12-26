@@ -274,6 +274,123 @@ class PhotoRepository(private val context: Context) {
         return streak
     }
 
+    data class ProgressStats(
+        val totalPhotos: Int,
+        val totalDaysTracked: Int,
+        val currentStreak: Int,
+        val longestStreak: Int,
+        val completionPercent: Int,
+        val firstDateKey: String?,
+        val latestDateKey: String?
+    )
+
+    data class MemoryItem(
+        val labelResId: Int,
+        val photo: DailyPhoto,
+        val daysAgo: Int,
+        val isExactMatch: Boolean
+    )
+
+    fun calculateProgressStats(profileId: String = activeProfileId()): ProgressStats {
+        val real = getRealPhotosChronological(profileId)
+        if (real.isEmpty()) {
+            return ProgressStats(0, 0, 0, 0, 0, null, null)
+        }
+
+        val keys = real.map { it.dateKey }
+        val firstDate = runCatching { dateKeyFormat.parse(keys.first()) }.getOrNull()
+        val latestDate = runCatching { dateKeyFormat.parse(keys.last()) }.getOrNull()
+
+        val daysTracked = if (firstDate != null && latestDate != null) {
+            val today = dateKeyFormat.parse(todayKey()) ?: latestDate
+            val end = if (today.after(latestDate)) today else latestDate
+            val diffMs = (end.time - firstDate.time).coerceAtLeast(0L)
+            (diffMs / (24L * 60L * 60L * 1000L)).toInt() + 1
+        } else {
+            real.size
+        }
+
+        // Calculate longest consecutive-day streak
+        var longest = 1
+        var run = 1
+        for (i in 1 until keys.size) {
+            val prev = runCatching { dateKeyFormat.parse(keys[i - 1]) }.getOrNull()
+            val curr = runCatching { dateKeyFormat.parse(keys[i]) }.getOrNull()
+            if (prev != null && curr != null) {
+                val diffDays = ((curr.time - prev.time) / (24L * 60L * 60L * 1000L)).toInt()
+                if (diffDays == 1) {
+                    run++
+                    if (run > longest) longest = run
+                } else if (diffDays > 1) {
+                    run = 1
+                }
+            }
+        }
+
+        val currentStreak = calculateCurrentStreak(profileId)
+        val completion = ((real.size.toFloat() / daysTracked.coerceAtLeast(1)) * 100f)
+            .roundToInt().coerceIn(0, 100)
+
+        return ProgressStats(
+            totalPhotos = real.size,
+            totalDaysTracked = daysTracked,
+            currentStreak = currentStreak,
+            longestStreak = longest.coerceAtLeast(currentStreak),
+            completionPercent = completion,
+            firstDateKey = keys.first(),
+            latestDateKey = keys.last()
+        )
+    }
+
+    fun findMemories(profileId: String = activeProfileId()): List<MemoryItem> {
+        val real = getRealPhotosChronological(profileId)
+        if (real.isEmpty()) return emptyList()
+        val byKey = real.associateBy { it.dateKey }
+        val todayStr = todayKey()
+        val todayDate = runCatching { dateKeyFormat.parse(todayStr) }.getOrNull() ?: return emptyList()
+        val results = mutableListOf<MemoryItem>()
+        val usedKeys = mutableSetOf<String>()
+
+        fun addIfPresent(daysAgo: Int, labelRes: Int) {
+            val cal = Calendar.getInstance().apply {
+                time = todayDate
+                add(Calendar.DAY_OF_YEAR, -daysAgo)
+            }
+            val key = dateKeyFormat.format(cal.time)
+            val match = byKey[key]
+            if (match != null && usedKeys.add(key)) {
+                results.add(MemoryItem(labelRes, match, daysAgo, isExactMatch = true))
+            }
+        }
+
+        addIfPresent(7, com.dailyframe.app.R.string.memory_7_days)
+        addIfPresent(30, com.dailyframe.app.R.string.memory_30_days)
+        addIfPresent(365, com.dailyframe.app.R.string.memory_1_year)
+
+        // If no exact anniversary exists yet, show the oldest historical photo (not today)
+        // explicitly marked with isExactMatch = false so dates are always transparent.
+        if (results.isEmpty()) {
+            val oldestPast = real.firstOrNull { it.dateKey != todayStr }
+            if (oldestPast != null) {
+                val pDate = runCatching { dateKeyFormat.parse(oldestPast.dateKey) }.getOrNull()
+                if (pDate != null) {
+                    val diffDays = ((todayDate.time - pDate.time) / (24L * 60L * 60L * 1000L)).toInt()
+                    if (diffDays >= 1) {
+                        results.add(
+                            MemoryItem(
+                                labelResId = com.dailyframe.app.R.string.stats_days_suffix,
+                                photo = oldestPast,
+                                daysAgo = diffDays,
+                                isExactMatch = false
+                            )
+                        )
+                    }
+                }
+            }
+        }
+        return results
+    }
+
     fun getTotalStorageBytes(): Long {
         return ProfileRepository.profilesRootDir(context)
             .walkTopDown()

@@ -11,8 +11,8 @@ android {
         applicationId = "com.dailyframe.app"
         minSdk = 24
         targetSdk = 35
-        versionCode = 9
-        versionName = "3.6.0"
+        versionCode = 10
+        versionName = "4.0.0"
 
         resourceConfigurations += listOf("en", "ar")
     }

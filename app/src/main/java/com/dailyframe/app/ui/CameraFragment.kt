@@ -386,42 +386,114 @@ class CameraFragment : Fragment() {
             ContextCompat.getMainExecutor(requireContext()),
             object : ImageCapture.OnImageSavedCallback {
                 override fun onImageSaved(outputFileResults: ImageCapture.OutputFileResults) {
-                    viewLifecycleOwner.lifecycleScope.launch {
-                        val saved = withContext(Dispatchers.IO) {
-                            runCatching {
-                                repository.saveCapturedPhoto(
-                                    tempFile = tempFile,
-                                    dateKey = repository.todayKey(),
-                                    mirrorHorizontally = isFront,
-                                    profileId = profileId
-                                )
-                            }
-                        }
-                        isCapturing = false
-                        if (_binding == null) return@launch
-
-                        if (saved.isSuccess) {
-                            val msg = if (wasRetake) R.string.photo_retaken else R.string.photo_saved
-                            Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show()
-                            updateBadgesAndGhost()
-                        } else {
-                            Toast.makeText(
-                                requireContext(),
-                                R.string.photo_save_failed,
-                                Toast.LENGTH_SHORT
-                            ).show()
-                        }
+                    isCapturing = false
+                    if (_binding == null) {
+                        tempFile.delete()
+                        return
                     }
+                    showCaptureReviewDialog(tempFile, isFront, profileId, wasRetake)
                 }
 
                 override fun onError(exception: ImageCaptureException) {
                     isCapturing = false
+                    tempFile.delete()
                     if (_binding == null) return
                     Toast.makeText(requireContext(), R.string.photo_save_failed, Toast.LENGTH_SHORT)
                         .show()
                 }
             }
         )
+    }
+
+    private fun showCaptureReviewDialog(
+        tempFile: File,
+        isFront: Boolean,
+        profileId: String,
+        wasRetake: Boolean
+    ) {
+        val ctx = context ?: return
+        val dialog = android.app.Dialog(ctx)
+        dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
+        val previewBinding = com.dailyframe.app.databinding.DialogCapturePreviewBinding.inflate(layoutInflater)
+        dialog.setContentView(previewBinding.root)
+        dialog.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
+        dialog.window?.setLayout(
+            (resources.displayMetrics.widthPixels * 0.92).toInt(),
+            ViewGroup.LayoutParams.WRAP_CONTENT
+        )
+        dialog.setCancelable(false)
+
+        previewBinding.tvCaptureDate.text = repository.formatDisplayDate(repository.todayKey())
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            val previewBmp = withContext(Dispatchers.IO) {
+                repository.decodeScaledBitmap(tempFile.absolutePath, 1080)?.let { raw ->
+                    if (!isFront) raw else {
+                        val m = android.graphics.Matrix().apply { postScale(-1f, 1f) }
+                        val flipped = android.graphics.Bitmap.createBitmap(raw, 0, 0, raw.width, raw.height, m, true)
+                        if (flipped != raw) raw.recycle()
+                        flipped
+                    }
+                }
+            }
+            if (previewBmp != null && dialog.isShowing) {
+                previewBinding.ivCapturePreview.setImageBitmap(previewBmp)
+            }
+        }
+
+        fun commitSave() {
+            viewLifecycleOwner.lifecycleScope.launch {
+                val saved = withContext(Dispatchers.IO) {
+                    runCatching {
+                        repository.saveCapturedPhoto(
+                            tempFile = tempFile,
+                            dateKey = repository.todayKey(),
+                            mirrorHorizontally = isFront,
+                            profileId = profileId
+                        )
+                    }
+                }
+                if (_binding == null) return@launch
+                if (saved.isSuccess) {
+                    val msg = if (wasRetake) R.string.photo_retaken else R.string.photo_saved
+                    Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show()
+                    updateBadgesAndGhost()
+                } else {
+                    Toast.makeText(requireContext(), R.string.photo_save_failed, Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+
+        previewBinding.btnCaptureCancel.setOnClickListener {
+            tempFile.delete()
+            dialog.dismiss()
+        }
+        previewBinding.btnCaptureRetake.setOnClickListener {
+            tempFile.delete()
+            dialog.dismiss()
+            // Ready for immediate retake
+        }
+        previewBinding.btnCaptureSave.setOnClickListener {
+            if (wasRetake) {
+                com.google.android.material.dialog.MaterialAlertDialogBuilder(
+                    requireContext(),
+                    R.style.ThemeOverlay_DailyFrame_Dialog
+                )
+                    .setTitle(R.string.capture_preview_title)
+                    .setMessage(R.string.capture_replace_confirm)
+                    .setNegativeButton(R.string.cancel, null)
+                    .setPositiveButton(R.string.capture_replace) { _, _ ->
+                        dialog.dismiss()
+                        commitSave()
+                    }
+                    .show()
+            } else {
+                dialog.dismiss()
+                commitSave()
+            }
+        }
+
+        dialog.show()
     }
 
     private fun promptDateAndImport(uri: Uri) {

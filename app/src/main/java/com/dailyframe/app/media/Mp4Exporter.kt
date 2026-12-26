@@ -45,22 +45,26 @@ object Mp4Exporter {
         delayMs: Int,
         crossfade: Boolean,
         profileName: String,
+        highQuality: Boolean = false,
+        isCancelled: () -> Boolean = { false },
         onProgress: (Int) -> Unit
     ): Uri {
         require(photos.size >= 2) { "Need at least 2 photos" }
 
+        val baseW = if (highQuality) 1080 else 720
         val (videoWidth, videoHeight) = when (aspectRatio) {
-            AppPrefs.RATIO_9_16 -> 720 to 1280
-            AppPrefs.RATIO_1_1 -> 720 to 720
-            else -> 720 to 960 // 3:4 default
+            AppPrefs.RATIO_9_16 -> baseW to (if (highQuality) 1920 else 1280)
+            AppPrefs.RATIO_1_1 -> baseW to baseW
+            else -> baseW to (if (highQuality) 1440 else 960) // 3:4 default
         }
 
         // Encode at 30fps timeline so even fast 50ms (20fps) and smooth crossfades look buttery
         val encodeFps = 30
+        val bitRate = if (highQuality) 7_000_000 else BIT_RATE
         val tempFile = File(context.cacheDir, "dailyframe_export_${System.currentTimeMillis()}.mp4")
         val format = MediaFormat.createVideoFormat(MIME_TYPE, videoWidth, videoHeight).apply {
             setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface)
-            setInteger(MediaFormat.KEY_BIT_RATE, BIT_RATE)
+            setInteger(MediaFormat.KEY_BIT_RATE, bitRate)
             setInteger(MediaFormat.KEY_FRAME_RATE, encodeFps)
             setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, I_FRAME_INTERVAL)
         }
@@ -142,6 +146,7 @@ object Mp4Exporter {
             var prevBitmap: Bitmap? = null
 
             for (i in photos.indices) {
+                if (isCancelled()) throw java.util.concurrent.CancellationException("Export cancelled")
                 val photo = photos[i]
                 val currBitmap = repository.decodeScaledBitmap(photo.path, max(videoWidth, videoHeight))
                 if (currBitmap == null) continue

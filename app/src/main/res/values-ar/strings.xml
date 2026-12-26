@@ -172,9 +172,55 @@
     <string name="theme_light">فاتح</string>
     <string name="theme_dark">داكن</string>
 
+    <!-- Post-capture confirmation -->
+    <string name="capture_preview_title">مراجعة الصورة</string>
+    <string name="capture_save">حفظ</string>
+    <string name="capture_retake">إعادة</string>
+    <string name="capture_replace_confirm">توجد صورة محفوظة لليوم بالفعل. هل تريد استبدالها بهذه الصورة؟</string>
+    <string name="capture_replace">استبدال</string>
+
+    <!-- Timeline Calendar & Views -->
+    <string name="view_grid">الشبكة</string>
+    <string name="view_calendar">التقويم</string>
+    <string name="calendar_empty_day">لا توجد صورة في هذا اليوم</string>
+    <string name="calendar_take_today">التقاط اليوم</string>
+
+    <!-- Memories -->
+    <string name="memories_title">ذكرياتك</string>
+    <string name="memory_7_days">قبل 7 أيام</string>
+    <string name="memory_30_days">قبل 30 يوماً</string>
+    <string name="memory_1_year">قبل سنة</string>
+    <string name="memory_compare">قارن</string>
+
+    <!-- Progress Statistics -->
+    <string name="stats_title">إحصائيات التقدّم</string>
+    <string name="stats_days_tracked">أيام المتابعة</string>
+    <string name="stats_longest_streak">أطول سلسلة</string>
+    <string name="stats_completion">نسبة الالتزام</string>
+    <string name="stats_latest_day">آخر صورة</string>
+    <string name="stats_days_suffix">%1$d يوم</string>
+
+    <!-- Compare & Timelapse Enhancements -->
+    <string name="compare_first_latest">الأولى والأخيرة</string>
+    <string name="range_all">الكل</string>
+    <string name="range_7d">7 أيام</string>
+    <string name="range_30d">30 يوماً</string>
+    <string name="range_3m">3 أشهر</string>
+    <string name="range_6m">6 أشهر</string>
+    <string name="range_1y">سنة</string>
+    <string name="export_cancel">إلغاء</string>
+    <string name="export_cancelled">تم إلغاء التصدير</string>
+    <string name="export_options_title">خيارات تصدير MP4</string>
+    <string name="export_quality_720">قياسي (720p)</string>
+    <string name="export_quality_1080">عالي (1080p)</string>
+    <string name="export_start">تصدير</string>
+
+    <!-- About VISAGE -->
+    <string name="visage_motto">Your face. Your time. Your story.</string>
+
     <!-- Developer Credit -->
     <string name="developer_credit">By : Adnan Shanan</string>
     <string name="app_tagline">Every Day.A New Memory</string>
     <string name="instagram_label">حساب إنستغرام</string>
-    <string name="version_label">Visage v3.6.0</string>
+    <string name="version_label">Visage v4.0.0</string>
 </resources>

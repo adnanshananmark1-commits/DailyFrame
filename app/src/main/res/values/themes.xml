@@ -6,10 +6,10 @@
         <item name="colorPrimaryContainer">@color/accent_violet_dim</item>
         <item name="colorOnPrimaryContainer">@color/on_primary_container</item>
 
-        <item name="colorSecondary">@color/accent_cyan</item>
-        <item name="colorOnSecondary">@color/bg_obsidian</item>
-        <item name="colorSecondaryContainer">@color/accent_cyan_dim</item>
-        <item name="colorOnSecondaryContainer">@color/on_secondary_container</item>
+        <item name="colorSecondary">@color/accent_violet_light</item>
+        <item name="colorOnSecondary">@color/on_primary</item>
+        <item name="colorSecondaryContainer">@color/accent_violet_dim</item>
+        <item name="colorOnSecondaryContainer">@color/on_primary_container</item>
 
         <item name="colorError">@color/accent_rose</item>
         <item name="colorErrorContainer">@color/accent_rose_dim</item>
@@ -42,54 +42,37 @@
 
     <style name="Widget.DailyFrame.TextView" parent="Widget.MaterialComponents.TextView">
         <item name="android:includeFontPadding">false</item>
-        <item name="android:lineSpacingMultiplier">1.15</item>
-        <item name="android:paddingBottom">2dp</item>
+        <item name="android:lineSpacingMultiplier">1.2</item>
+        <item name="android:paddingBottom">1dp</item>
     </style>
 
     <style name="Widget.DailyFrame.Button" parent="Widget.Material3.Button">
-        <item name="iconPadding">12dp</item>
+        <item name="iconPadding">10dp</item>
         <item name="android:includeFontPadding">false</item>
-        <item name="cornerRadius">999dp</item>
+        <item name="android:elevation">0dp</item>
+        <item name="cornerRadius">14dp</item>
     </style>
 
     <style name="ShapeAppearance.DailyFrame.Small" parent="ShapeAppearance.Material3.SmallComponent">
         <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">14dp</item>
+        <item name="cornerSize">10dp</item>
     </style>
 
     <style name="ShapeAppearance.DailyFrame.Medium" parent="ShapeAppearance.Material3.MediumComponent">
         <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">22dp</item>
+        <item name="cornerSize">16dp</item>
     </style>
 
     <style name="ShapeAppearance.DailyFrame.Large" parent="ShapeAppearance.Material3.LargeComponent">
         <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">28dp</item>
+        <item name="cornerSize">20dp</item>
     </style>
 
     <style name="ShapeAppearance.DailyFrame.Pill" parent="ShapeAppearance.Material3.Corner.Full" />
 
     <style name="ShapeAppearance.DailyFrame.Squircle" parent="ShapeAppearance.Material3.MediumComponent">
         <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">24dp</item>
-    </style>
-
-    <style name="TextAppearance.DailyFrame.NavLabel" parent="TextAppearance.Material3.LabelSmall">
-        <item name="android:textSize">11sp</item>
-        <item name="android:includeFontPadding">false</item>
-    </style>
-
-    <style name="TextAppearance.DailyFrame.NavLabelActive" parent="TextAppearance.Material3.LabelSmall">
-        <item name="android:textSize">11.5sp</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:includeFontPadding">false</item>
-    </style>
-
-    <style name="Widget.DailyFrame.NavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
-        <item name="android:color">@color/accent_violet</item>
-        <item name="android:width">48dp</item>
-        <item name="android:height">48dp</item>
-        <item name="shapeAppearance">@style/ShapeAppearance.DailyFrame.Pill</item>
+        <item name="cornerSize">18dp</item>
     </style>
 
     <style name="Widget.DailyFrame.IconButton.Glass" parent="Widget.Material3.Button.IconButton.Filled.Tonal">
@@ -129,17 +112,17 @@
     </style>
 
     <style name="Widget.DailyFrame.Slider" parent="Widget.Material3.Slider">
-        <item name="trackHeight">10dp</item>
-        <item name="thumbRadius">10dp</item>
-        <item name="thumbElevation">3dp</item>
-        <item name="haloRadius">20dp</item>
+        <item name="trackHeight">6dp</item>
+        <item name="thumbRadius">8dp</item>
+        <item name="thumbElevation">1dp</item>
+        <item name="haloRadius">18dp</item>
         <item name="tickVisible">false</item>
         <item name="labelBehavior">gone</item>
     </style>
 
     <style name="Widget.DailyFrame.Chip.Fps" parent="Widget.Material3.Chip.Filter">
-        <item name="chipCornerRadius">999dp</item>
-        <item name="chipMinHeight">38dp</item>
+        <item name="chipCornerRadius">10dp</item>
+        <item name="chipMinHeight">34dp</item>
         <item name="chipStrokeWidth">1dp</item>
         <item name="chipStrokeColor">@color/chip_fps_stroke</item>
         <item name="chipBackgroundColor">@color/chip_fps_bg</item>
@@ -154,14 +137,14 @@
         <item name="strokeColor">@color/toggle_btn_stroke</item>
         <item name="android:textColor">@color/toggle_btn_text</item>
         <item name="strokeWidth">1dp</item>
-        <item name="cornerRadius">18dp</item>
-        <item name="android:minHeight">48dp</item>
-        <item name="iconPadding">10dp</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="iconPadding">8dp</item>
         <item name="android:includeFontPadding">false</item>
     </style>
 
     <style name="ThemeOverlay.DailyFrame.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
         <item name="shapeAppearanceOverlay">@style/ShapeAppearance.DailyFrame.Large</item>
-        <item name="colorSurface">@color/surface_elevated</item>
+        <item name="colorSurface">@color/surface_card</item>
     </style>
 </resources>

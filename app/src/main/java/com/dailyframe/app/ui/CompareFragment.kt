@@ -397,6 +397,8 @@ class CompareFragment : Fragment() {
             .show()
     }
 
+    private var exportCancelled = false
+
     private fun exportMp4Video() {
         if (isExporting) return
         if (photos.size < 2) {
@@ -404,11 +406,29 @@ class CompareFragment : Fragment() {
             return
         }
 
+        val options = arrayOf(
+            getString(R.string.export_quality_720),
+            getString(R.string.export_quality_1080)
+        )
+        MaterialAlertDialogBuilder(requireContext(), R.style.ThemeOverlay_DailyFrame_Dialog)
+            .setTitle(R.string.export_options_title)
+            .setItems(options) { _, which ->
+                startMp4Export(highQuality = (which == 1))
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
+    }
+
+    private fun startMp4Export(highQuality: Boolean) {
         stopPlayback()
         isExporting = true
+        exportCancelled = false
         binding.exportProgressOverlay.isVisible = true
         binding.tvExportProgress.text = getString(R.string.timelapse_exporting, 0)
         binding.btnExportMp4.isEnabled = false
+        binding.btnCancelExport.setOnClickListener {
+            exportCancelled = true
+        }
 
         val exportPhotos = if (isReversed) photos.reversed() else photos
         val activeProfile = profileRepo.getActiveProfile()
@@ -424,6 +444,8 @@ class CompareFragment : Fragment() {
                         delayMs = delayMs,
                         crossfade = crossfadeEnabled,
                         profileName = activeProfile.name,
+                        highQuality = highQuality,
+                        isCancelled = { exportCancelled },
                         onProgress = { pct ->
                             activity?.runOnUiThread {
                                 _binding?.tvExportProgress?.text =
@@ -438,7 +460,9 @@ class CompareFragment : Fragment() {
             binding.exportProgressOverlay.isVisible = false
             binding.btnExportMp4.isEnabled = true
 
-            if (result.isSuccess) {
+            if (exportCancelled || result.exceptionOrNull() is java.util.concurrent.CancellationException) {
+                Toast.makeText(requireContext(), R.string.export_cancelled, Toast.LENGTH_SHORT).show()
+            } else if (result.isSuccess) {
                 val videoUri = result.getOrThrow()
                 MaterialAlertDialogBuilder(requireContext(), R.style.ThemeOverlay_DailyFrame_Dialog)
                     .setTitle(R.string.timelapse_export_mp4)
