@@ -9,7 +9,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <!-- Edge-to-edge full-width viewfinder (NO side margins, NO top panel!) -->
+        <!-- Edge-to-edge full-width viewfinder (3:4 & 1:1 centered, 9:16 behind controls) -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/viewfinderCard"
             android:layout_width="0dp"
@@ -17,12 +17,13 @@
             app:cardBackgroundColor="@color/black"
             app:cardCornerRadius="0dp"
             app:cardElevation="0dp"
+            app:layout_constrainedHeight="true"
             app:layout_constraintBottom_toTopOf="@id/shutterRow"
             app:layout_constraintDimensionRatio="H,3:4"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.0"
+            app:layout_constraintVertical_bias="0.5"
             app:strokeWidth="0dp">
 
             <FrameLayout
@@ -112,8 +113,9 @@
                     android:textStyle="bold"
                     android:visibility="gone" />
 
-                <!-- Compact bottom floating controls inside viewfinder (Pixel zoom-pill style) -->
+                <!-- Compact bottom floating controls inside viewfinder (anchored dynamically) -->
                 <LinearLayout
+                    android:id="@+id/viewfinderControlsPill"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="bottom|center_horizontal"
@@ -226,11 +228,24 @@
             </FrameLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Open Pixel-Style Shutter Row (NO bulky card background!) -->
+        <!-- Subtle bottom scrim shown behind shutter controls in 9:16 full-screen mode -->
+        <View
+            android:id="@+id/cameraBottomScrim"
+            android:layout_width="0dp"
+            android:layout_height="220dp"
+            android:background="@drawable/bg_photo_scrim"
+            android:elevation="2dp"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <!-- Open Pixel-Style Shutter Row (always visible on top) -->
         <LinearLayout
             android:id="@+id/shutterRow"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:elevation="4dp"
             android:gravity="center"
             android:orientation="horizontal"
             android:paddingStart="24dp"
@@ -294,6 +309,7 @@
 
             <!-- Right: Hollow Outlined Circular Flip Camera Button -->
             <FrameLayout
+                android:id="@+id/flipButtonRing"
                 android:layout_width="54dp"
                 android:layout_height="54dp"
                 android:background="@drawable/bg_circle_outline">
@@ -311,11 +327,12 @@
             </FrameLayout>
         </LinearLayout>
 
-        <!-- Minimal bottom utility row: Profile + Settings (replaces removed top panel!) -->
+        <!-- Minimal bottom utility row: Profile + Settings (always visible on top) -->
         <LinearLayout
             android:id="@+id/utilityRow"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:elevation="4dp"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingStart="24dp"

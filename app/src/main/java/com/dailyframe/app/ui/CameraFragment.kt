@@ -182,12 +182,40 @@ class CameraFragment : Fragment() {
         binding.btnRatioPill.text = ratio
 
         val lp = binding.viewfinderCard.layoutParams as? ConstraintLayout.LayoutParams ?: return
-        lp.dimensionRatio = when (ratio) {
-            AppPrefs.RATIO_9_16 -> "H,9:16"
-            AppPrefs.RATIO_1_1 -> "H,1:1"
-            else -> "H,3:4"
+        val pillLp = binding.viewfinderControlsPill.layoutParams as? android.widget.FrameLayout.LayoutParams
+        val density = resources.displayMetrics.density
+
+        when (ratio) {
+            AppPrefs.RATIO_9_16 -> {
+                lp.dimensionRatio = null
+                lp.bottomToTop = ConstraintLayout.LayoutParams.UNSET
+                lp.bottomToBottom = ConstraintLayout.LayoutParams.PARENT_ID
+                lp.verticalBias = 0.5f
+                binding.cameraBottomScrim.isVisible = true
+                // Lift compact control pill above the overlaid shutterRow + utilityRow
+                pillLp?.bottomMargin = (162 * density).toInt()
+            }
+            AppPrefs.RATIO_1_1 -> {
+                lp.dimensionRatio = "H,1:1"
+                lp.bottomToBottom = ConstraintLayout.LayoutParams.UNSET
+                lp.bottomToTop = R.id.shutterRow
+                lp.verticalBias = 0.58f
+                binding.cameraBottomScrim.isVisible = false
+                pillLp?.bottomMargin = (12 * density).toInt()
+            }
+            else -> {
+                lp.dimensionRatio = "H,3:4"
+                lp.bottomToBottom = ConstraintLayout.LayoutParams.UNSET
+                lp.bottomToTop = R.id.shutterRow
+                lp.verticalBias = 0.5f
+                binding.cameraBottomScrim.isVisible = false
+                pillLp?.bottomMargin = (12 * density).toInt()
+            }
         }
         binding.viewfinderCard.layoutParams = lp
+        if (pillLp != null) {
+            binding.viewfinderControlsPill.layoutParams = pillLp
+        }
     }
 
     private fun updateFlashUi() {
